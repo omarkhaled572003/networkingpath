@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Quiz Leaderboard – Top Students | NetworkingPath</title>
+  <meta name="description" content="See the top networking students on NetworkingPath. Take the quiz and claim your spot on the leaderboard!"/>
+  <link rel="canonical" href="https://networking-path.web.app/leaderboard.html"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Rajdhani:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{--bg:#07090e;--s1:#0c0f18;--s2:#111520;--text:#eef0f8;--muted:#4a5270;--border:#151a28;--accent:#e8453c;--accent2:#ff6b63;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden;}
+    body.light{--bg:#f4f5fa;--s1:#fff;--s2:#eef0f5;--text:#0d1018;--muted:#7880a0;--border:#dde0ea;}
+    body.light nav{background:rgba(244,245,250,.93);}
+    nav{position:sticky;top:0;z-index:100;background:rgba(7,9,14,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.3rem;color:var(--text);text-decoration:none;letter-spacing:1px;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.82rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-btn{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.78rem;font-family:'Outfit',sans-serif;transition:all .2s;}
+    .theme-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .hero{padding:56px 6% 44px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:700px;height:500px;background:radial-gradient(ellipse,rgba(232,69,60,.08) 0%,transparent 65%);pointer-events:none;}
+    .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(232,69,60,.08);border:1px solid rgba(232,69,60,.2);color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:6px 18px;border-radius:4px;margin-bottom:22px;font-family:'JetBrains Mono',monospace;}
+    .hero h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;letter-spacing:-.04em;margin-bottom:12px;}
+    .hero h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#5a637a;font-size:.92rem;max-width:520px;margin:0 auto 32px;line-height:1.9;}
+    .hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn-primary{background:var(--accent);color:#fff;padding:11px 26px;border-radius:8px;text-decoration:none;font-weight:700;font-size:.88rem;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center;gap:7px;}
+    .btn-primary:hover{opacity:.88;transform:translateY(-2px);}
+    .btn-ghost{background:var(--s1);color:var(--text);padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.88rem;border:1px solid var(--border);transition:border-color .2s;display:inline-flex;align-items:center;gap:7px;}
+    .btn-ghost:hover{border-color:var(--accent);}
+    .stats-bar{max-width:940px;margin:0 auto;padding:0 6% 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}
+    .stat-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px 18px;text-align:center;}
+    .stat-num{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--accent);margin-bottom:4px;}
+    .stat-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);}
+    .podium-wrap{max-width:940px;margin:0 auto;padding:0 6% 36px;display:flex;align-items:flex-end;justify-content:center;gap:16px;}
+    .podium-item{display:flex;flex-direction:column;align-items:center;gap:10px;flex:1;max-width:200px;}
+    .podium-avatar{width:56px;height:56px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:3px solid var(--border);position:relative;}
+    .podium-avatar.gold{border-color:#FFD700;}
+    .podium-avatar.silver{border-color:#C0C0C0;}
+    .podium-avatar.bronze{border-color:#CD7F32;}
+    .podium-crown{position:absolute;top:-14px;font-size:1rem;}
+    .podium-name{font-size:.82rem;font-weight:700;color:var(--text);text-align:center;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .podium-score{font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;}
+    .podium-score.gold{color:#FFD700;}.podium-score.silver{color:#C0C0C0;}.podium-score.bronze{color:#CD7F32;}
+    .podium-block{width:100%;border-radius:10px 10px 0 0;display:flex;align-items:center;justify-content:center;}
+    .podium-block.first{height:90px;background:linear-gradient(to top,rgba(255,215,0,.15),rgba(255,215,0,.05));border:1px solid rgba(255,215,0,.2);font-size:1.6rem;}
+    .podium-block.second{height:65px;background:linear-gradient(to top,rgba(192,192,192,.12),rgba(192,192,192,.04));border:1px solid rgba(192,192,192,.2);font-size:1.3rem;}
+    .podium-block.third{height:46px;background:linear-gradient(to top,rgba(205,127,50,.12),rgba(205,127,50,.04));border:1px solid rgba(205,127,50,.2);font-size:1.1rem;}
+    .filters{max-width:940px;margin:0 auto;padding:0 6% 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+    .filter-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:4px;}
+    .filter-btn{background:var(--s1);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:.78rem;font-family:'Outfit',sans-serif;font-weight:500;transition:all .2s;}
+    .filter-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+    .table-wrap{max-width:940px;margin:0 auto;padding:0 6% 40px;}
+    .lb-table{background:var(--s1);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+    .lb-head{display:grid;grid-template-columns:56px 1fr 110px 110px 110px;padding:12px 20px;background:var(--s2);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    .lb-row{display:grid;grid-template-columns:56px 1fr 110px 110px 110px;padding:14px 20px;border-bottom:1px solid var(--border);align-items:center;transition:background .2s;}
+    .lb-row:last-child{border-bottom:none;}
+    .lb-row:hover{background:var(--s2);}
+    .lb-rank{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;text-align:center;}
+    .lb-rank.r1{color:#FFD700;}.lb-rank.r2{color:#C0C0C0;}.lb-rank.r3{color:#CD7F32;}.lb-rank.rn{color:var(--muted);}
+    .lb-user{display:flex;align-items:center;gap:10px;min-width:0;}
+    .lb-ava{width:34px;height:34px;border-radius:50%;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border:2px solid var(--border);}
+    .lb-uname{font-size:.88rem;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+    .lb-utopic{font-size:.7rem;color:var(--muted);}
+    .lb-score-cell{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:700;color:var(--accent);text-align:center;}
+    .lb-pct-cell{text-align:center;}
+    .pct-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:700;}
+    .pct-pill.high{background:rgba(34,197,94,.12);color:#22c55e;}
+    .pct-pill.mid{background:rgba(245,158,11,.12);color:#f59e0b;}
+    .pct-pill.low{background:rgba(239,68,68,.12);color:#ef4444;}
+    .lb-date-cell{font-size:.72rem;color:var(--muted);text-align:center;font-family:'JetBrains Mono',monospace;}
+    .lb-empty{text-align:center;padding:60px 20px;color:var(--muted);}
+    .lb-empty i{font-size:2.5rem;display:block;margin-bottom:12px;color:var(--border);}
+    .lb-loading{text-align:center;padding:40px;color:var(--muted);font-size:.88rem;}
+    .submit-section{max-width:600px;margin:0 auto;padding:0 6% 60px;}
+    .submit-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:28px 30px;}
+    .submit-card h3{font-size:1rem;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+    .submit-card h3::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+    .form-group label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+    .form-group input,.form-group select{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:.88rem;font-family:'Outfit',sans-serif;outline:none;transition:border-color .2s;}
+    .form-group input:focus,.form-group select:focus{border-color:var(--accent);}
+    .form-group select option{background:var(--s2);}
+    .score-preview{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted);}
+    .score-preview strong{color:var(--accent);font-size:1.1rem;font-family:'JetBrains Mono',monospace;}
+    .btn-submit{width:100%;background:var(--accent);color:#fff;border:none;padding:12px;border-radius:8px;font-size:.92rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+    .btn-submit:hover{opacity:.88;}
+    .btn-submit:disabled{opacity:.4;cursor:not-allowed;}
+    .success-msg{display:none;text-align:center;padding:20px;color:#22c55e;font-weight:600;font-size:.9rem;}
+    .success-msg.show{display:block;}
+    footer{text-align:center;padding:24px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/quiz.html" class="nav-back">← Back to Quiz</a>
+    <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">🏆 LEADERBOARD</div>
+  <h1>Top <em>Networking</em><br>Students</h1>
+  <p class="hero-sub">Take the quiz, submit your score, and see how you rank against other students!</p>
+  <div class="hero-actions">
+    <a href="/quiz.html" class="btn-primary">🧠 Take the Quiz</a>
+    <a href="#submit" class="btn-ghost">📤 Submit Score</a>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-card"><div class="stat-num" id="sTotalPlayers">–</div><div class="stat-lbl">Total Players</div></div>
+  <div class="stat-card"><div class="stat-num" id="sAvgScore">–</div><div class="stat-lbl">Avg Score %</div></div>
+  <div class="stat-card"><div class="stat-num" id="sTopScore">–</div><div class="stat-lbl">Top Score</div></div>
+  <div class="stat-card"><div class="stat-num" id="sPerfect">–</div><div class="stat-lbl">Perfect Scores</div></div>
+</div>
+
+<div class="podium-wrap" id="podiumWrap" style="display:none;"></div>
+
+<div class="filters">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn active" data-topic="all">All Topics</button>
+  <button class="filter-btn" data-topic="OSI Model">OSI Model</button>
+  <button class="filter-btn" data-topic="IP Subnetting">Subnetting</button>
+  <button class="filter-btn" data-topic="Routing Protocols">Routing</button>
+  <button class="filter-btn" data-topic="Network Security">Security</button>
+  <button class="filter-btn" data-topic="Network Protocols">Protocols</button>
+  <button class="filter-btn" data-topic="Wireless Networking">Wireless</button>
+</div>
+
+<div class="table-wrap">
+  <div class="lb-table">
+    <div class="lb-head">
+      <div style="text-align:center">Rank</div>
+      <div>Student</div>
+      <div style="text-align:center">Score</div>
+      <div style="text-align:center">Percent</div>
+      <div style="text-align:center">Date</div>
+    </div>
+    <div id="lbBody">
+      <div class="lb-loading"><i class="fas fa-spinner fa-spin"></i> Loading scores...</div>
+    </div>
+  </div>
+</div>
+
+<div class="submit-section" id="submit">
+  <div class="submit-card">
+    <h3>Submit Your Quiz Score</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="subName" placeholder="e.g. Ahmed Mohamed" maxlength="30"/>
+      </div>
+      <div class="form-group">
+        <label>Country</label>
+        <input type="text" id="subCountry" placeholder="e.g. Egypt" maxlength="20"/>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Topic</label>
+        <select id="subTopic">
+          <option value="">Select topic...</option>
+          <option>OSI Model</option><option>IP Subnetting</option>
+          <option>Routing Protocols</option><option>Network Security</option>
+          <option>Networking Tools</option><option>Wireless Networking</option>
+          <option>Network Protocols</option><option>Mixed Topics</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Questions Count</label>
+        <select id="subTotal">
+          <option value="5">5 Questions</option>
+          <option value="10" selected>10 Questions</option>
+          <option value="15">15 Questions</option>
+          <option value="20">20 Questions</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Your Score (Correct Answers)</label>
+      <input type="number" id="subScore" placeholder="e.g. 9" min="0" max="20"/>
+    </div>
+    <div class="score-preview">
+      <span>Score Preview</span>
+      <strong id="previewPct">–</strong>
+    </div>
+    <button class="btn-submit" id="submitBtn" onclick="submitScore()">
+      <i class="fas fa-paper-plane"></i> Submit to Leaderboard
+    </button>
+    <div class="success-msg" id="successMsg">🎉 Score submitted! You're on the leaderboard!</div>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/">Home</a> <a href="/quiz.html">Quiz</a> <a href="/privacy.html">Privacy</a>
+</footer>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, query, orderBy, limit, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const app = initializeApp({
+    apiKey:"AIzaSyBczCtpAEw55p3JuRTBRm-ilc-Itu0HRKY",
+    authDomain:"networking-path.firebaseapp.com",projectId:"networking-path",
+    storageBucket:"networking-path.firebasestorage.app",
+    messagingSenderId:"434930535189",appId:"1:434930535189:web:f5cec4e2e1ef27006cf71c"
+  });
+  const db = getFirestore(app);
+
+  const EMOJIS=['🦊','🐯','🦁','🐺','🦝','🐸','🐧','🦈','🦅','🐲','🤖','👾','🧠','🔥','⚡'];
+  const rEmoji=n=>EMOJIS[(n||'?').length%EMOJIS.length];
+  const esc=s=>String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c]));
+
+  let allScores=[], activeFilter='all';
+
+  async function loadScores(){
+    try{
+      const q=query(collection(db,'quiz_leaderboard'),orderBy('percent','desc'),orderBy('timestamp','asc'),limit(100));
+      const snap=await getDocs(q);
+      allScores=snap.docs.map(d=>({id:d.id,...d.data()}));
+      renderAll();
+    }catch(e){
+      document.getElementById('lbBody').innerHTML='<div class="lb-empty"><i class="fas fa-exclamation-circle"></i>Could not load scores. Try again soon!</div>';
+    }
+  }
+
+  function renderAll(){
+    const data=activeFilter==='all'?allScores:allScores.filter(s=>s.topic===activeFilter);
+    renderStats(data);
+    renderPodium(data);
+    renderTable(data);
+  }
+
+  function renderStats(d){
+    document.getElementById('sTotalPlayers').textContent=allScores.length+(allScores.length?'+':'–');
+    if(!d.length){['sAvgScore','sTopScore','sPerfect'].forEach(id=>document.getElementById(id).textContent='–');return;}
+    document.getElementById('sAvgScore').textContent=Math.round(d.reduce((a,s)=>a+s.percent,0)/d.length)+'%';
+    document.getElementById('sTopScore').textContent=d[0].percent+'%';
+    document.getElementById('sPerfect').textContent=d.filter(s=>s.percent===100).length;
+  }
+
+  function renderPodium(data){
+    const wrap=document.getElementById('podiumWrap');
+    if(data.length<1){wrap.style.display='none';return;}
+    wrap.style.display='flex';
+    const top3=data.slice(0,3);
+    const order=[1,0,2],cls=['silver','gold','bronze'],blk=['second','first','third'],crowns=['🥈','🥇','🥉'];
+    wrap.innerHTML=order.map((idx,pos)=>{
+      if(!top3[idx])return'';
+      const s=top3[idx];
+      return`<div class="podium-item">
+        <div class="podium-avatar ${cls[pos]}"><span class="podium-crown">${crowns[pos]}</span>${rEmoji(s.name)}</div>
+        <div class="podium-name">${esc(s.name||'Anonymous')}</div>
+        <div class="podium-score ${cls[pos]}">${s.percent}%</div>
+        <div class="podium-block ${blk[pos]}">${crowns[pos]}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderTable(data){
+    const body=document.getElementById('lbBody');
+    if(!data.length){body.innerHTML='<div class="lb-empty"><i class="fas fa-trophy"></i>No scores yet.<br>Be the first! 🚀</div>';return;}
+    const rCls=i=>i===0?'r1':i===1?'r2':i===2?'r3':'rn';
+    const rIcon=i=>i===0?'🥇':i===1?'🥈':i===2?'🥉':'#'+(i+1);
+    const pCls=p=>p>=80?'high':p>=60?'mid':'low';
+    const fmt=ts=>{if(!ts)return'–';const d=ts.toDate?ts.toDate():new Date(ts);return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'});};
+    body.innerHTML=data.slice(0,50).map((s,i)=>`
+      <div class="lb-row">
+        <div class="lb-rank ${rCls(i)}">${rIcon(i)}</div>
+        <div class="lb-user">
+          <div class="lb-ava">${rEmoji(s.name)}</div>
+          <div><div class="lb-uname">${esc(s.name||'Anonymous')} <span style="font-size:.7rem;color:var(--muted)">${s.country?esc(s.country):''}</span></div>
+          <div class="lb-utopic">${esc(s.topic||'Mixed')}</div></div>
+        </div>
+        <div class="lb-score-cell">${s.score}/${s.total}</div>
+        <div class="lb-pct-cell"><span class="pct-pill ${pCls(s.percent)}">${s.percent}%</span></div>
+        <div class="lb-date-cell">${fmt(s.timestamp)}</div>
+      </div>`).join('');
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      this.classList.add('active'); activeFilter=this.dataset.topic; renderAll();
+    });
+  });
+
+  function updatePreview(){
+    const score=parseInt(document.getElementById('subScore').value)||0;
+    const total=parseInt(document.getElementById('subTotal').value)||10;
+    document.getElementById('previewPct').textContent=Math.round((score/total)*100)+'%';
+  }
+  document.getElementById('subScore').addEventListener('input',updatePreview);
+  document.getElementById('subTotal').addEventListener('change',updatePreview);
+
+  window.submitScore=async function(){
+    const name=document.getElementById('subName').value.trim();
+    const country=document.getElementById('subCountry').value.trim();
+    const topic=document.getElementById('subTopic').value;
+    const score=parseInt(document.getElementById('subScore').value);
+    const total=parseInt(document.getElementById('subTotal').value);
+    if(!name){alert('Please enter your name!');return;}
+    if(!topic){alert('Please select a topic!');return;}
+    if(isNaN(score)||score<0||score>total){alert('Please enter a valid score!');return;}
+    const btn=document.getElementById('submitBtn');
+    btn.disabled=true; btn.innerHTML='<i class="fas fa-spinner fa-spin"></i> Submitting...';
+    try{
+      await addDoc(collection(db,'quiz_leaderboard'),{name,country,topic,score,total,percent:Math.round((score/total)*100),timestamp:serverTimestamp()});
+      document.getElementById('successMsg').classList.add('show');
+      btn.innerHTML='✓ Submitted!';
+      setTimeout(()=>loadScores(),1200);
+    }catch(e){
+      btn.disabled=false; btn.innerHTML='<i class="fas fa-paper-plane"></i> Submit to Leaderboard';
+      alert('Error submitting. Please try again!');
+    }
+  };
+
+  (function(){if(localStorage.getItem('np_article_theme')==='light')document.body.classList.add('light');})();
+  window.toggleTheme=function(){
+    document.body.classList.toggle('light');
+    const l=document.body.classList.contains('light');
+    localStorage.setItem('np_article_theme',l?'light':'dark');
+    document.getElementById('themeBtn').textContent=l?'🌙 Dark':'☀️ Light';
+  };
+
+  loadScores();
+</script>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Network Troubleshooting Guide – Fix Any Network Problem – NetworkingPath</title>
+  <meta name="description" content="A systematic approach to network troubleshooting. Learn the OSI model troubleshooting method, common commands, and how to fix the most common network issues."/>
+  <meta name="keywords" content="network troubleshooting, ping traceroute, troubleshooting steps, network problems, OSI troubleshooting, Cisco troubleshooting commands"/>
+  <link rel="canonical" href="https://networking-path.web.app/network-troubleshooting.html"/>
+  <meta property="og:title" content="Network Troubleshooting Guide – Fix Any Network Problem"/>
+  <meta property="og:description" content="A systematic approach to network troubleshooting. Learn the OSI model troubleshooting method, common commands, and how to fix the most common network issues."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/network-troubleshooting.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Network Troubleshooting Guide – Fix Any Network Problem"/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Network Troubleshooting Guide – Fix Any Network Problem","description":"A systematic approach to network troubleshooting. Learn the OSI model troubleshooting method, common commands, and how to fix the most common network issues.","url":"https://networking-path.web.app/network-troubleshooting.html","image":"https://networking-path.web.app/icon-512.png.png","author":{"@type":"Organization","name":"NetworkingPath"},"publisher":{"@type":"Organization","name":"NetworkingPath","logo":{"@type":"ImageObject","url":"https://networking-path.web.app/icon-512.png.png"}},"datePublished":"2025-03-09","dateModified":"2025-03-09"}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#22d3a0;--accent2:#34d399;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(34,211,160,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Plus Jakarta Sans', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(34,211,160,.1);border:1px solid rgba(34,211,160,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(34,211,160,.07),rgba(34,211,160,.02));border:1px solid rgba(34,211,160,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">🔧 Troubleshooting</div>
+  <h1>Network <em>Troubleshooting</em><br>Guide</h1>
+  <p class="hero-sub">A systematic approach to diagnosing and fixing network problems — from the physical layer up. With real commands, checklists, and common issue solutions.</p>
+  <div class="hero-meta">
+    <span>📖 9 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>The Golden Rule of Troubleshooting</h2>
+  <p>Always follow a <strong>systematic, methodical approach</strong>. Random guessing wastes time and can make problems worse. The most effective network engineers don't guess — they eliminate possibilities layer by layer until they find the root cause.</p>
+  <p>The difference between a junior and senior engineer is often not knowledge — it's methodology. A senior engineer looks at a "network is down" ticket and immediately knows which layer to start from, which commands to run, and in what order. That skill comes from consistently applying a troubleshooting framework.</p>
+  <p><strong>Golden rule:</strong> document the original state before you change anything. If you change multiple things at once, you won't know what fixed the problem — or what created a new one.</p>
+
+  <h2>OSI Model Troubleshooting Approach</h2>
+  <p>The three OSI-based approaches — each suited to different situations:</p>
+  <ul>
+    <li><strong>Top-Down (L7 → L1):</strong> Start at the Application layer and work down. Best when the application is clearly broken but you don't know why. Example: "Can't browse websites" — check DNS (L7), then TCP connectivity (L4), then IP routing (L3), then physical (L1).</li>
+    <li><strong>Bottom-Up (L1 → L7):</strong> Start at Physical and work up. Best for new installations or complete connectivity failures. Check cable → link light → IP address → gateway → routing → application. Ensures foundations are solid before investigating higher layers.</li>
+    <li><strong>Divide and Conquer:</strong> Start in the middle — usually ping the default gateway (L3). If it works, the problem is above L3. If it fails, go down to check physical and data link. The fastest approach for experienced engineers.</li>
+  </ul>
+
+  <h2>Essential Troubleshooting Commands</h2>
+  <p><strong>ping — your first test, always</strong></p>
+  <p>Ping sends ICMP Echo Request packets and waits for ICMP Echo Reply. It tests Layer 3 connectivity and measures round-trip time.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ping Result</th><th>Meaning</th><th>Where to Look Next</th></tr></thead>
+      <tbody>
+        <tr><td>Reply from X: time=1ms</td><td>L3 connectivity confirmed</td><td>Problem is above Layer 3 (application, DNS, port)</td></tr>
+        <tr><td>Request timed out</td><td>No ICMP reply received</td><td>Host down, firewall blocks ICMP, routing problem</td></tr>
+        <tr><td>Destination host unreachable</td><td>A router knows this network doesn't exist</td><td>Check routing table on the router sending this message</td></tr>
+        <tr><td>TTL expired in transit</td><td>Routing loop or TTL set too low</td><td>Run traceroute to find the loop</td></tr>
+        <tr><td>Works to gateway, fails beyond</td><td>NAT, ACL, or routing problem upstream</td><td>Check ACLs, NAT translations, routing on far-end router</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Useful options: <code>ping -t</code> (continuous, Windows), <code>ping -n 100</code> (100 packets, Windows), <code>ping -l 1472</code> (test MTU size). On Cisco IOS: <code>ping 8.8.8.8 repeat 100 size 1472 source lo0</code>.</p>
+
+  <p><strong>traceroute / tracert — following the path</strong></p>
+  <p>Traceroute reveals every router hop between you and a destination by sending packets with incrementally increasing TTL. When TTL reaches 0 at a hop, that router sends an ICMP "Time Exceeded" message back, revealing its IP.</p>
+  <p>Reading output: three time values per hop = three separate probe packets (milliseconds RTT). Asterisks (*) mean that router didn't respond to ICMP — common on internet routers. This doesn't mean the path is broken; traffic may still flow through. Look for: sudden latency jumps (bottleneck at that hop), repeated IPs (routing loop), or * * * where the path dies (blockage at that point).</p>
+
+  <p><strong>ipconfig / ifconfig / ip — check your own device first</strong></p>
+  <ul>
+    <li><code>ipconfig /all</code> — shows IP, mask, gateway, DNS, DHCP server, MAC, lease info. Run this before anything else.</li>
+    <li><code>ipconfig /release</code> then <code>/renew</code> — force a fresh DHCP lease. Fixes many "wrong IP" problems instantly.</li>
+    <li><code>ipconfig /flushdns</code> — clears DNS cache. Fixes stale entries causing wrong website resolution.</li>
+    <li><code>ip addr show</code> (Linux) — equivalent of ipconfig /all on Linux.</li>
+    <li><code>ip route show</code> (Linux) — shows the Linux routing table.</li>
+  </ul>
+
+  <p><strong>nslookup / dig — DNS troubleshooting</strong></p>
+  <p>DNS is the most common cause of "can't reach websites" when ping to IP works fine.</p>
+  <ul>
+    <li><code>nslookup google.com</code> — basic DNS lookup; shows which server responded and what IP was returned.</li>
+    <li><code>nslookup google.com 8.8.8.8</code> — query Google DNS directly. Compare to your local DNS — different results mean your DNS server has stale data.</li>
+    <li><code>dig google.com</code> — more detailed: TTL, query time, authoritative vs cached, which server answered.</li>
+    <li><code>dig @8.8.8.8 google.com</code> — query a specific server with dig.</li>
+  </ul>
+
+  <h2>Cisco IOS Show Commands</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Command</th><th>Shows</th><th>When to Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>show ip interface brief</code></td><td>All interfaces, IP, up/down status — one line each</td><td>First command on any router — quick health snapshot</td></tr>
+        <tr><td><code>show ip route</code></td><td>Full routing table with codes, next-hops, metrics</td><td>Can the router reach the destination? Is the route there?</td></tr>
+        <tr><td><code>show running-config</code></td><td>Current active configuration (interfaces, routing, ACLs, NAT)</td><td>Verify what's actually configured vs what you expect</td></tr>
+        <tr><td><code>show interfaces</code></td><td>Detailed stats: errors, drops, CRC, input/output rates, duplex</td><td>Physical layer issues — high CRC = bad cable or duplex mismatch</td></tr>
+        <tr><td><code>show arp</code></td><td>ARP cache: IP ↔ MAC mappings, interface, age</td><td>Layer 2 reachability — is the gateway in the ARP table?</td></tr>
+        <tr><td><code>show ip protocols</code></td><td>Running routing protocols, networks, timers, redistribution</td><td>Dynamic routing issues — is OSPF/EIGRP running?</td></tr>
+        <tr><td><code>show ip ospf neighbor</code></td><td>OSPF neighbour adjacencies and states</td><td>OSPF not converging — are neighbours forming Full adjacency?</td></tr>
+        <tr><td><code>show ip nat translations</code></td><td>Active NAT translation entries</td><td>Internet access issues — is NAT translating correctly?</td></tr>
+        <tr><td><code>show mac address-table</code></td><td>Switch CAM table: MAC, VLAN, port</td><td>Layer 2 issues — is the device's MAC learned on the right port?</td></tr>
+        <tr><td><code>show vlan brief</code></td><td>All VLANs and their assigned access ports</td><td>VLAN issues — is the port in the right VLAN?</td></tr>
+        <tr><td><code>show spanning-tree</code></td><td>STP topology: root bridge, port roles, port states</td><td>Layer 2 loops or blocked ports causing unexpected behaviour</td></tr>
+        <tr><td><code>show version</code></td><td>IOS version, uptime, hardware, boot image, license</td><td>Verify IOS version for feature support; check uptime for unexpected reloads</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Common Problems & Solutions</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Steps to Fix</th></tr></thead>
+      <tbody>
+        <tr><td>PC has 169.254.x.x IP</td><td>APIPA — DHCP server unreachable</td><td>Check DHCP server status; check uplink from DHCP server; verify DHCP helper-address on router if DHCP is on another subnet</td></tr>
+        <tr><td>Can ping gateway, not internet</td><td>NAT misconfigured, ISP issue, default route missing</td><td><code>show ip route 0.0.0.0</code>; <code>show ip nat translations</code>; ping ISP gateway from router</td></tr>
+        <tr><td>Can ping IP, not hostname</td><td>DNS failure</td><td><code>ipconfig /flushdns</code>; <code>nslookup</code> to test DNS; check DNS server IP in ipconfig</td></tr>
+        <tr><td>Two PCs same switch can't talk</td><td>Different VLANs, different subnets</td><td><code>show vlan brief</code>; verify both ports same VLAN; verify both same subnet mask; if different subnets, need router</td></tr>
+        <tr><td>Routing protocol not forming neighbour</td><td>Area mismatch, hello/dead timer mismatch, authentication, network statement wrong</td><td><code>show ip ospf neighbor</code>; <code>debug ip ospf events</code>; verify network statements; check interface passive-interface setting</td></tr>
+        <tr><td>Intermittent high errors on interface</td><td>Duplex mismatch, bad cable, bad SFP</td><td><code>show interfaces</code> — check input errors, CRC, giants, runts; set duplex/speed manually; replace cable/SFP</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Wireshark — Packet-Level Analysis</h2>
+  <p>When commands aren't enough, Wireshark captures actual packets for deep inspection. Essential for diagnosing application-layer issues, security incidents, and problems that ping cannot reveal.</p>
+  <ul>
+    <li><strong>Capture filters</strong> (set before capture, reduces file size): <code>host 192.168.1.100</code>, <code>port 80</code>, <code>tcp</code>, <code>udp port 53</code>.</li>
+    <li><strong>Display filters</strong> (applied after capture): <code>ip.addr == 192.168.1.100</code>, <code>http</code>, <code>tcp.flags.syn == 1 &amp;&amp; tcp.flags.ack == 0</code> (new connections only), <code>dns</code>.</li>
+    <li><strong>Follow TCP Stream:</strong> Right-click any TCP packet → Follow → TCP Stream. See the full conversation in readable form — great for HTTP troubleshooting.</li>
+    <li><strong>Statistics → IO Graphs:</strong> Visualise traffic patterns over time — spot spikes, drops, or retransmission bursts.</li>
+  </ul>
+
+  <h2>The Troubleshooting Checklist</h2>
+  <ol>
+    <li>Check physical — is the cable plugged in? Link light on? Right port?</li>
+    <li>Check Layer 2 — duplex, speed, VLAN assignment (<code>show interfaces</code>, <code>show vlan brief</code>)</li>
+    <li>Check IP addressing — correct IP, mask, gateway? (<code>ipconfig /all</code>, <code>show ip interface brief</code>)</li>
+    <li>Ping default gateway — passes Layer 1–3 test to first hop</li>
+    <li>Ping destination IP — tests full L3 path end-to-end</li>
+    <li>Test DNS — <code>nslookup</code> to verify name resolution</li>
+    <li>Test the application — correct port/protocol? Firewall blocking?</li>
+    <li>Check logs — <code>show logging</code> on Cisco; event viewer on Windows</li>
+    <li>Document findings and solution before closing the ticket</li>
+  </ol>
+
+  <div class="cta">
+    <h3>Learn Network Troubleshooting in Our Free CCNA Course</h3>
+    <p>Practical lab exercises with all commands and real troubleshooting scenarios — free Arabic CCNA course.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/networking-tools.html" class="related-card">
+      <div class="related-card-icon">🛠️</div>
+      <div class="related-card-title">Networking Tools</div>
+      <div class="related-card-desc">Essential tools every network engineer needs.</div>
+    </a>
+    <a href="/routing-protocols.html" class="related-card">
+      <div class="related-card-icon">🛣️</div>
+      <div class="related-card-title">Routing Protocols</div>
+      <div class="related-card-desc">OSPF, EIGRP, BGP and routing fundamentals.</div>
+    </a>
+    <a href="/network-security.html" class="related-card">
+      <div class="related-card-icon">🔒</div>
+      <div class="related-card-title">Network Security</div>
+      <div class="related-card-desc">Firewalls, ACLs and security fundamentals.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

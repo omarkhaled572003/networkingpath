@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IP Subnetting Guide – Master Subnetting Fast – NetworkingPath</title>
+  <meta name="description" content="Master IP subnetting with clear examples, subnet mask tables, CIDR notation, and practice problems. Essential for CCNA and every network engineer."/>
+  <meta name="keywords" content="IP subnetting, subnet mask, CIDR, subnetting examples, how to subnet, CCNA subnetting"/>
+  <link rel="canonical" href="https://networking-path.web.app/ip-subnetting.html"/>
+  <!-- Open Graph -->
+  <meta property="og:title" content="IP Subnetting Guide – Master Subnetting Fast"/>
+  <meta property="og:description" content="Master IP subnetting with clear examples, subnet mask tables, CIDR notation, and practice problems."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/ip-subnetting.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="IP Subnetting Guide – Master Subnetting Fast"/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"IP Subnetting Guide – Master Subnetting Fast","description":"Master IP subnetting with clear examples, subnet mask tables, CIDR notation, and practice problems.","url":"https://networking-path.web.app/ip-subnetting.html","image":"https://networking-path.web.app/icon-512.png.png","author":{"@type":"Organization","name":"NetworkingPath"},"publisher":{"@type":"Organization","name":"NetworkingPath","logo":{"@type":"ImageObject","url":"https://networking-path.web.app/icon-512.png.png"}},"datePublished":"2025-03-09","dateModified":"2025-03-09"}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#07090d;--s1:#0c0e14;--s2:#101318;--green:#10b981;--green2:#34d399;--text:#eef0f8;--muted:#5a6176;--border:#151b24;--red:#E8453C;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Manrope',sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    /* PROGRESS BAR */
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--green),var(--green2));z-index:9999;transition:width .1s;}
+    /* SCROLL TO TOP */
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(16,185,129,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{background:#059669;transform:translateY(-3px)!important;}
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:rgba(7,9,13,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--green);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--green);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;}
+    .theme-toggle:hover{border-color:var(--green);color:var(--green);}
+    body.light{--bg:#f4f6f0;--s1:#ffffff;--s2:#eef0ea;--text:#111;--muted:#555;--border:#dde0d8;}
+    body.light nav{background:rgba(244,246,240,.93);}
+    /* HERO */
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:var(--green);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--green);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    /* ARTICLE */
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--green);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:24px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    /* BINARY VISUAL */
+    .ip-visual{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:20px 24px;margin:20px 0;font-family:'JetBrains Mono',monospace;font-size:.85rem;overflow-x:auto;}
+    .ip-row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;}
+    .ip-label{color:var(--muted);min-width:100px;font-size:.75rem;}
+    .ip-octet{display:flex;gap:2px;}
+    .bit{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:500;}
+    .bit-1{background:rgba(16,185,129,.2);color:var(--green);border:1px solid rgba(16,185,129,.3);}
+    .bit-0{background:var(--s2);color:var(--muted);border:1px solid var(--border);}
+    .ip-dot{color:var(--muted);font-size:1.1rem;align-self:center;}
+    /* TABLE */
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;font-family:'JetBrains Mono',monospace;font-size:.82rem;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);color:var(--text);}
+    td:first-child{color:var(--green);font-weight:500;}
+    /* FORMULA BOX */
+    .formula{background:linear-gradient(135deg,rgba(16,185,129,.08),rgba(16,185,129,.02));border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:20px 24px;margin:20px 0;font-family:'JetBrains Mono',monospace;}
+    .formula-title{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin-bottom:10px;font-weight:600;font-family:'Manrope',sans-serif;}
+    .formula-text{font-size:.95rem;color:var(--text);}
+    /* STEPS */
+    .steps{counter-reset:step;margin:20px 0;}
+    .step{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start;}
+    .step-num{counter-increment:step;content:counter(step);min-width:32px;height:32px;border-radius:50%;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;margin-top:2px;}
+    .step-body h3{margin:0 0 4px;font-size:.92rem;}
+    .step-body p{margin:0;font-size:.85rem;}
+    /* HIGHLIGHT */
+    .highlight{background:linear-gradient(135deg,rgba(16,185,129,.07),rgba(16,185,129,.02));border:1px solid rgba(16,185,129,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    /* RELATED */
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--green);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--green);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    /* CTA */
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--green);}
+  </style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">🔢 Core Skill</div>
+  <h1>IP <em>Subnetting</em><br>Master Guide</h1>
+  <p class="hero-sub">Subnetting is the skill that separates real network engineers from beginners. Learn it once, understand it forever — with clear examples and tables.</p>
+  <div class="hero-meta">
+    <span>📖 10 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>What is Subnetting?</h2>
+  <p><strong>Subnetting</strong> is the process of dividing a large IP network into smaller, more manageable sub-networks (subnets). Instead of one big network with hundreds of devices, you create multiple smaller networks — improving performance, security, and address efficiency.</p>
+  <p>Think of it like dividing a city into neighbourhoods. Mail (network traffic) for your neighbourhood doesn't travel every street in the city — it goes directly to your zone. Subnetting creates <strong>broadcast domains</strong>: broadcasts stay inside the subnet and don't flood the entire network. Without subnetting, 1 000 devices would each receive thousands of broadcasts per second.</p>
+  <p>Subnetting is also how IP address space is efficiently allocated. Instead of giving a company a Class B with 65 000 addresses when they only need 300, we give them exactly what they need using CIDR. This conserved the IPv4 address space for decades.</p>
+
+  <div class="highlight">
+    <p>🎯 <strong>Exam impact:</strong> Subnetting is one of the most heavily tested skills on CCNA 200-301. Expect 5–10 questions. Practice until you can subnet a /24 in under 30 seconds.</p>
+  </div>
+
+  <h2>IP Address Structure</h2>
+  <p>An IPv4 address is <strong>32 bits</strong> written as four octets in decimal (e.g., 192.168.10.5). Every IP address has two parts: a <strong>network portion</strong> (identifies the network) and a <strong>host portion</strong> (identifies the device within that network). The subnet mask defines the boundary between them.</p>
+  <p>In binary: 192.168.10.5 = <code>11000000.10101000.00001010.00000101</code>. Understanding binary is essential — subnet math happens in binary, even if we express results in decimal.</p>
+
+  <h2>IP Address Classes</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Class</th><th>First Octet</th><th>Default Mask</th><th>Network/Host bits</th><th>Max Hosts</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>1–126</td><td>255.0.0.0 (/8)</td><td>8 / 24</td><td>16,777,214</td><td>Very large orgs</td></tr>
+        <tr><td>B</td><td>128–191</td><td>255.255.0.0 (/16)</td><td>16 / 16</td><td>65,534</td><td>Medium orgs</td></tr>
+        <tr><td>C</td><td>192–223</td><td>255.255.255.0 (/24)</td><td>24 / 8</td><td>254</td><td>Small networks</td></tr>
+        <tr><td>D</td><td>224–239</td><td>N/A</td><td>N/A</td><td>N/A</td><td>Multicast</td></tr>
+        <tr><td>E</td><td>240–255</td><td>N/A</td><td>N/A</td><td>N/A</td><td>Reserved</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Note: 127.x.x.x is reserved for loopback (localhost). Classful addressing is obsolete — modern networks use CIDR. But classes still appear on CCNA exams and in conversation.</p>
+
+  <h2>Subnet Masks & CIDR</h2>
+  <p>A <strong>subnet mask</strong> is always consecutive 1s followed by consecutive 0s in binary. The 1s mark the network bits; the 0s mark the host bits.</p>
+  <p>255.255.255.0 in binary = <code>11111111.11111111.11111111.00000000</code> — 24 ones, 8 zeros → written as <strong>/24</strong> in CIDR notation. CIDR (Classless Inter-Domain Routing) simply counts the number of 1-bits in the mask.</p>
+  <p><strong>The two key formulas:</strong><br>
+  Usable hosts per subnet = <strong>2^(host bits) − 2</strong> (subtract network address + broadcast)<br>
+  Number of subnets = <strong>2^(borrowed bits)</strong> (bits borrowed from host portion)</p>
+
+  <h2>The Magic Number Method — Fastest Subnetting</h2>
+  <p>For the exam, you need speed. The <strong>magic number</strong> = 256 − (subnet mask interesting octet). Subnets increment by the magic number.</p>
+  <p><strong>Example:</strong> Given 192.168.1.0/26.<br>
+  /26 mask = 255.255.255.<strong>192</strong>. Magic number = 256 − 192 = <strong>64</strong>.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Subnet</th><th>Network Address</th><th>First Host</th><th>Last Host</th><th>Broadcast</th></tr></thead>
+      <tbody>
+        <tr><td>1st</td><td>192.168.1.0</td><td>192.168.1.1</td><td>192.168.1.62</td><td>192.168.1.63</td></tr>
+        <tr><td>2nd</td><td>192.168.1.64</td><td>192.168.1.65</td><td>192.168.1.126</td><td>192.168.1.127</td></tr>
+        <tr><td>3rd</td><td>192.168.1.128</td><td>192.168.1.129</td><td>192.168.1.190</td><td>192.168.1.191</td></tr>
+        <tr><td>4th</td><td>192.168.1.192</td><td>192.168.1.193</td><td>192.168.1.254</td><td>192.168.1.255</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Step-by-Step Subnetting Example</h2>
+  <p><strong>Question:</strong> Host 172.16.50.200/20 — find the network address, broadcast, and usable range.</p>
+  <p><strong>Step 1:</strong> /20 mask = 255.255.<strong>240</strong>.0. Interesting octet = 3rd. Magic number = 256 − 240 = <strong>16</strong>.</p>
+  <p><strong>Step 2:</strong> Subnets in 3rd octet: 0, 16, 32, 48, <strong>64</strong>… Value 50 falls between 48 and 64.</p>
+  <p><strong>Step 3:</strong> Network = 172.16.<strong>48</strong>.0 | Broadcast = 172.16.<strong>63</strong>.255</p>
+  <p><strong>Step 4:</strong> First host = 172.16.48.1 | Last host = 172.16.63.254</p>
+  <p><strong>Step 5:</strong> Host bits = 32 − 20 = 12 → 2^12 − 2 = <strong>4,094 usable hosts</strong>.</p>
+
+  <h2>CIDR Quick Reference — Memorise This Table</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>CIDR</th><th>Mask</th><th>Hosts</th><th>Use Case</th></tr></thead>
+      <tbody>
+        <tr><td>/24</td><td>255.255.255.0</td><td>254</td><td>Standard LAN segment</td></tr>
+        <tr><td>/25</td><td>255.255.255.128</td><td>126</td><td>Split /24 in half</td></tr>
+        <tr><td>/26</td><td>255.255.255.192</td><td>62</td><td>Medium department</td></tr>
+        <tr><td>/27</td><td>255.255.255.224</td><td>30</td><td>Small department</td></tr>
+        <tr><td>/28</td><td>255.255.255.240</td><td>14</td><td>Small group</td></tr>
+        <tr><td>/29</td><td>255.255.255.248</td><td>6</td><td>Very small group</td></tr>
+        <tr><td>/30</td><td>255.255.255.252</td><td>2</td><td>Point-to-point WAN links</td></tr>
+        <tr><td>/31</td><td>255.255.255.254</td><td>2 (no bcast)</td><td>P2P links (RFC 3021, Cisco supported)</td></tr>
+        <tr><td>/32</td><td>255.255.255.255</td><td>1 host</td><td>Loopback / specific host routes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Why /30 for WAN links?</strong> A /30 gives exactly 4 addresses: 1 network, 2 usable hosts (one per router), 1 broadcast. Using a /24 here wastes 252 addresses. ISPs use /30 or /31 on every point-to-point link to conserve address space.</p>
+
+  <h2>IP Address Classes</h2>
+  <p>Private IP ranges (RFC 1918) — these are not routed on the public internet and can be reused freely inside any organisation:</p>
+
+  <h2>Private IP Ranges</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Class</th><th>Private Range</th><th>CIDR</th><th>Typical Use</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>10.0.0.0 – 10.255.255.255</td><td>10.0.0.0/8</td><td>Large enterprise networks</td></tr>
+        <tr><td>B</td><td>172.16.0.0 – 172.31.255.255</td><td>172.16.0.0/12</td><td>Medium enterprise networks</td></tr>
+        <tr><td>C</td><td>192.168.0.0 – 192.168.255.255</td><td>192.168.0.0/16</td><td>Home and small office networks</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>NAT (Network Address Translation) allows many private IPs to share one public IP — this is why your home has one public IP but tens of devices. Your router translates between private (192.168.x.x) and the public IP assigned by your ISP.</p>
+
+  <h2>VLSM — Variable Length Subnet Masking</h2>
+  <p>VLSM lets you assign different subnet sizes to different parts of the network — fitting each subnet precisely to its needs instead of wasting addresses with uniform sizing.</p>
+  <p><strong>VLSM example</strong> using 192.168.1.0/24, allocating for Sales (50 hosts), HR (20), IT (10), Management (5), WAN link (2):</p>
+  <ul>
+    <li>Sales (50 hosts): 192.168.1.0/<strong>26</strong> → 62 hosts ✓</li>
+    <li>HR (20 hosts): 192.168.1.64/<strong>27</strong> → 30 hosts ✓</li>
+    <li>IT (10 hosts): 192.168.1.96/<strong>28</strong> → 14 hosts ✓</li>
+    <li>Management (5 hosts): 192.168.1.112/<strong>29</strong> → 6 hosts ✓</li>
+    <li>WAN link: 192.168.1.120/<strong>30</strong> → 2 hosts ✓</li>
+    <li>Remaining: 192.168.1.124–192.168.1.255 → saved for future ✓</li>
+  </ul>
+
+  <h2>Common Subnetting Mistakes</h2>
+  <ul>
+    <li><strong>Assigning the network address to a host:</strong> The first address in every subnet (e.g., 192.168.1.0) is reserved — assigning it to a device causes silent routing failures.</li>
+    <li><strong>Assigning the broadcast address:</strong> The last address (e.g., 192.168.1.255 for /24) is broadcast — packets sent here go to ALL devices in the subnet.</li>
+    <li><strong>Mismatched masks between routers:</strong> Both sides of a link must have the same subnet mask or they'll be on different networks and cannot communicate, even with "correct" IPs.</li>
+    <li><strong>Confusing wildcard masks with subnet masks:</strong> Cisco ACLs use wildcard masks (inverse of subnet mask). /24 (255.255.255.0) → wildcard 0.0.0.255. Mixing these up is a top exam mistake.</li>
+  </ul>
+
+  <div class="cta">
+    <h3>Practice Subnetting in Our Free CCNA Course</h3>
+    <p>Subnetting drills, VLSM exercises, and timed exam-style practice — free Arabic CCNA course.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/what-is-networking.html" class="related-card">
+      <div class="related-card-icon">📡</div>
+      <div class="related-card-title">What is Networking?</div>
+      <div class="related-card-desc">Fundamentals of computer networking explained.</div>
+    </a>
+    <a href="/osi-model.html" class="related-card">
+      <div class="related-card-icon">🧱</div>
+      <div class="related-card-title">OSI Model Explained</div>
+      <div class="related-card-desc">All 7 layers with real-world examples and protocols.</div>
+    </a>
+    <a href="/network-protocols.html" class="related-card">
+      <div class="related-card-icon">📋</div>
+      <div class="related-card-title">Network Protocols</div>
+      <div class="related-card-desc">TCP, UDP, HTTP, DNS and all key protocols explained.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var el = document.getElementById('readProgress');
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    el.style.width = pct + '%';
+    var btn = document.getElementById('scrollTop');
+    btn.classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

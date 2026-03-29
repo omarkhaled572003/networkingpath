@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>What is Networking? A Complete Beginner's Guide – NetworkingPath</title>
+  <!-- Open Graph -->
+  <meta property="og:title" content="What is Networking? A Complete Beginner's Guide"/>
+  <meta property="og:description" content="Learn what computer networking is, types of networks (LAN, WAN, MAN), and why networking skills are essential in today's tech world."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/what-is-networking.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="What is Networking? A Complete Beginner's Guide"/>
+  <meta name="twitter:description" content="Learn what computer networking is, types of networks (LAN, WAN, MAN), and why networking skills are essential."/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta name="description" content="Learn what computer networking is, how it works, types of networks (LAN, WAN, MAN), and why networking skills are essential in today's tech world."/>
+  <meta name="keywords" content="what is networking, computer networking, LAN WAN MAN, networking basics, network types, networking for beginners"/>
+  <link rel="canonical" href="https://networking-path.web.app/what-is-networking.html"/>
+    <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What is Networking? A Complete Beginner's Guide",
+    "description": "Learn what computer networking is, how it works, types of networks (LAN, WAN, MAN), and why networking skills are essential.",
+    "url": "https://networking-path.web.app/what-is-networking.html",
+    "image": "https://networking-path.web.app/icon-512.png.png",
+    "author": {"@type": "Organization", "name": "NetworkingPath"},
+    "publisher": {"@type": "Organization", "name": "NetworkingPath", "logo": {"@type": "ImageObject", "url": "https://networking-path.web.app/icon-512.png.png"}},
+    "datePublished": "2025-03-09",
+    "dateModified": "2025-03-09"
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #0e1219;
+      --surface2: #141922;
+      --red: #E8453C;
+      --red2: #ff6b5b;
+      --text: #f0f2f7;
+      --muted: #6b7280;
+      --border: #1c2233;
+      --green: #22d3a0;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    html{scroll-behavior:smooth;}
+    body{background:var(--bg);color:var(--text);font-family:'Instrument Sans',sans-serif;font-weight:300;line-height:1.8;min-height:100vh;overflow-x:hidden;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,11,16,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:18px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;color:var(--text);text-decoration:none;letter-spacing:.5px;}
+    .nav-logo span{color:var(--red);}
+    .nav-back{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.85rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--red);}
+
+    /* HERO */
+    .hero{padding:80px 5% 60px;max-width:860px;margin:0 auto;position:relative;}
+    .hero::before{content:'';position:absolute;top:-100px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(232,69,60,.08) 0%,transparent 70%);pointer-events:none;}
+    .tag{display:inline-flex;align-items:center;gap:7px;background:rgba(232,69,60,.1);border:1px solid rgba(232,69,60,.25);color:var(--red);font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:4px;margin-bottom:24px;}
+    h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1.1;margin-bottom:20px;letter-spacing:-.02em;}
+    h1 em{font-style:normal;color:var(--red);}
+    .hero-meta{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:.82rem;margin-bottom:28px;}
+    .hero-meta span{display:flex;align-items:center;gap:5px;}
+    .hero-intro{font-size:1.08rem;color:#a0a8b8;line-height:1.9;border-left:3px solid var(--red);padding-left:20px;}
+
+    /* CONTENT */
+    article{max-width:860px;margin:0 auto;padding:0 5% 80px;}
+    h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--text);margin:52px 0 16px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:22px;background:var(--red);border-radius:2px;flex-shrink:0;}
+    h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:600;color:var(--text);margin:28px 0 10px;}
+    p{color:#b0b8cc;margin-bottom:16px;font-size:.97rem;}
+    strong{color:var(--text);font-weight:500;}
+
+    /* CARDS */
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:24px 0 32px;}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--red);transform:translateY(-3px);}
+    .card-icon{font-size:1.8rem;margin-bottom:10px;}
+    .card h3{font-size:.92rem;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.83rem;margin:0;color:var(--muted);}
+
+    /* HIGHLIGHT BOX */
+    .highlight{background:linear-gradient(135deg,rgba(232,69,60,.08),rgba(232,69,60,.03));border:1px solid rgba(232,69,60,.2);border-radius:12px;padding:24px 28px;margin:28px 0;}
+    .highlight p{margin:0;color:#c0c8d8;}
+
+    /* TABLE */
+    .table-wrap{overflow-x:auto;margin:24px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.88rem;}
+    thead tr{background:var(--surface2);}
+    th{padding:12px 16px;text-align:right;font-family:'Syne',sans-serif;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:12px 16px;border-bottom:1px solid var(--border);color:#b0b8cc;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--surface);color:var(--text);}
+    .badge{display:inline-block;padding:3px 10px;border-radius:4px;font-size:.72rem;font-weight:500;}
+    .badge-red{background:rgba(232,69,60,.15);color:var(--red);}
+    .badge-green{background:rgba(34,211,160,.12);color:var(--green);}
+    .badge-blue{background:rgba(79,142,247,.12);color:#4f8ef7;}
+
+    /* CTA */
+    .cta{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:52px;}
+    .cta h3{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);margin-bottom:22px;font-size:.92rem;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:500;font-size:.9rem;transition:background .2s,transform .2s;}
+    .btn:hover{background:var(--red2);transform:translateY(-2px);}
+
+    footer{text-align:center;padding:24px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--red);}
+
+    @media(max-width:600px){.hero{padding:50px 5% 36px;}.card-grid{grid-template-columns:1fr 1fr;}}
+  
+    /* PROGRESS BAR */
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,#E8453C,#ff6b5b);z-index:9999;transition:width .1s;}
+    /* SCROLL TO TOP */
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:#E8453C;color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(232,69,60,.4);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{background:#c73b33;transform:translateY(-3px)!important;}
+
+  
+    /* RELATED ARTICLES */
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text,#f0f0f0);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:#E8453C;border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1,#0c0f18);border:1px solid var(--border,#1c2233);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:#E8453C;transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text,#f0f0f0);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted,#636b7e);line-height:1.55;}
+
+    /* DARK/LIGHT MODE */
+    .theme-toggle{background:none;border:1px solid var(--border,#1c2233);color:var(--muted,#636b7e);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;}
+    .theme-toggle:hover{border-color:#E8453C;color:#E8453C;}
+    body.light{--bg:#f5f5f5;--s1:#ffffff;--s2:#f0f0f0;--text:#111;--muted:#555;--border:#ddd;}
+    body.light nav{background:rgba(245,245,245,.93);}
+    body.light footer{background:#f0f0f0;border-color:#ddd;}
+
+  
+    /* share bar */
+    .share-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:32px 0 0;}
+    .share-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+    .share-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:.78rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:opacity .2s,transform .2s;}
+    .share-btn:hover{opacity:.85;transform:translateY(-2px);}
+    .share-btn.twitter{background:#1a8cd8;color:#fff;}
+    .share-btn.linkedin{background:#0a66c2;color:#fff;}
+    .share-btn.copy{background:var(--s2);color:var(--text);border:1px solid var(--border);}
+    .share-btn.copy.copied{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  
+    /* ===== RATING & COMMENTS ===== */
+    .rc-section{max-width:860px;margin:0 auto;padding:0 5% 50px;}
+    .rc-title{font-size:1.05rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text);}
+    .rc-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+
+    /* stars */
+    .stars-wrap{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+    .stars-left{text-align:center;min-width:80px;}
+    .stars-avg{font-size:2.8rem;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1;color:var(--text);}
+    .stars-count{font-size:.72rem;color:var(--muted);margin-top:4px;}
+    .stars-divider{width:1px;height:60px;background:var(--border);}
+    .stars-right{flex:1;}
+    .stars-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+    .star-label{font-size:.72rem;color:var(--muted);width:28px;text-align:right;flex-shrink:0;}
+    .star-bar-wrap{flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;}
+    .star-bar-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .6s ease;}
+    .star-bar-cnt{font-size:.68rem;color:var(--muted);width:20px;font-family:'JetBrains Mono',monospace;}
+
+    /* user rating */
+    .rate-wrap{text-align:center;padding:10px 0;}
+    .rate-label{font-size:.78rem;color:var(--muted);margin-bottom:10px;}
+    .rate-stars{display:flex;gap:6px;justify-content:center;font-size:1.8rem;cursor:pointer;}
+    .rate-stars span{transition:transform .15s;user-select:none;opacity:.35;}
+    .rate-stars span:hover,.rate-stars span.active{opacity:1;transform:scale(1.2);}
+    .rate-done{font-size:.8rem;color:var(--accent);font-weight:600;margin-top:8px;min-height:20px;}
+
+    /* comments */
+    .comments-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+    .comment-item{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+    .comment-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+    .comment-avatar{width:32px;height:32px;border-radius:8px;background:rgba(232,69,60,.1);border:1px solid rgba(232,69,60,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--accent);flex-shrink:0;}
+    .comment-name{font-size:.85rem;font-weight:600;color:var(--text);}
+    .comment-time{font-size:.68rem;color:var(--muted);margin-right:auto;}
+    .comment-stars{font-size:.7rem;letter-spacing:1px;color:var(--accent);}
+    .comment-text{font-size:.83rem;color:#8890a8;line-height:1.75;}
+    .comment-empty{text-align:center;padding:28px;color:var(--muted);font-size:.82rem;}
+
+    /* add comment form */
+    .comment-form{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:20px 24px;}
+    .comment-form h4{font-size:.85rem;font-weight:700;margin-bottom:14px;color:var(--text);}
+    .cf-row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+    .cf-field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px;}
+    .cf-field label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+    .cf-field input,.cf-field textarea{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:.83rem;font-family:inherit;outline:none;resize:none;transition:border-color .2s;}
+    .cf-field input:focus,.cf-field textarea:focus{border-color:var(--accent);}
+    .cf-field input::placeholder,.cf-field textarea::placeholder{color:var(--muted);}
+    .cf-rate{margin-bottom:12px;}
+    .cf-rate label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;}
+    .cf-stars{display:flex;gap:5px;font-size:1.5rem;cursor:pointer;}
+    .cf-stars span{opacity:.3;transition:opacity .15s,transform .15s;user-select:none;}
+    .cf-stars span:hover,.cf-stars span.sel{opacity:1;transform:scale(1.15);}
+    .btn-comment{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s;margin-top:4px;}
+    .btn-comment:hover{opacity:.85;}
+    .btn-comment:disabled{opacity:.4;cursor:not-allowed;}
+    .cf-msg{font-size:.76rem;font-weight:600;margin-top:8px;min-height:18px;}
+    .cf-msg.ok{color:var(--green, #22c55e);}
+    .cf-msg.err{color:var(--accent);}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <a href="/" class="nav-back">← Back to Home</a>
+  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+</nav>
+
+<div class="hero">
+  <div class="tag">📡 Beginner's Guide</div>
+  <h1>What is <em>Computer</em><br>Networking?</h1>
+  <div class="hero-meta">
+    <span>📖 7 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ Fundamentals</span>
+  </div>
+  <p class="hero-intro">Computer networking is the foundation of the modern digital world. From sending a WhatsApp message to streaming a YouTube video — it all runs on networks. This guide breaks down exactly what networking is, how it works, and why learning it is one of the best career moves you can make.</p>
+</div>
+
+<article>
+  <div class="share-bar">
+    <span class="share-label">Share</span>
+    <a class="share-btn twitter" id="shareTwitter" href="#" target="_blank" rel="noopener">𝕏 Twitter</a>
+    <a class="share-btn linkedin" id="shareLinkedin" href="#" target="_blank" rel="noopener">in LinkedIn</a>
+    <button class="share-btn copy" id="shareCopy">🔗 Copy Link</button>
+  </div>
+
+  <h2>The Simple Definition</h2>
+  <p><strong>Computer networking</strong> is the practice of connecting computers and other devices so they can share resources, exchange data, and communicate. A network can be two computers joined by a cable in a bedroom — or billions of devices connected across every continent. Both are networks; the principles are the same at every scale.</p>
+  <p>At its core, networking answers one question: how does data get from point A to point B, reliably and efficiently? The answer involves physical media to carry signals, protocols to define communication rules, addressing systems to identify every device, and software to manage the whole operation. Networking is the invisible infrastructure that makes the modern world work.</p>
+
+  <h2>Why Does Networking Matter?</h2>
+  <p>Every piece of modern technology depends on networking. Cloud computing requires networks. Cybersecurity protects networks. Web development runs on networks. AI models are trained on data centres connected by ultra-high-speed networks. IoT devices communicate over networks. A career in networking is the foundation from which every IT specialisation branches.</p>
+  <p>More practically: without networking, you cannot send an email, stream a video, use a cloud application, make a video call, use a bank's ATM, or load any website. The 2020s internet carries over 5 exabytes of data per day — all of it routed by the networking principles you're about to learn.</p>
+
+  <h2>A Brief History of Networking</h2>
+  <p><strong>1969 — ARPANET:</strong> The US DoD funded the first packet-switched network. Four universities were connected. On October 29, 1969, the first message ("lo" — the system crashed before completing "login") was sent from UCLA to Stanford. This is the direct ancestor of the internet.</p>
+  <p><strong>1973 — TCP/IP:</strong> Vint Cerf and Bob Kahn developed the concept of Transmission Control Protocol and Internet Protocol — the suite that would become the internet's foundation. TCP handles reliable delivery; IP handles addressing and routing.</p>
+  <p><strong>1983 — "Flag Day":</strong> All ARPANET computers switched to TCP/IP on January 1, 1983. The modern internet was formally born.</p>
+  <p><strong>1989 — World Wide Web:</strong> Tim Berners-Lee at CERN proposed HTTP, HTML, and URLs, layered on top of the internet. Made networking accessible to everyone, not just engineers.</p>
+  <p><strong>1990s–present:</strong> Commercial ISPs, broadband, Wi-Fi, smartphones, cloud computing, 5G, and IoT continuously reshape what networking means.</p>
+
+  <h2>Types of Networks</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Full Name</th><th>Range</th><th>Real Example</th></tr></thead>
+      <tbody>
+        <tr><td>PAN</td><td>Personal Area Network</td><td>~1–10 m</td><td>Bluetooth headphones, smartwatch, AirDrop between phones</td></tr>
+        <tr><td>LAN</td><td>Local Area Network</td><td>Single building / floor</td><td>Office network, home network, school computer lab</td></tr>
+        <tr><td>WLAN</td><td>Wireless LAN</td><td>Same as LAN wirelessly</td><td>Coffee shop Wi-Fi, university campus wireless</td></tr>
+        <tr><td>CAN</td><td>Campus Area Network</td><td>Multiple buildings on one site</td><td>University campus, corporate headquarters campus</td></tr>
+        <tr><td>MAN</td><td>Metropolitan Area Network</td><td>City-wide</td><td>City government network, metro fibre rings</td></tr>
+        <tr><td>WAN</td><td>Wide Area Network</td><td>Country / continent / global</td><td>The internet, MPLS corporate WAN, 4G/5G mobile</td></tr>
+        <tr><td>SAN</td><td>Storage Area Network</td><td>Data centre</td><td>High-speed dedicated network for storage arrays</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Network Topologies</h2>
+  <p>Topology describes how devices are physically or logically arranged and connected:</p>
+  <ul>
+    <li><strong>Star:</strong> All devices connect to a central switch. The dominant modern LAN topology. Easy to troubleshoot — one cable breaks, only that device is affected. The switch is a potential single point of failure; use redundant switches for critical networks.</li>
+    <li><strong>Bus:</strong> All devices share one backbone cable. Historical — used with coaxial Ethernet. A single cable break kills the entire segment. Replaced completely by star + switch.</li>
+    <li><strong>Ring:</strong> Each device connects to exactly two others in a circle. Used in older Token Ring networks and still in some WAN technologies (SONET/SDH rings with automatic failover). FDDI used dual counter-rotating rings for redundancy.</li>
+    <li><strong>Mesh:</strong> Every device connects to every other device. Maximum redundancy — any link failure has multiple alternatives. Full mesh requires n(n-1)/2 connections; expensive. Used in WAN and critical core links. Partial mesh balances cost and redundancy.</li>
+    <li><strong>Hybrid:</strong> Real-world networks combine topologies. Enterprise design: star at the access layer (devices to access switches), partial mesh at distribution layer, full mesh at core. This is Cisco's 3-tier hierarchical model.</li>
+  </ul>
+
+  <h2>How Does Data Travel Across a Network?</h2>
+  <p>Data is broken into <strong>packets</strong> before transmission. Each packet contains: a header (source IP, destination IP, protocol, TTL, and other control info) and the payload (the actual data). Dividing data into packets allows multiple devices to share the same link simultaneously — this is <strong>packet switching</strong>, the fundamental concept behind modern networking.</p>
+  <p>Each packet is independently routed from source to destination. They may travel different paths and arrive out of order — TCP reassembles them in order at the destination. This is why a video stream and a file download can share the same link simultaneously without blocking each other.</p>
+  <p>Every device on a network has two addresses: a <strong>MAC address</strong> (Layer 2 — 48-bit hardware address burned in by the manufacturer, used for local LAN delivery between directly connected devices) and an <strong>IP address</strong> (Layer 3 — logical address assigned by an admin or DHCP, used for routing between networks). Understanding when each address is used is fundamental to networking.</p>
+
+  <h2>Network Devices — What Each One Does</h2>
+  <ul>
+    <li><strong>NIC (Network Interface Card):</strong> The hardware in your device that connects it to the network. Contains the MAC address. Can be Ethernet (wired) or Wi-Fi (wireless).</li>
+    <li><strong>Hub (Legacy — Layer 1):</strong> Receives a frame and copies it out all other ports. Every device sees every frame. Creates one large collision domain. Replaced by switches decades ago.</li>
+    <li><strong>Switch (Layer 2):</strong> Learns which MAC is on which port (CAM table). Forwards frames only to the correct port. Each port is its own collision domain. VLANs create logical segmentation. The heart of every modern LAN.</li>
+    <li><strong>Router (Layer 3):</strong> Connects different IP networks. Makes forwarding decisions based on destination IP address and routing table. Performs NAT, DHCP, ACLs, and WAN connectivity. Without routers, you can't leave your local subnet.</li>
+    <li><strong>Firewall:</strong> Filters traffic between network zones based on rules. Can be stateful (tracks connection state) or NGFW (deep packet inspection + application awareness). First line of perimeter defence.</li>
+    <li><strong>Access Point (AP):</strong> Extends the wired network wirelessly. Converts Ethernet to 802.11 radio signals. In enterprise: lightweight APs managed by a WLC (Wireless LAN Controller).</li>
+    <li><strong>Modem:</strong> Modulates/demodulates signals between your ISP's medium (DSL, cable, fibre) and your router's Ethernet. The device your ISP gives you is usually a modem + router + AP combined.</li>
+  </ul>
+
+  <h2>Wired vs. Wireless Networks</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Wired (Ethernet)</th><th>Wireless (Wi-Fi)</th></tr></thead>
+      <tbody>
+        <tr><td>Speed</td><td>1 Gbps – 400 Gbps per link</td><td>Up to 9.6 Gbps (Wi-Fi 6, theoretical)</td></tr>
+        <tr><td>Latency</td><td>Very low (&lt;1 ms)</td><td>Higher (5–30 ms typical)</td></tr>
+        <tr><td>Reliability</td><td>Highly reliable</td><td>Subject to interference</td></tr>
+        <tr><td>Security</td><td>Physical access required</td><td>Signal accessible to nearby attackers</td></tr>
+        <tr><td>Mobility</td><td>Device must be stationary</td><td>Full mobility within coverage area</td></tr>
+        <tr><td>Installation</td><td>Requires cable runs</td><td>No cable runs to end devices</td></tr>
+        <tr><td>Best for</td><td>Servers, desktops, fixed equipment</td><td>Laptops, phones, IoT, mobile users</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>The OSI Model — Networking's Blueprint</h2>
+  <p>The <strong>OSI model</strong> divides network communication into 7 layers. Every network function maps to a layer: Physical (cables, signals), Data Link (MAC, Ethernet, switches), Network (IP, routers), Transport (TCP/UDP, ports), Session, Presentation (encryption, formats), Application (HTTP, DNS, SMTP). Network engineers use OSI daily for troubleshooting — "it's a Layer 2 problem" immediately tells you to look at switching, VLANs, and MACs rather than IP addresses or applications.</p>
+
+  <h2>Why Learn Networking?</h2>
+  <p>Networking is one of the highest-ROI skills in IT. Network engineers are consistently among the top-earning IT professionals. The CCNA certification (Cisco's entry-level) opens doors to network engineer roles with starting salaries of $55,000–$80,000 in the US. CCNP pushes that to $80,000–$120,000+. Beyond salary: virtually every IT role — cloud, security, DevOps, SRE — requires networking fundamentals. Understanding how packets flow, why DNS fails, how VLANs segment traffic, and what causes latency makes you a better engineer in any specialisation.</p>
+
+  <div class="cta">
+    <h3>Start Your Networking Journey — Free CCNA Course</h3>
+    <p>Comprehensive Arabic CCNA course covering all fundamentals with labs and quizzes — completely free.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/osi-model.html" class="related-card">
+      <div class="related-card-icon">🧱</div>
+      <div class="related-card-title">OSI Model Explained</div>
+      <div class="related-card-desc">All 7 layers with real-world examples and protocols.</div>
+    </a>
+    <a href="/ccna-roadmap.html" class="related-card">
+      <div class="related-card-icon">🗺️</div>
+      <div class="related-card-title">CCNA Roadmap 2025</div>
+      <div class="related-card-desc">Step-by-step guide to pass the CCNA 200-301 exam.</div>
+    </a>
+    <a href="/networking-tools.html" class="related-card">
+      <div class="related-card-icon">🛠️</div>
+      <div class="related-card-title">Networking Tools</div>
+      <div class="related-card-desc">Essential tools every network engineer needs.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+
+<div class="read-progress" id="readProgress"></div>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  window.addEventListener('scroll', function(){
+    var el = document.getElementById('readProgress');
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    el.style.width = pct + '%';
+    var btn = document.getElementById('scrollTop');
+    if(scrollTop > 300){ btn.classList.add('show'); }
+    else { btn.classList.remove('show'); }
+  });
+</script>
+
+
+<script>
+  // Theme toggle
+  (function(){
+    var saved = localStorage.getItem('np_article_theme');
+    if(saved === 'light') document.body.classList.add('light');
+  })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light') ? '🌙 Dark' : '☀️ Light';
+  }
+</script>
+
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, doc, updateDoc, increment, getDoc, setDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const app = initializeApp({
+    apiKey:"AIzaSyBczCtpAEw55p3JuRTBRm-ilc-Itu0HRKY",
+    authDomain:"networking-path.firebaseapp.com",
+    projectId:"networking-path",
+    storageBucket:"networking-path.firebasestorage.app",
+    messagingSenderId:"434930535189",
+    appId:"1:434930535189:web:f5cec4e2e1ef27006cf71c"
+  });
+  const db = getFirestore(app);
+  const ARTICLE = "what-is-networking";
+  let cfRating = 0;
+
+  // ---- live comments ----
+  const cq = query(collection(db,"article_comments"), orderBy("ts","desc"), limit(30));
+  onSnapshot(cq, snap => {
+    const all = snap.docs.map(d=>d.data()).filter(d=>d.article===ARTICLE);
+    renderComments(all);
+  });
+
+  // ---- live ratings ----
+  const rRef = doc(db,"article_ratings",ARTICLE);
+  onSnapshot(rRef, snap => {
+    if(snap.exists()){
+      const d = snap.data();
+      const total = (d.c1||0)+(d.c2||0)+(d.c3||0)+(d.c4||0)+(d.c5||0);
+      const sum = (d.c1||0)*1+(d.c2||0)*2+(d.c3||0)*3+(d.c4||0)*4+(d.c5||0)*5;
+      const avg = total>0?(sum/total).toFixed(1):'–';
+      document.getElementById('avgRating').textContent = avg;
+      document.getElementById('ratingCount').textContent = total+' تقييم';
+      [1,2,3,4,5].forEach(n=>{
+        const cnt = d['c'+n]||0;
+        document.getElementById('cnt'+n).textContent = cnt;
+        document.getElementById('bar'+n).style.width = total>0?Math.round((cnt/total)*100)+'%':'0%';
+      });
+    }
+  });
+
+  // ---- quick star rating ----
+  var alreadyRated = localStorage.getItem('np_rated_'+ARTICLE);
+  var rateStars = document.getElementById('rateStars');
+  if(alreadyRated){
+    document.getElementById('rateDone').textContent = 'شكراً على تقييمك ⭐ '+alreadyRated+'/5';
+    highlightStars(rateStars, parseInt(alreadyRated));
+  }
+  rateStars.addEventListener('click', async function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star||alreadyRated) return;
+    var v = parseInt(star.dataset.v);
+    alreadyRated = v;
+    localStorage.setItem('np_rated_'+ARTICLE, v);
+    highlightStars(rateStars, v);
+    document.getElementById('rateDone').textContent = 'شكراً على تقييمك ⭐ '+v+'/5';
+    try{
+      const snap = await getDoc(rRef);
+      if(snap.exists()){ await updateDoc(rRef,{['c'+v]:increment(1)}); }
+      else{ await setDoc(rRef,{c1:0,c2:0,c3:0,c4:0,c5:0,['c'+v]:1}); }
+    }catch(e){}
+  });
+  rateStars.addEventListener('mouseover', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star||alreadyRated) return;
+    highlightStars(rateStars, parseInt(star.dataset.v));
+  });
+  rateStars.addEventListener('mouseleave', function(){
+    if(!alreadyRated) highlightStars(rateStars, 0);
+    else highlightStars(rateStars, parseInt(alreadyRated));
+  });
+
+  // ---- cf stars ----
+  var cfStarsEl = document.getElementById('cfStars');
+  cfStarsEl.addEventListener('click', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star) return;
+    cfRating = parseInt(star.dataset.v);
+    highlightStars(cfStarsEl, cfRating);
+  });
+  cfStarsEl.addEventListener('mouseover', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star) return;
+    highlightStars(cfStarsEl, parseInt(star.dataset.v));
+  });
+  cfStarsEl.addEventListener('mouseleave', function(){
+    highlightStars(cfStarsEl, cfRating);
+  });
+
+  // ---- submit comment ----
+  window.submitComment = async function(){
+    var name = document.getElementById('cfName').value.trim();
+    var text = document.getElementById('cfText').value.trim();
+    var msg  = document.getElementById('cfMsg');
+    var btn  = document.getElementById('cfBtn');
+    if(!name){ msg.className='cf-msg err'; msg.textContent='⚠️ اكتب اسمك.'; return; }
+    if(!text||text.length<5){ msg.className='cf-msg err'; msg.textContent='⚠️ اكتب تعليقاً مفيداً.'; return; }
+    btn.disabled=true; msg.className='cf-msg'; msg.textContent='جاري الإرسال...';
+    try{
+      await addDoc(collection(db,"article_comments"),{
+        article:ARTICLE, name, text, rating:cfRating||null, ts:serverTimestamp()
+      });
+      // also update rating if given
+      if(cfRating>0){
+        const snap2 = await getDoc(rRef);
+        if(snap2.exists()){ await updateDoc(rRef,{['c'+cfRating]:increment(1)}); }
+        else{ await setDoc(rRef,{c1:0,c2:0,c3:0,c4:0,c5:0,['c'+cfRating]:1}); }
+      }
+      msg.className='cf-msg ok'; msg.textContent='✅ تم إرسال تعليقك! شكراً 🙏';
+      document.getElementById('cfName').value='';
+      document.getElementById('cfText').value='';
+      cfRating=0; highlightStars(cfStarsEl,0);
+      btn.disabled=false;
+    }catch(e){
+      msg.className='cf-msg err'; msg.textContent='❌ خطأ، حاول تاني.';
+      btn.disabled=false;
+    }
+  };
+
+  // ---- render comments ----
+  function renderComments(list){
+    var el = document.getElementById('commentsList');
+    if(!list.length){ el.innerHTML='<div class="comment-empty">لا يوجد تعليقات بعد — كن أول من يعلق! 🎉</div>'; return; }
+    el.innerHTML = list.map(c=>{
+      var stars = c.rating ? '⭐'.repeat(c.rating) : '';
+      var time = c.ts?.toDate ? timeAgo(c.ts.toDate()) : '';
+      return `<div class="comment-item">
+        <div class="comment-header">
+          <div class="comment-avatar">${c.name[0].toUpperCase()}</div>
+          <div class="comment-name">${esc(c.name)}</div>
+          ${stars?`<div class="comment-stars">${stars}</div>`:''}
+          <div class="comment-time">${time}</div>
+        </div>
+        <div class="comment-text">${esc(c.text)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function highlightStars(el, v){
+    el.querySelectorAll('span').forEach(s=>{
+      s.classList.toggle('active', parseInt(s.dataset.v)<=v);
+      s.classList.toggle('sel', parseInt(s.dataset.v)<=v);
+    });
+  }
+
+  function esc(s){ return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+
+  function timeAgo(date){
+    var diff = Math.floor((Date.now()-date)/1000);
+    if(diff<60) return 'الآن';
+    if(diff<3600) return Math.floor(diff/60)+' دقيقة';
+    if(diff<86400) return Math.floor(diff/3600)+' ساعة';
+    return Math.floor(diff/86400)+' يوم';
+  }
+</script>
+
+</body>
+</html>

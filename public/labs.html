@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Lab Scenarios – NetworkingPath</title>
+<meta name="description" content="سيناريوهات Packet Tracer جاهزة — VLANs، OSPF، STP، ACL للـ CCNA والـ CCNP"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --bg:#07080f;--bg2:#0d0f1a;--card:#111320;--card2:#161929;
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.13);
+  --text:#e8eaf6;--muted:#6b7280;--dim:#9ca3af;
+  --red:#E8453C;--blue:#3b82f6;--green:#10b981;
+  --purple:#8b5cf6;--yellow:#f59e0b;--cyan:#06b6d4;
+  --orange:#f97316;
+}
+*{-webkit-font-smoothing:antialiased;}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* ANIMATED BG */
+.bg-orbs{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);animation:orbFloat 12s ease-in-out infinite;}
+.orb1{width:500px;height:500px;background:rgba(59,130,246,.06);top:-150px;right:-100px;animation-delay:0s;}
+.orb2{width:400px;height:400px;background:rgba(139,92,246,.05);bottom:-100px;left:-80px;animation-delay:-4s;}
+.orb3{width:300px;height:300px;background:rgba(232,69,60,.04);top:40%;left:40%;animation-delay:-8s;}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+
+/* GRID LINES */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(7,8,15,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;letter-spacing:-.02em;}
+.logo span{color:var(--blue);}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.back{font-size:.75rem;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:7px;border:1px solid var(--border);transition:all .2s;display:flex;align-items:center;gap:6px;}
+.back:hover{color:var(--text);border-color:var(--border2);}
+.lang-t{display:flex;background:var(--card);border:1px solid var(--border);border-radius:7px;overflow:hidden;}
+.lang-t button{background:none;border:none;padding:6px 13px;font-family:'Cairo',sans-serif;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;}
+.lang-t button.on{background:var(--blue);color:#fff;}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:70px 5% 56px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+@media(max-width:768px){.hero{grid-template-columns:1fr;text-align:center;gap:36px;}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:500;color:var(--blue);border:1px solid rgba(59,130,246,.25);background:rgba(59,130,246,.06);padding:5px 14px;border-radius:50px;margin-bottom:20px;letter-spacing:.06em;}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:16px;}
+.hero-h1 .blu{color:var(--blue);}
+.hero-h1 .grn{color:var(--green);}
+.hero-desc{color:var(--dim);font-size:.93rem;line-height:1.85;margin-bottom:28px;max-width:480px;}
+@media(max-width:768px){.hero-desc{margin:0 auto 28px;}}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;}
+@media(max-width:768px){.hero-badges{justify-content:center;}}
+.hbadge{font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:4px 12px;border-radius:5px;border:1px solid var(--border);color:var(--dim);}
+.hbadge.blue{border-color:rgba(59,130,246,.3);color:var(--blue);background:rgba(59,130,246,.06);}
+.hbadge.green{border-color:rgba(16,185,129,.3);color:var(--green);background:rgba(16,185,129,.06);}
+
+/* HERO VISUAL */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;}
+@media(max-width:768px){.hero-visual{display:none;}}
+.topology{width:280px;height:280px;position:relative;}
+.topo-node{position:absolute;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;border:1px solid;animation:nodePulse 3s ease-in-out infinite;}
+@keyframes nodePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.tn-r{background:rgba(232,69,60,.12);border-color:rgba(232,69,60,.3);top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:0s;z-index:2;}
+.tn-sw1{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.25);top:10px;left:50%;transform:translateX(-50%);animation-delay:.5s;}
+.tn-sw2{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.25);bottom:10px;left:10px;animation-delay:1s;}
+.tn-sw3{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.25);bottom:10px;right:10px;animation-delay:1.5s;}
+.tn-pc{background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2);top:10px;left:10px;font-size:1rem;animation-delay:2s;}
+.tn-pc2{background:rgba(6,182,212,.08);border-color:rgba(6,182,212,.2);top:10px;right:10px;font-size:1rem;animation-delay:2.5s;}
+.topo-line{position:absolute;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.15),rgba(255,255,255,.04));height:1px;transform-origin:left center;}
+
+/* STATS ROW */
+.stats-row{position:relative;z-index:1;display:flex;justify-content:center;gap:0;max-width:700px;margin:0 auto 56px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card);}
+.sbox{flex:1;padding:22px 20px;text-align:center;border-left:1px solid var(--border);}
+.sbox:last-child{border-left:none;}
+.snum{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;line-height:1;margin-bottom:5px;}
+.slbl{font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;}
+
+/* FILTER TABS */
+.filter-bar{position:relative;z-index:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 5%;margin-bottom:44px;}
+.ftab{padding:9px 22px;border-radius:50px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-family:'Cairo',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .22s;display:flex;align-items:center;gap:8px;}
+.ftab:hover{border-color:var(--border2);color:var(--text);}
+.ftab.on{color:#fff;border-color:transparent;}
+.ftab[data-f="all"].on{background:linear-gradient(135deg,var(--blue),var(--purple));box-shadow:0 0 24px rgba(59,130,246,.3);}
+.ftab[data-f="vlan"].on{background:var(--blue);box-shadow:0 0 20px rgba(59,130,246,.3);}
+.ftab[data-f="ospf"].on{background:var(--orange);box-shadow:0 0 20px rgba(249,115,22,.3);}
+.ftab[data-f="stp"].on{background:var(--green);box-shadow:0 0 20px rgba(16,185,129,.3);}
+.ftab[data-f="acl"].on{background:var(--purple);box-shadow:0 0 20px rgba(139,92,246,.3);}
+
+/* LABS GRID */
+.labs-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px;max-width:1100px;margin:0 auto;padding:0 5% 80px;}
+
+/* LAB CARD */
+.lab-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;cursor:pointer;position:relative;}
+.lab-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--lc,var(--blue));opacity:.7;}
+.lab-card:hover{transform:translateY(-5px);border-color:var(--border2);box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.lab-card.hidden{display:none;}
+
+.lab-top{padding:24px 24px 0;}
+.lab-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
+.lab-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:var(--li-bg,rgba(59,130,246,.1));border:1px solid var(--li-border,rgba(59,130,246,.2));flex-shrink:0;}
+.lab-meta{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.lab-level{font-size:.62rem;font-weight:700;padding:3px 10px;border-radius:50px;letter-spacing:.06em;text-transform:uppercase;}
+.lv-easy{background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.2);}
+.lv-med{background:rgba(245,158,11,.1);color:var(--yellow);border:1px solid rgba(245,158,11,.2);}
+.lv-hard{background:rgba(232,69,60,.1);color:var(--red);border:1px solid rgba(232,69,60,.2);}
+.lab-time{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--muted);}
+
+.lab-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:8px;letter-spacing:-.01em;line-height:1.25;}
+.lab-desc{color:var(--dim);font-size:.82rem;line-height:1.75;margin-bottom:16px;}
+
+/* TOPOLOGY PREVIEW */
+.lab-topo{background:rgba(0,0,0,.3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.lab-topo::-webkit-scrollbar{display:none;}
+.topo-el{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;}
+.topo-el-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;background:var(--card2);border:1px solid var(--border);}
+.topo-el-lbl{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:var(--muted);}
+.topo-line-h{width:24px;height:1.5px;background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(255,255,255,.2),rgba(255,255,255,.08));margin-top:-14px;flex-shrink:0;}
+
+/* OBJECTIVES */
+.lab-bottom{padding:16px 24px 20px;}
+.obj-title{font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.obj-list{display:flex;flex-direction:column;gap:6px;}
+.obj-item{display:flex;align-items:flex-start;gap:8px;font-size:.78rem;color:var(--dim);line-height:1.5;}
+.obj-dot{width:5px;height:5px;border-radius:50%;background:var(--lc,var(--blue));margin-top:6px;flex-shrink:0;}
+
+/* LAB FOOTER */
+.lab-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-top:1px solid var(--border);}
+.lab-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.ltag{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);}
+.lab-btn{display:flex;align-items:center;gap:6px;font-size:.75rem;font-weight:700;color:var(--lc,var(--blue));background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);padding:7px 14px;border-radius:8px;cursor:pointer;transition:all .2s;font-family:'Cairo',sans-serif;text-decoration:none;white-space:nowrap;}
+.lab-btn:hover{background:rgba(59,130,246,.15);}
+
+/* EMPTY */
+#noRes{display:none;text-align:center;padding:70px 20px;color:var(--muted);position:relative;z-index:1;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:22px;color:var(--muted);font-size:.74rem;border-top:1px solid var(--border);}
+footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+footer a:hover{color:var(--blue);}
+
+/* LANG */
+[data-en]{display:none;}
+html[data-lang="en"] [data-ar]{display:none;}
+html[data-lang="en"] [data-en]{display:revert;}
+html[data-lang="en"]{direction:ltr;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.hero{animation:fadeUp .65s ease both;}
+.stats-row{animation:fadeUp .6s .1s ease both;}
+.filter-bar{animation:fadeUp .6s .15s ease both;}
+.lab-card{animation:fadeUp .55s ease both;}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<nav>
+  <a href="/" class="logo">Networking<span>Path</span></a>
+  <div class="nav-r">
+    <a href="/" class="back">
+      <i class="fas fa-arrow-right" data-ar></i>
+      <i class="fas fa-arrow-left" data-en></i>
+      <span data-ar>الرئيسية</span><span data-en>Home</span>
+    </a>
+    <div class="lang-t">
+      <button id="bAr" class="on" onclick="setLang('ar')">عربي</button>
+      <button id="bEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">
+      <i class="fas fa-flask"></i>
+      <span data-ar>سيناريوهات Packet Tracer</span>
+      <span data-en>Packet Tracer Scenarios</span>
+    </div>
+    <h1 class="hero-h1">
+      <span data-ar>مختبرات<br><span class="blu">شبكات</span> <span class="grn">احترافية</span></span>
+      <span data-en>Professional<br><span class="blu">Network</span> <span class="grn">Labs</span></span>
+    </h1>
+    <p class="hero-desc">
+      <span data-ar>سيناريوهات عملية جاهزة لـ Packet Tracer — تغطي VLANs وOSPF وSTP وACL. كل Lab ليه توبولوجيا واضحة وأهداف محددة وخطوات تكوين.</span>
+      <span data-en>Ready-to-use Packet Tracer scenarios — covering VLANs, OSPF, STP, and ACL. Each lab has a clear topology, defined objectives, and step-by-step configuration.</span>
+    </p>
+    <div class="hero-badges">
+      <span class="hbadge blue">Packet Tracer</span>
+      <span class="hbadge green">CCNA Ready</span>
+      <span class="hbadge">GNS3</span>
+      <span class="hbadge">EVE-NG</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="topology">
+      <div class="topo-node tn-r">🔴</div>
+      <div class="topo-node tn-sw1">🔵</div>
+      <div class="topo-node tn-sw2">🟢</div>
+      <div class="topo-node tn-sw3">🟣</div>
+      <div class="topo-node tn-pc">💻</div>
+      <div class="topo-node tn-pc2">💻</div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row" style="max-width:700px;margin:0 auto 56px;">
+  <div class="sbox"><div class="snum" style="color:var(--blue)">12</div><div class="slbl"><span data-ar>مختبر</span><span data-en>Labs</span></div></div>
+  <div class="sbox"><div class="snum" style="color:var(--green)">4</div><div class="slbl"><span data-ar>مواضيع</span><span data-en>Topics</span></div></div>
+  <div class="sbox"><div class="snum" style="color:var(--yellow)">3</div><div class="slbl"><span data-ar>مستويات</span><span data-en>Levels</span></div></div>
+  <div class="sbox"><div class="snum" style="color:var(--purple)">100%</div><div class="slbl"><span data-ar>مجاني</span><span data-en>Free</span></div></div>
+</div>
+
+<!-- FILTERS -->
+<div class="filter-bar">
+  <button class="ftab on" data-f="all" onclick="filterLabs('all')">⚡ <span data-ar>الكل</span><span data-en>All</span></button>
+  <button class="ftab" data-f="vlan" onclick="filterLabs('vlan')">🔀 VLANs & Trunking</button>
+  <button class="ftab" data-f="ospf" onclick="filterLabs('ospf')">🗺️ OSPF & Routing</button>
+  <button class="ftab" data-f="stp" onclick="filterLabs('stp')">🌳 STP & EtherChannel</button>
+  <button class="ftab" data-f="acl" onclick="filterLabs('acl')">🔒 ACL & Security</button>
+</div>
+
+<!-- LABS GRID -->
+<div class="labs-grid" id="labsGrid">
+
+  <!-- LAB 1: Basic VLANs -->
+  <div class="lab-card" data-cat="vlan" style="--lc:#3b82f6;--li-bg:rgba(59,130,246,.1);--li-border:rgba(59,130,246,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🔀</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-easy"><span data-ar>مبتدئ</span><span data-en>Beginner</span></span>
+          <span class="lab-time">⏱ 20 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 01 — إعداد VLANs الأساسي</div>
+      <div class="lab-title" data-en>Lab 01 — Basic VLAN Setup</div>
+      <div class="lab-desc" data-ar>إنشاء VLANs متعددة على Switch وربط الأجهزة بها — الخطوة الأولى لكل مهندس شبكات.</div>
+      <div class="lab-desc" data-en>Create multiple VLANs on a switch and assign devices — the first step for every network engineer.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔵</div><div class="topo-el-lbl">SW1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC2</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC3</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>إنشاء VLAN 10 و20 و30 وتسميتها</span><span data-en>Create and name VLANs 10, 20, 30</span></div>
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>تعيين منافذ Access لكل VLAN</span><span data-en>Assign access ports to each VLAN</span></div>
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>التحقق بـ show vlan brief</span><span data-en>Verify with show vlan brief</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">VLAN</span><span class="ltag">Access Port</span><span class="ltag">Switch</span></div>
+      <a href="/ar/vlans-guide.html" class="lab-btn" style="color:var(--blue);background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 2: Trunking -->
+  <div class="lab-card" data-cat="vlan" style="--lc:#3b82f6;--li-bg:rgba(59,130,246,.1);--li-border:rgba(59,130,246,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🔗</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-easy"><span data-ar>مبتدئ</span><span data-en>Beginner</span></span>
+          <span class="lab-time">⏱ 25 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 02 — Trunking بين Switches</div>
+      <div class="lab-title" data-en>Lab 02 — Trunking Between Switches</div>
+      <div class="lab-desc" data-ar>ربط Switch بـ Switch عبر Trunk Port لنقل VLANs متعددة على كابل واحد.</div>
+      <div class="lab-desc" data-en>Connect switches via trunk port to carry multiple VLANs over a single cable.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC-Sales</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔵</div><div class="topo-el-lbl">SW1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔵</div><div class="topo-el-lbl">SW2</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC-IT</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>ضبط Trunk Port بين SW1 وSW2</span><span data-en>Configure trunk between SW1 and SW2</span></div>
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>تحديد VLANs المسموح بها على الـ Trunk</span><span data-en>Specify allowed VLANs on trunk</span></div>
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>تغيير Native VLAN لـ 999</span><span data-en>Change native VLAN to 999</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">Trunk</span><span class="ltag">802.1Q</span><span class="ltag">Native VLAN</span></div>
+      <a href="/ar/vlans-guide.html" class="lab-btn" style="color:var(--blue);background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 3: Inter-VLAN Routing -->
+  <div class="lab-card" data-cat="vlan" style="--lc:#3b82f6;--li-bg:rgba(59,130,246,.1);--li-border:rgba(59,130,246,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🔄</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-med"><span data-ar>متوسط</span><span data-en>Intermediate</span></span>
+          <span class="lab-time">⏱ 35 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 03 — التوجيه بين VLANs (RoaS)</div>
+      <div class="lab-title" data-en>Lab 03 — Inter-VLAN Routing (RoaS)</div>
+      <div class="lab-desc" data-ar>Router-on-a-Stick — توجيه الحركة بين VLANs مختلفة عبر Sub-Interfaces على Router واحد.</div>
+      <div class="lab-desc" data-en>Router-on-a-Stick — route traffic between VLANs using sub-interfaces on a single router.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔵</div><div class="topo-el-lbl">SW1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">VLAN10</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">VLAN20</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>إنشاء Sub-Interfaces على Router</span><span data-en>Create sub-interfaces on router</span></div>
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>ضبط encapsulation dot1q لكل VLAN</span><span data-en>Configure dot1q encapsulation per VLAN</span></div>
+        <div class="obj-item"><div class="obj-dot"></div><span data-ar>اختبار ping بين أجهزة VLANs مختلفة</span><span data-en>Test ping between different VLANs</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">RoaS</span><span class="ltag">Sub-Interface</span><span class="ltag">dot1q</span></div>
+      <a href="/ar/vlans-guide.html" class="lab-btn" style="color:var(--blue);background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 4: OSPF Single Area -->
+  <div class="lab-card" data-cat="ospf" style="--lc:#f97316;--li-bg:rgba(249,115,22,.1);--li-border:rgba(249,115,22,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🗺️</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-med"><span data-ar>متوسط</span><span data-en>Intermediate</span></span>
+          <span class="lab-time">⏱ 30 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 04 — OSPF Single Area</div>
+      <div class="lab-title" data-en>Lab 04 — OSPF Single Area</div>
+      <div class="lab-desc" data-ar>تكوين OSPF Area 0 بين 3 Routers واكتشاف الشبكات تلقائياً دون مسارات يدوية.</div>
+      <div class="lab-desc" data-en>Configure OSPF Area 0 between 3 routers for automatic network discovery without static routes.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R2</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R3</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>تعيين Router-ID لكل Router</span><span data-en>Set Router-ID for each router</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>إعلان الشبكات في Area 0</span><span data-en>Advertise networks in Area 0</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>التحقق من Full Neighbor State</span><span data-en>Verify Full neighbor state</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">OSPF</span><span class="ltag">Area 0</span><span class="ltag">Router-ID</span></div>
+      <a href="/ar/routing-protocols.html" class="lab-btn" style="color:var(--orange);background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 5: OSPF Multi-Area -->
+  <div class="lab-card" data-cat="ospf" style="--lc:#f97316;--li-bg:rgba(249,115,22,.1);--li-border:rgba(249,115,22,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🌐</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-hard"><span data-ar>متقدم</span><span data-en>Advanced</span></span>
+          <span class="lab-time">⏱ 45 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 05 — OSPF Multi-Area</div>
+      <div class="lab-title" data-en>Lab 05 — OSPF Multi-Area</div>
+      <div class="lab-desc" data-ar>تصميم شبكة OSPF بمناطق متعددة — Area 0 كـ Backbone وArea 1 كـ Branch للتقليل من حجم LSDB.</div>
+      <div class="lab-desc" data-en>Design multi-area OSPF network — Area 0 as backbone and Area 1 as branch to reduce LSDB size.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">🟠</div><div class="topo-el-lbl">Area 1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">ABR</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">Area 0</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">ASBR</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>تكوين ABR بين Area 0 وArea 1</span><span data-en>Configure ABR between Area 0 and Area 1</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>نشر Default Route عبر OSPF</span><span data-en>Redistribute default route via OSPF</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>التحقق من Summary Routes</span><span data-en>Verify summary routes</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">Multi-Area</span><span class="ltag">ABR</span><span class="ltag">LSA</span></div>
+      <a href="/ar/routing-protocols.html" class="lab-btn" style="color:var(--orange);background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 6: Static + Default Route -->
+  <div class="lab-card" data-cat="ospf" style="--lc:#f97316;--li-bg:rgba(249,115,22,.1);--li-border:rgba(249,115,22,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">➡️</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-easy"><span data-ar>مبتدئ</span><span data-en>Beginner</span></span>
+          <span class="lab-time">⏱ 20 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 06 — Static & Default Route</div>
+      <div class="lab-title" data-en>Lab 06 — Static & Default Route</div>
+      <div class="lab-desc" data-ar>تكوين مسارات ثابتة يدوية وDefault Route للإنترنت — الأساس قبل تعلم بروتوكولات التوجيه.</div>
+      <div class="lab-desc" data-en>Configure manual static routes and default route to internet — the foundation before learning routing protocols.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">☁️</div><div class="topo-el-lbl">Internet</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R2</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>تكوين مسار ثابت بين R1 وR2</span><span data-en>Configure static route between R1 and R2</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>Default Route للإنترنت 0.0.0.0/0</span><span data-en>Default route to internet 0.0.0.0/0</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--orange)"></div><span data-ar>التحقق بـ show ip route</span><span data-en>Verify with show ip route</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">Static</span><span class="ltag">Default Route</span><span class="ltag">ip route</span></div>
+      <a href="/ar/routing-protocols.html" class="lab-btn" style="color:var(--orange);background:rgba(249,115,22,.08);border-color:rgba(249,115,22,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 7: STP Root Bridge -->
+  <div class="lab-card" data-cat="stp" style="--lc:#10b981;--li-bg:rgba(16,185,129,.1);--li-border:rgba(16,185,129,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🌳</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-med"><span data-ar>متوسط</span><span data-en>Intermediate</span></span>
+          <span class="lab-time">⏱ 30 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 07 — STP Root Bridge Election</div>
+      <div class="lab-title" data-en>Lab 07 — STP Root Bridge Election</div>
+      <div class="lab-desc" data-ar>مراقبة انتخاب Root Bridge وضبطه يدوياً — وفهم كيف يمنع STP حلقات الشبكة.</div>
+      <div class="lab-desc" data-en>Observe Root Bridge election and manually control it — understand how STP prevents network loops.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">🟢</div><div class="topo-el-lbl">SW1-Root</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔵</div><div class="topo-el-lbl">SW2</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔵</div><div class="topo-el-lbl">SW3</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--green)"></div><span data-ar>مراقبة Root Bridge الافتراضي</span><span data-en>Observe default Root Bridge</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--green)"></div><span data-ar>ضبط Priority لتحديد Root Bridge</span><span data-en>Set priority to control Root Bridge</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--green)"></div><span data-ar>تفعيل PortFast وBPDU Guard</span><span data-en>Enable PortFast and BPDU Guard</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">STP</span><span class="ltag">Root Bridge</span><span class="ltag">Priority</span></div>
+      <a href="/ar/stp-guide.html" class="lab-btn" style="color:var(--green);background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 8: EtherChannel -->
+  <div class="lab-card" data-cat="stp" style="--lc:#10b981;--li-bg:rgba(16,185,129,.1);--li-border:rgba(16,185,129,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">⚡</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-hard"><span data-ar>متقدم</span><span data-en>Advanced</span></span>
+          <span class="lab-time">⏱ 40 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 08 — EtherChannel (LACP)</div>
+      <div class="lab-title" data-en>Lab 08 — EtherChannel (LACP)</div>
+      <div class="lab-desc" data-ar>دمج كابلات متعددة في رابط منطقي واحد لزيادة الـ Bandwidth والتكرار — LACP (802.3ad).</div>
+      <div class="lab-desc" data-en>Bundle multiple cables into one logical link for increased bandwidth and redundancy — LACP (802.3ad).</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">🟢</div><div class="topo-el-lbl">SW1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon" style="font-size:.7rem;padding:4px">Po1</div><div class="topo-el-lbl">4×Links</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🟢</div><div class="topo-el-lbl">SW2</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--green)"></div><span data-ar>تكوين Port-Channel بـ LACP Active</span><span data-en>Configure Port-Channel with LACP Active</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--green)"></div><span data-ar>ضبط VLANs على الـ EtherChannel</span><span data-en>Configure VLANs on EtherChannel</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--green)"></div><span data-ar>التحقق بـ show etherchannel summary</span><span data-en>Verify with show etherchannel summary</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">EtherChannel</span><span class="ltag">LACP</span><span class="ltag">Port-Channel</span></div>
+      <a href="/ar/stp-guide.html" class="lab-btn" style="color:var(--green);background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 9: Standard ACL -->
+  <div class="lab-card" data-cat="acl" style="--lc:#8b5cf6;--li-bg:rgba(139,92,246,.1);--li-border:rgba(139,92,246,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🔒</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-med"><span data-ar>متوسط</span><span data-en>Intermediate</span></span>
+          <span class="lab-time">⏱ 25 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 09 — Standard ACL</div>
+      <div class="lab-title" data-en>Lab 09 — Standard ACL</div>
+      <div class="lab-desc" data-ar>حجب شبكة كاملة من الوصول لموارد معينة باستخدام Standard ACL المبني على IP المصدر فقط.</div>
+      <div class="lab-desc" data-en>Block an entire network from accessing specific resources using Standard ACL based on source IP only.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">192.168.1.x</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R1+ACL</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🖥️</div><div class="topo-el-lbl">Server</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>إنشاء Standard ACL رقم 10</span><span data-en>Create Standard ACL number 10</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>حجب شبكة 192.168.2.0/24 فقط</span><span data-en>Block only 192.168.2.0/24 network</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>تطبيق ACL قرب الوجهة</span><span data-en>Apply ACL close to destination</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">ACL</span><span class="ltag">Standard</span><span class="ltag">Permit/Deny</span></div>
+      <a href="/ar/network-security.html" class="lab-btn" style="color:var(--purple);background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 10: Extended ACL -->
+  <div class="lab-card" data-cat="acl" style="--lc:#8b5cf6;--li-bg:rgba(139,92,246,.1);--li-border:rgba(139,92,246,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🛡️</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-hard"><span data-ar>متقدم</span><span data-en>Advanced</span></span>
+          <span class="lab-time">⏱ 40 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 10 — Extended ACL</div>
+      <div class="lab-title" data-en>Lab 10 — Extended ACL</div>
+      <div class="lab-desc" data-ar>فلترة متقدمة بناءً على IP المصدر والوجهة والبروتوكول ورقم المنفذ — أقوى بكثير من Standard ACL.</div>
+      <div class="lab-desc" data-en>Advanced filtering based on source/destination IP, protocol, and port number — far more powerful than Standard ACL.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">R1+ACL</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🖥️</div><div class="topo-el-lbl">WebSrv</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🖥️</div><div class="topo-el-lbl">FTPSrv</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>السماح بـ HTTP وحجب FTP لشبكة معينة</span><span data-en>Allow HTTP but deny FTP for a network</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>تطبيق ACL قرب المصدر inbound</span><span data-en>Apply ACL near source inbound</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>التحقق بـ show ip access-lists</span><span data-en>Verify with show ip access-lists</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">Extended ACL</span><span class="ltag">Port</span><span class="ltag">Protocol</span></div>
+      <a href="/ar/network-security.html" class="lab-btn" style="color:var(--purple);background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 11: Port Security -->
+  <div class="lab-card" data-cat="acl" style="--lc:#8b5cf6;--li-bg:rgba(139,92,246,.1);--li-border:rgba(139,92,246,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🔐</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-med"><span data-ar>متوسط</span><span data-en>Intermediate</span></span>
+          <span class="lab-time">⏱ 25 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 11 — Port Security & DHCP Snooping</div>
+      <div class="lab-title" data-en>Lab 11 — Port Security & DHCP Snooping</div>
+      <div class="lab-desc" data-ar>حماية Switch من MAC Flooding وDHCP Server المزيف — أساسيات أمان الطبقة الثانية.</div>
+      <div class="lab-desc" data-en>Protect switch from MAC flooding and rogue DHCP server — Layer 2 security fundamentals.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">🖥️</div><div class="topo-el-lbl">DHCP Srv</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🟢</div><div class="topo-el-lbl">SW1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">💻</div><div class="topo-el-lbl">PC1</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">⚠️</div><div class="topo-el-lbl">Rogue</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>تفعيل Port Security بـ max 1 MAC</span><span data-en>Enable Port Security with max 1 MAC</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>ضبط DHCP Snooping وتحديد Trusted Port</span><span data-en>Configure DHCP Snooping and trusted port</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--purple)"></div><span data-ar>اختبار الإغلاق التلقائي عند الانتهاك</span><span data-en>Test automatic shutdown on violation</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">Port Security</span><span class="ltag">DHCP Snooping</span><span class="ltag">L2</span></div>
+      <a href="/ar/network-security.html" class="lab-btn" style="color:var(--purple);background:rgba(139,92,246,.08);border-color:rgba(139,92,246,.2)"><i class="fas fa-book-open"></i> <span data-ar>اقرأ أكتر</span><span data-en>Read More</span></a>
+    </div>
+  </div>
+
+  <!-- LAB 12: Full Enterprise -->
+  <div class="lab-card" data-cat="vlan" style="--lc:#f59e0b;--li-bg:rgba(245,158,11,.1);--li-border:rgba(245,158,11,.2)">
+    <div class="lab-top">
+      <div class="lab-header">
+        <div class="lab-icon">🏢</div>
+        <div class="lab-meta">
+          <span class="lab-level lv-hard"><span data-ar>متقدم</span><span data-en>Advanced</span></span>
+          <span class="lab-time">⏱ 90 min</span>
+        </div>
+      </div>
+      <div class="lab-title" data-ar>Lab 12 — شبكة مؤسسة كاملة 🔥</div>
+      <div class="lab-title" data-en>Lab 12 — Full Enterprise Network 🔥</div>
+      <div class="lab-desc" data-ar>سيناريو شامل يجمع VLANs وOSPF وACL وNAT وSTP في شبكة مؤسسة حقيقية — اختبار حقيقي لمستواك.</div>
+      <div class="lab-desc" data-en>Comprehensive scenario combining VLANs, OSPF, ACL, NAT, and STP in a real enterprise network — a true test of your skills.</div>
+    </div>
+    <div class="lab-topo">
+      <div class="topo-el"><div class="topo-el-icon">☁️</div><div class="topo-el-lbl">ISP</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔴</div><div class="topo-el-lbl">Edge-R</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🟢</div><div class="topo-el-lbl">Core-SW</div></div>
+      <div class="topo-line-h"></div>
+      <div class="topo-el"><div class="topo-el-icon">🔵</div><div class="topo-el-lbl">Access-SW</div></div>
+    </div>
+    <div class="lab-bottom">
+      <div class="obj-title"><span data-ar>الأهداف</span><span data-en>Objectives</span></div>
+      <div class="obj-list">
+        <div class="obj-item"><div class="obj-dot" style="background:var(--yellow)"></div><span data-ar>VLANs + Trunking + Inter-VLAN Routing</span><span data-en>VLANs + Trunking + Inter-VLAN Routing</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--yellow)"></div><span data-ar>OSPF + NAT للوصول للإنترنت</span><span data-en>OSPF + NAT for internet access</span></div>
+        <div class="obj-item"><div class="obj-dot" style="background:var(--yellow)"></div><span data-ar>ACL + Port Security + STP</span><span data-en>ACL + Port Security + STP</span></div>
+      </div>
+    </div>
+    <div class="lab-foot">
+      <div class="lab-tags"><span class="ltag">Enterprise</span><span class="ltag">All-in-One</span><span class="ltag">CCNA</span></div>
+      <a href="/articles.html" class="lab-btn" style="color:var(--yellow);background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.2)"><i class="fas fa-star"></i> <span data-ar>الأصعب!</span><span data-en>Hardest!</span></a>
+    </div>
+  </div>
+
+</div>
+
+<div id="noRes" style="display:none;text-align:center;padding:70px 20px;color:var(--muted);position:relative;z-index:1;">
+  <div style="font-size:2.5rem;margin-bottom:12px">🔍</div>
+  <p data-ar>لا توجد Labs في هذا الموضوع حالياً</p>
+  <p data-en style="display:none">No labs in this category yet</p>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/"><span data-ar>الرئيسية</span><span data-en>Home</span></a>
+  <a href="/articles.html"><span data-ar>المقالات</span><span data-en>Articles</span></a>
+  <a href="/cheatsheet.html">Cheat Sheet</a>
+</footer>
+
+<script>
+// LANG
+function setLang(l){
+  document.documentElement.setAttribute('data-lang',l);
+  document.documentElement.lang=l==='en'?'en':'ar';
+  document.documentElement.dir=l==='en'?'ltr':'rtl';
+  document.getElementById('bAr').classList.toggle('on',l==='ar');
+  document.getElementById('bEn').classList.toggle('on',l==='en');
+  localStorage.setItem('np_lang',l);
+}
+const sl=localStorage.getItem('np_lang');
+if(sl) setLang(sl);
+
+// FILTER
+function filterLabs(f){
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.toggle('on',b.dataset.f===f));
+  let shown=0;
+  document.querySelectorAll('.lab-card').forEach(c=>{
+    const show = f==='all' || c.dataset.cat===f;
+    c.classList.toggle('hidden',!show);
+    if(show) shown++;
+  });
+  document.getElementById('noRes').style.display=shown===0?'block':'none';
+}
+
+// STAGGER
+document.querySelectorAll('.lab-card').forEach((c,i)=>c.style.animationDelay=(i*.07)+'s');
+</script>
+</body>
+</html>

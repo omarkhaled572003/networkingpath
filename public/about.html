@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>من نحن – NetworkingPath</title>
+<meta name="description" content="تعرف على NetworkingPath — قناة تعليمية عربية متخصصة في الشبكات"/>
+<link rel="canonical" href="https://networking-path.web.app/about.html"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --white:#ffffff;--off:#f7f6f3;--black:#0a0a0a;--near:#111;
+  --g7:#3a3a3a;--g5:#6b6b6b;--g3:#c8c8c8;--g1:#eeeeee;
+  --red:#E8453C;--rl:rgba(232,69,60,.08);--rb:rgba(232,69,60,.2);
+  --bg:var(--white);--surf:var(--off);--border:#e0e0dc;
+  --text:var(--black);--text2:var(--g7);--muted:var(--g5);
+}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;line-height:1.6;overflow-x:hidden;transition:background .3s;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:.5;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.93);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:0 6%;height:64px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Playfair Display',serif;font-weight:900;font-size:1.25rem;color:var(--black);text-decoration:none;letter-spacing:-.02em;}
+.logo span{color:var(--red);}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.back{font-size:.78rem;font-weight:600;color:var(--muted);text-decoration:none;padding:7px 16px;border-radius:8px;border:1px solid var(--border);transition:all .2s;display:flex;align-items:center;gap:6px;}
+.back:hover{color:var(--text);border-color:var(--g3);}
+.lang-t{display:flex;background:var(--surf);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.lang-t button{background:none;border:none;padding:7px 14px;font-family:'Cairo',sans-serif;font-size:.75rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;}
+.lang-t button.on{background:var(--black);color:#fff;}
+
+/* HERO */
+.hero{position:relative;z-index:1;padding:88px 6% 72px;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;}
+@media(max-width:700px){.hero{grid-template-columns:1fr;text-align:center;}}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);border:1px solid var(--rb);background:var(--rl);padding:5px 16px;border-radius:50px;margin-bottom:22px;}
+.h1{font-family:'Playfair Display',serif;font-size:clamp(2.6rem,6vw,4.4rem);font-weight:900;line-height:1.05;letter-spacing:-.03em;margin-bottom:8px;}
+.h1 .r{color:var(--red);}
+.tagline{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--muted);margin-bottom:20px;letter-spacing:.04em;}
+.hdesc{color:var(--text2);font-size:.95rem;line-height:1.85;max-width:480px;margin-bottom:36px;}
+.hstats{display:flex;gap:32px;flex-wrap:wrap;}
+@media(max-width:700px){.hstats{justify-content:center;}}
+.hn{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--black);line-height:1;}
+.hn sup{font-size:1rem;color:var(--red);}
+.hl{font-size:.64rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-top:4px;}
+
+/* GRAPHIC */
+.hgfx{width:190px;height:190px;flex-shrink:0;position:relative;}
+@media(max-width:700px){.hgfx{display:none;}}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--border);animation:spin 20s linear infinite;}
+.ring::before{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:var(--red);top:50%;right:-5px;transform:translateY(-50%);box-shadow:0 0 10px rgba(232,69,60,.5);}
+@keyframes spin{to{transform:rotate(360deg);}}
+.ring-in{position:absolute;inset:22px;border-radius:50%;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;}
+.logo-sq{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:60px;height:60px;}
+.ly{background:#F4C430;border-radius:7px;}
+.lg{background:#2ECC71;border-radius:7px;}
+.lb{background:#2980B9;border-radius:7px;}
+.lr{background:#E8453C;border-radius:7px;}
+
+hr.sep{border:none;border-top:1px solid var(--border);margin:0 6%;}
+
+/* SECTIONS */
+.sec{position:relative;z-index:1;padding:76px 6%;max-width:1100px;margin:0 auto;}
+.box{background:var(--surf);border-radius:22px;padding:60px;margin:0 3% 60px;position:relative;z-index:1;}
+@media(max-width:600px){.box{padding:36px 24px;margin:0 0 40px;border-radius:16px;}}
+.eyebrow{font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block;}
+.sh2{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;letter-spacing:-.02em;margin-bottom:8px;}
+.sh2 s2{color:var(--red);}
+.sdesc{color:var(--text2);font-size:.91rem;line-height:1.85;margin-bottom:36px;max-width:540px;}
+
+/* GRID */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;}
+@media(max-width:680px){.two{grid-template-columns:1fr;gap:28px;}}
+.p-body{color:var(--text2);font-size:.9rem;line-height:1.88;margin-bottom:14px;}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:500px){.feats{grid-template-columns:1fr;}}
+.fc{background:#fff;border:1px solid var(--border);border-radius:13px;padding:20px;box-shadow:0 2px 16px rgba(0,0,0,.05);transition:transform .22s,box-shadow .22s;}
+.fc:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.09);}
+.fi{font-size:1.5rem;margin-bottom:9px;}
+.ft{font-weight:700;font-size:.88rem;color:var(--black);margin-bottom:3px;}
+.fd{font-size:.77rem;color:var(--muted);line-height:1.6;}
+
+/* CREATOR */
+.ccard{background:#fff;border:1px solid var(--border);border-radius:18px;padding:36px;box-shadow:0 2px 16px rgba(0,0,0,.05);display:flex;gap:32px;align-items:flex-start;}
+@media(max-width:580px){.ccard{flex-direction:column;align-items:center;padding:24px;}}
+.av{width:84px;height:84px;flex-shrink:0;border-radius:50%;background:var(--black);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:#fff;position:relative;}
+.av::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--g3);}
+.cn{font-family:'Playfair Display',serif;font-size:1.35rem;font-weight:900;margin-bottom:3px;}
+.cr{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--muted);letter-spacing:.05em;margin-bottom:14px;}
+.cb{color:var(--text2);font-size:.87rem;line-height:1.85;margin-bottom:16px;}
+.tags{display:flex;flex-wrap:wrap;gap:7px;}
+.tag{font-size:.7rem;font-weight:700;padding:4px 12px;border-radius:50px;border:1px solid var(--border);color:var(--text2);background:var(--surf);transition:all .2s;}
+.tag.d{border-color:var(--black);background:var(--black);color:#fff;}
+.tag.p{border-color:var(--rb);background:var(--rl);color:var(--red);}
+
+/* STATS BAR */
+.sbar{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:44px;}
+@media(max-width:560px){.sbar{grid-template-columns:repeat(2,1fr);}}
+.sb{background:#fff;padding:26px 16px;text-align:center;}
+.sbn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;color:var(--black);line-height:1;margin-bottom:5px;}
+.sbn sup{color:var(--red);font-size:1rem;}
+.sbl{font-size:.63rem;color:var(--muted);letter-spacing:.13em;text-transform:uppercase;}
+
+/* TIMELINE */
+.tl{position:relative;padding-right:30px;}
+.tl::before{content:'';position:absolute;right:8px;top:8px;bottom:0;width:1.5px;background:linear-gradient(to bottom,var(--black),var(--g3),transparent);}
+.ti{position:relative;padding:0 26px 32px 0;display:flex;gap:18px;}
+.td{position:absolute;right:-11px;top:4px;width:21px;height:21px;border-radius:50%;background:#fff;border:2px solid var(--g3);}
+.ti.done .td{background:var(--black);border-color:var(--black);}
+.ti.act .td{background:var(--red);border-color:var(--red);animation:tp 1.8s ease infinite;}
+@keyframes tp{0%,100%{box-shadow:0 0 0 0 rgba(232,69,60,.4);}60%{box-shadow:0 0 0 9px rgba(232,69,60,0);}}
+.ttl{font-weight:700;font-size:.93rem;color:var(--text2);margin-bottom:4px;}
+.ti.done .ttl{color:var(--black);}
+.ti.act .ttl{color:var(--red);}
+.tds{font-size:.78rem;color:var(--muted);line-height:1.72;}
+
+/* CTA */
+.cta{background:var(--black);border-radius:20px;padding:64px;text-align:center;margin:0 3% 80px;position:relative;overflow:hidden;z-index:1;}
+.cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(232,69,60,.18),transparent 60%);}
+@media(max-width:600px){.cta{padding:40px 24px;margin:0 0 60px;border-radius:16px;}}
+.cta-h{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;color:#fff;margin-bottom:14px;position:relative;z-index:1;}
+.cta-h span{color:var(--red);}
+.cta-p{color:rgba(255,255,255,.5);font-size:.9rem;max-width:420px;margin:0 auto 30px;line-height:1.85;position:relative;z-index:1;}
+.cta-btns{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1;}
+.bw{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--black);padding:12px 26px;border-radius:10px;font-family:'Cairo',sans-serif;font-size:.88rem;font-weight:700;text-decoration:none;transition:all .2s;border:none;cursor:pointer;}
+.bw:hover{background:var(--off);transform:translateY(-2px);}
+.bow{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;padding:12px 26px;border-radius:10px;border:1px solid rgba(255,255,255,.2);font-family:'Cairo',sans-serif;font-size:.88rem;font-weight:700;text-decoration:none;transition:all .2s;}
+.bow:hover{border-color:rgba(255,255,255,.5);}
+
+footer{position:relative;z-index:1;text-align:center;padding:22px 6%;color:var(--muted);font-size:.75rem;border-top:1px solid var(--border);}
+footer a{color:var(--muted);text-decoration:none;margin:0 8px;transition:color .2s;}
+footer a:hover{color:var(--black);}
+
+/* LANG */
+[data-en]{display:none;}
+html[data-lang="en"] [data-ar]{display:none;}
+html[data-lang="en"] [data-en]{display:revert;}
+html[data-lang="en"]{direction:ltr;}
+html[data-lang="en"] .tl{padding-right:0;padding-left:30px;}
+html[data-lang="en"] .tl::before{right:auto;left:8px;}
+html[data-lang="en"] .ti{padding:0 0 32px 26px;}
+html[data-lang="en"] .td{right:auto;left:-11px;}
+html[data-lang="en"] .hdesc{margin:0 0 36px 0;}
+
+/* ANIMS */
+@keyframes up{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero{animation:up .6s ease both;}
+.box,.cta,.sec{animation:up .55s ease both;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">Networking<span>Path</span></a>
+  <div class="nav-r">
+    <a href="/" class="back">
+      <i class="fas fa-arrow-right" data-ar></i>
+      <i class="fas fa-arrow-left" data-en></i>
+      <span data-ar>الرئيسية</span>
+      <span data-en>Home</span>
+    </a>
+    <div class="lang-t">
+      <button id="bAr" class="on" onclick="setLang('ar')">عربي</button>
+      <button id="bEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="hero-tag">🇪🇬 <span data-ar>قناة تعليمية عربية متخصصة</span><span data-en>Arabic Networking Education</span></div>
+    <h1 class="h1">Networking<span class="r">Path</span></h1>
+    <p class="tagline">"Routing Your Way to Success"</p>
+    <p class="hdesc">
+      <span data-ar>بنساعدك تتعلم الشبكات من الصفر للاحتراف — بأسلوب عربي بسيط وعملي يوصّلك لشهاداتك المحترفة.</span>
+      <span data-en>We help you learn networking from zero to pro — simple, practical Arabic content that gets you certified.</span>
+    </p>
+    <div class="hstats">
+      <div><div class="hn">15<sup>+</sup></div><div class="hl"><span data-ar>مقالة</span><span data-en>Articles</span></div></div>
+      <div><div class="hn" style="color:var(--red)">960<sup>+</sup></div><div class="hl"><span data-ar>سؤال</span><span data-en>Questions</span></div></div>
+      <div><div class="hn">4</div><div class="hl"><span data-ar>كورسات</span><span data-en>Courses</span></div></div>
+      <div><div class="hn">100<sup style="color:var(--red)">%</sup></div><div class="hl"><span data-ar>مجاني</span><span data-en>Free</span></div></div>
+    </div>
+  </div>
+  <div class="hgfx">
+    <div class="ring"></div>
+    <div class="ring-in">
+      <div class="logo-sq"><div class="ly"></div><div class="lg"></div><div class="lb"></div><div class="lr"></div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="sep"/>
+
+<!-- MISSION -->
+<div class="sec">
+  <div class="two">
+    <div>
+      <span class="eyebrow">🎯 <span data-ar>رسالتنا</span><span data-en>Our Mission</span></span>
+      <h2 class="sh2">
+        <span data-ar>لماذا <span style="color:var(--red)">NetworkingPath</span>؟</span>
+        <span data-en>Why <span style="color:var(--red)">NetworkingPath</span>?</span>
+      </h2>
+      <p class="p-body">
+        <span data-ar>المحتوى التقني الجيد بالعربية نادر — خصوصاً في مجال الشبكات. NetworkingPath موجودة عشان تملأ الفراغ ده بمحتوى مصمم من الأساس للمتعلم العربي.</span>
+        <span data-en>High-quality Arabic networking content is rare. NetworkingPath exists to fill that gap with content built specifically for Arabic learners — not just translations.</span>
+      </p>
+      <p class="p-body">
+        <span data-ar>هدفنا إنك تقدر تاخد CCNA أو CCNP وتشتغل كمهندس شبكات محترف — بدون ما تدفع آلاف الجنيهات.</span>
+        <span data-en>Our goal is to get you CCNA and CCNP certified and working as a professional network engineer — for free.</span>
+      </p>
+    </div>
+    <div class="feats">
+      <div class="fc"><div class="fi">📚</div><div class="ft"><span data-ar>تعلّم بالعربي</span><span data-en>Learn in Arabic</span></div><div class="fd"><span data-ar>محتوى أصيل بلغتك الأم</span><span data-en>Original native language content</span></div></div>
+      <div class="fc"><div class="fi">🔬</div><div class="ft"><span data-ar>مختبرات عملية</span><span data-en>Hands-on Labs</span></div><div class="fd">GNS3, Packet Tracer, VMware</div></div>
+      <div class="fc"><div class="fi">🏆</div><div class="ft"><span data-ar>شهادات معتمدة</span><span data-en>Certifications</span></div><div class="fd">CCNA · CCNP · MCSA</div></div>
+      <div class="fc"><div class="fi">🆓</div><div class="ft"><span data-ar>مجاني 100%</span><span data-en>100% Free</span></div><div class="fd"><span data-ar>كل المحتوى بلا استثناء</span><span data-en>All content, no exceptions</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CREATOR -->
+<div class="box">
+  <span class="eyebrow">👨‍💻 <span data-ar>صاحب القناة</span><span data-en>The Creator</span></span>
+  <h2 class="sh2" style="margin-bottom:28px">
+    <span data-ar>اعرف <span style="color:var(--red)">أكتر</span> عنّا</span>
+    <span data-en>Get to <span style="color:var(--red)">Know</span> Us</span>
+  </h2>
+  <div class="ccard">
+    <div class="av">OM</div>
+    <div>
+      <div class="cn">Omar Khaled</div>
+      <div class="cr">Network Engineer &amp; Content Creator · HTI</div>
+      <p class="cb">
+        <span data-ar>طالب هندسة شبكات في السنة النهائية في HTI — حاصل على CCNA وCCNP Routing، بيدرس CCNP Switching، وجاي MCSA. بيتعلم Python لأتمتة الشبكات، وعنده Home Lab للتسجيل العملي.</span>
+        <span data-en>Final-year networking engineering student at HTI — holds CCNA and CCNP Routing, currently studying CCNP Switching, MCSA upcoming. Learning Python for network automation with a hands-on home lab.</span>
+      </p>
+      <div class="tags">
+        <span class="tag d">✅ CCNA</span>
+        <span class="tag d">✅ CCNP Routing</span>
+        <span class="tag p">⏳ CCNP Switching</span>
+        <span class="tag p">⏳ MCSA</span>
+        <span class="tag">🐍 Python</span>
+        <span class="tag">🔬 IoT / MQTT</span>
+        <span class="tag">🖥️ GNS3 / VMware</span>
+      </div>
+    </div>
+  </div>
+  <div class="sbar">
+    <div class="sb"><div class="sbn">15<sup>+</sup></div><div class="sbl"><span data-ar>مقالة</span><span data-en>Articles</span></div></div>
+    <div class="sb"><div class="sbn" style="color:var(--red)">960<sup>+</sup></div><div class="sbl"><span data-ar>سؤال</span><span data-en>Questions</span></div></div>
+    <div class="sb"><div class="sbn">4</div><div class="sbl"><span data-ar>كورسات</span><span data-en>Courses</span></div></div>
+    <div class="sb"><div class="sbn">100<sup style="color:var(--red)">%</sup></div><div class="sbl"><span data-ar>مجاني</span><span data-en>Free</span></div></div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<div class="sec">
+  <span class="eyebrow">🗺️ <span data-ar>خارطة الطريق</span><span data-en>Roadmap</span></span>
+  <h2 class="sh2">
+    <span data-ar>ماذا <span style="color:var(--red)">نغطي؟</span></span>
+    <span data-en>What We <span style="color:var(--red)">Cover</span></span>
+  </h2>
+  <p class="sdesc">
+    <span data-ar>من أساسيات CCNA لحد Python Automation — مسار واضح خطوة بخطوة.</span>
+    <span data-en>From CCNA fundamentals to Python Automation — a clear step-by-step path.</span>
+  </p>
+  <div class="tl">
+    <div class="ti done"><div class="td"></div><div><div class="ttl">✅ CCNA 200-301 — <span data-ar>أساسيات الشبكات</span><span data-en>Networking Fundamentals</span></div><div class="tds">OSI، TCP/IP، Routing، Switching، Security، IPv6، VLANs، STP، NAT، QoS</div></div></div>
+    <div class="ti done"><div class="td"></div><div><div class="ttl">✅ CCNP Routing — <span data-ar>التوجيه المتقدم</span><span data-en>Advanced Routing</span></div><div class="tds">OSPF Advanced، BGP، EIGRP، Route Filtering، Policy Routing، MPLS</div></div></div>
+    <div class="ti act"><div class="td"></div><div><div class="ttl">⏳ CCNP Switching — <span data-ar>جارٍ الآن</span><span data-en>In Progress</span></div><div class="tds">VLANs Advanced، STP/RSTP، EtherChannel، Layer 3 Switching</div></div></div>
+    <div class="ti"><div class="td"></div><div><div class="ttl">🔜 MCSA — <span data-ar>قريباً</span><span data-en>Coming Soon</span></div><div class="tds">Windows Server، Active Directory، DNS، DHCP، Group Policy</div></div></div>
+    <div class="ti"><div class="td"></div><div><div class="ttl">🔜 Python Network Automation</div><div class="tds">Netmiko، NAPALM، Ansible، REST APIs، <span data-ar>أتمتة Cisco IOS</span><span data-en>Cisco IOS Automation</span></div></div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta">
+  <h2 class="cta-h"><span data-ar>جاهز تبدأ <span>رحلتك؟</span></span><span data-en>Ready to Start Your <span>Journey?</span></span></h2>
+  <p class="cta-p"><span data-ar>انضم لآلاف الطلاب العرب على NetworkingPath — مجاناً وبدون قيود.</span><span data-en>Join thousands of Arabic learners on NetworkingPath — completely free.</span></p>
+  <div class="cta-btns">
+    <a href="/" class="bw"><i class="fas fa-play-circle"></i> <span data-ar>ابدأ التعلم</span><span data-en>Start Learning</span></a>
+    <a href="https://www.youtube.com/channel/UC7hNRujS4bC6b7k3ZHECjGg" target="_blank" class="bow"><i class="fab fa-youtube"></i> <span data-ar>قناة يوتيوب</span><span data-en>YouTube Channel</span></a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/"><span data-ar>الرئيسية</span><span data-en>Home</span></a>
+  <a href="/articles.html"><span data-ar>المقالات</span><span data-en>Articles</span></a>
+  <a href="/privacy.html">Privacy</a>
+</footer>
+
+<script>
+function setLang(l){
+  document.documentElement.setAttribute('data-lang',l);
+  document.documentElement.lang=l==='en'?'en':'ar';
+  document.documentElement.dir=l==='en'?'ltr':'rtl';
+  document.getElementById('bAr').classList.toggle('on',l==='ar');
+  document.getElementById('bEn').classList.toggle('on',l==='en');
+  localStorage.setItem('np_lang',l);
+}
+const s=localStorage.getItem('np_lang');
+if(s) setLang(s);
+</script>
+</body>
+</html>

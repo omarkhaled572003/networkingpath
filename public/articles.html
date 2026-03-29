@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>المقالات – NetworkingPath</title>
+<meta name="description" content="15 مقالة شاملة في شبكات الحاسوب — CCNA، Routing، Switching، Security"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{--bg:#05070d;--surf:#0d1117;--surf2:#111827;--border:rgba(255,255,255,.07);--card:#0f1420;--text:#eef0f8;--muted:#6b7280;--red:#e8453c;--blue:#3b82f6;--green:#10b981;--purple:#8b5cf6;--yellow:#f59e0b;--cyan:#06b6d4;}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(232,69,60,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(232,69,60,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0;}
+nav{position:sticky;top:0;z-index:100;background:rgba(5,7,13,.93);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;height:66px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--text);text-decoration:none;}
+.logo span{color:var(--red);}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.back{color:var(--muted);font-size:.8rem;text-decoration:none;padding:7px 16px;border-radius:8px;border:1px solid var(--border);transition:all .2s;display:flex;align-items:center;gap:6px;}
+.back:hover{color:var(--text);border-color:rgba(255,255,255,.2);}
+.lang-t{display:flex;background:var(--surf2);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.lang-t button{background:none;border:none;padding:7px 14px;font-family:'Cairo',sans-serif;font-size:.75rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;}
+.lang-t button.on{background:var(--red);color:#fff;}
+.hero{position:relative;z-index:1;text-align:center;padding:72px 5% 56px;max-width:1000px;margin:0 auto;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(232,69,60,.08);border:1px solid rgba(232,69,60,.2);color:var(--red);font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 18px;border-radius:50px;margin-bottom:24px;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);font-weight:800;line-height:1.06;letter-spacing:-.03em;margin-bottom:16px;}
+.grad{display:block;background:linear-gradient(135deg,var(--red),#ff6b35);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{color:var(--muted);font-size:.95rem;line-height:1.8;max-width:520px;margin:0 auto 40px;}
+.srow{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+.stn{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--text);line-height:1;margin-bottom:4px;}
+.stn span{color:var(--red);}
+.stl{font-size:.65rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;}
+.divl{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 5%;}
+.divl hr{border:none;height:1px;background:linear-gradient(90deg,transparent,rgba(232,69,60,.35),transparent);}
+.filters{position:relative;z-index:1;max-width:1000px;margin:36px auto;padding:0 5%;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.flbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);}
+.pill{padding:8px 18px;border-radius:50px;border:1px solid var(--border);background:var(--surf);color:var(--muted);font-family:'Cairo',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .22s;white-space:nowrap;}
+.pill:hover{border-color:rgba(255,255,255,.2);color:var(--text);}
+.pill.on{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 18px rgba(232,69,60,.3);}
+.pill[data-cat="routing"].on{background:var(--blue);border-color:var(--blue);box-shadow:0 0 18px rgba(59,130,246,.3);}
+.pill[data-cat="switching"].on{background:var(--green);border-color:var(--green);box-shadow:0 0 18px rgba(16,185,129,.3);}
+.pill[data-cat="security"].on{background:var(--purple);border-color:var(--purple);box-shadow:0 0 18px rgba(139,92,246,.3);}
+.pill[data-cat="services"].on{background:var(--yellow);border-color:var(--yellow);color:#000;box-shadow:0 0 18px rgba(245,158,11,.3);}
+.grid{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 5% 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.card{display:flex;flex-direction:column;gap:11px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;text-decoration:none;transition:transform .22s,border-color .22s,box-shadow .22s;position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--cc,var(--red));opacity:0;transition:opacity .22s;}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.4);}
+.card:hover::before{opacity:1;}
+.card.hide{display:none!important;}
+.ctop{display:flex;align-items:center;justify-content:space-between;}
+.cicon{font-size:1.35rem;}
+.cbadge{font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:50px;border:1px solid;}
+.ctitle{font-weight:700;font-size:.97rem;color:var(--text);line-height:1.35;transition:color .2s;}
+.card:hover .ctitle{color:var(--cc,var(--red));}
+.cdesc{color:var(--muted);font-size:.82rem;line-height:1.72;flex:1;}
+.cfoot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-size:.72rem;color:var(--muted);}
+.carr{width:27px;height:27px;border-radius:7px;background:var(--cc,var(--red));color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .2s;flex-shrink:0;}
+.card:hover .carr{transform:translateX(-3px);}
+[data-en]{display:none;}
+html[data-lang="en"] [data-ar]{display:none;}
+html[data-lang="en"] [data-en]{display:revert;}
+html[data-lang="en"]{direction:ltr;}
+html[data-lang="en"] .card:hover .carr{transform:translateX(3px);}
+footer{position:relative;z-index:1;text-align:center;padding:24px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);}
+footer a{color:var(--muted);text-decoration:none;margin:0 8px;transition:color .2s;}
+footer a:hover{color:var(--red);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.hero{animation:fadeUp .6s ease both;}
+.card{animation:fadeUp .5s ease both;}
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo">Networking<span>Path</span></a>
+  <div class="nav-r">
+    <a href="/" class="back"><i class="fas fa-arrow-right" data-ar></i><i class="fas fa-arrow-left" data-en></i> <span data-ar>الرئيسية</span><span data-en>Home</span></a>
+    <div class="lang-t"><button id="bAr" class="on" onclick="setLang('ar')">عربي</button><button id="bEn" onclick="setLang('en')">EN</button></div>
+  </div>
+</nav>
+<div class="hero">
+  <div class="eyebrow">📚 <span data-ar>مكتبة المقالات</span><span data-en>Article Library</span></div>
+  <h1><span data-ar>كل ما تحتاجه</span><span data-en>Everything you need</span><span class="grad"><span data-ar>في مكان واحد</span><span data-en>in one place</span></span></h1>
+  <p class="hero-sub"><span data-ar>15 مقالة شاملة تغطي أساسيات الشبكات والـ CCNA — من المبتدئ للمحترف.</span><span data-en>15 comprehensive articles covering networking and CCNA fundamentals.</span></p>
+  <div class="srow">
+    <div><div class="stn">1<span>5</span></div><div class="stl"><span data-ar>مقالة</span><span data-en>Articles</span></div></div>
+    <div><div class="stn" style="color:var(--blue)">5</div><div class="stl"><span data-ar>مواضيع</span><span data-en>Topics</span></div></div>
+    <div><div class="stn" style="color:var(--green)">100<span>%</span></div><div class="stl"><span data-ar>مجاني</span><span data-en>Free</span></div></div>
+  </div>
+</div>
+<div class="divl"><hr/></div>
+<div class="filters">
+  <span class="flbl" data-ar>تصفية:</span><span class="flbl" data-en>Filter:</span>
+  <button class="pill on" data-cat="all" onclick="doFilter('all')"><span data-ar>الكل</span><span data-en>All</span></button>
+  <button class="pill" data-cat="fundamentals" onclick="doFilter('fundamentals')">⚡ <span data-ar>أساسيات</span><span data-en>Fundamentals</span></button>
+  <button class="pill" data-cat="routing" onclick="doFilter('routing')">🗺️ Routing</button>
+  <button class="pill" data-cat="switching" onclick="doFilter('switching')">🔀 Switching</button>
+  <button class="pill" data-cat="security" onclick="doFilter('security')">🔒 Security</button>
+  <button class="pill" data-cat="services" onclick="doFilter('services')">⚙️ Services</button>
+</div>
+<div class="grid">
+  <a class="card" href="what-is-networking.html" data-cat="fundamentals" style="--cc:#06b6d4;">
+    <div class="ctop"><span class="cicon">🌐</span><span class="cbadge" style="color:#06b6d4;background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.2);">أساسيات</span></div>
+    <div class="ctitle"><span data-ar>ما هي شبكات الحاسوب؟</span><span data-en>What is Networking?</span></div>
+    <div class="cdesc"><span data-ar>أنواع الشبكات، مكوناتها، وكيف تنتقل البيانات.</span><span data-en>Network types, components, and how data travels.</span></div>
+    <div class="cfoot"><span>📖 10 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="osi-model.html" data-cat="fundamentals" style="--cc:#8b5cf6;">
+    <div class="ctop"><span class="cicon">📊</span><span class="cbadge" style="color:#8b5cf6;background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.2);">أساسيات</span></div>
+    <div class="ctitle"><span data-ar>نموذج OSI — الطبقات السبع</span><span data-en>OSI Model — 7 Layers</span></div>
+    <div class="cdesc"><span data-ar>شرح كامل للطبقات السبع ووظيفة كل طبقة.</span><span data-en>Complete explanation of all 7 layers.</span></div>
+    <div class="cfoot"><span>📖 12 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="ip-subnetting.html" data-cat="fundamentals" style="--cc:#f59e0b;">
+    <div class="ctop"><span class="cicon">🧮</span><span class="cbadge" style="color:#f59e0b;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);">أساسيات</span></div>
+    <div class="ctitle"><span data-ar>تقسيم الشبكات — Subnetting</span><span data-en>IP Subnetting Guide</span></div>
+    <div class="cdesc"><span data-ar>طريقة الرقم السحري، VLSM، وجدول CIDR الكامل.</span><span data-en>Magic number method, VLSM, CIDR table.</span></div>
+    <div class="cfoot"><span>📖 10 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="ccna-roadmap.html" data-cat="fundamentals" style="--cc:#e8453c;">
+    <div class="ctop"><span class="cicon">🎯</span><span class="cbadge" style="color:#e8453c;background:rgba(232,69,60,0.08);border-color:rgba(232,69,60,0.2);">أساسيات</span></div>
+    <div class="ctitle"><span data-ar>خارطة طريق CCNA 200-301</span><span data-en>CCNA 200-301 Roadmap</span></div>
+    <div class="cdesc"><span data-ar>محتوى الامتحان، خطة مذاكرة 20 أسبوع.</span><span data-en>Exam content, 20-week study plan.</span></div>
+    <div class="cfoot"><span>📖 10 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="network-protocols.html" data-cat="fundamentals" style="--cc:#06b6d4;">
+    <div class="ctop"><span class="cicon">📋</span><span class="cbadge" style="color:#06b6d4;background:rgba(6,182,212,0.08);border-color:rgba(6,182,212,0.2);">أساسيات</span></div>
+    <div class="ctitle"><span data-ar>بروتوكولات الشبكة</span><span data-en>Network Protocols</span></div>
+    <div class="cdesc"><span data-ar>TCP، UDP، DNS، DHCP، HTTP/HTTPS مع المنافذ.</span><span data-en>TCP, UDP, DNS, DHCP, HTTP/HTTPS with ports.</span></div>
+    <div class="cfoot"><span>📖 11 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="networking-tools.html" data-cat="fundamentals" style="--cc:#10b981;">
+    <div class="ctop"><span class="cicon">🛠️</span><span class="cbadge" style="color:#10b981;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2);">أساسيات</span></div>
+    <div class="ctitle"><span data-ar>أدوات الشبكة</span><span data-en>Networking Tools</span></div>
+    <div class="cdesc"><span data-ar>ping، traceroute، Wireshark، nslookup.</span><span data-en>ping, traceroute, Wireshark, nslookup.</span></div>
+    <div class="cfoot"><span>📖 10 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="routing-protocols.html" data-cat="routing" style="--cc:#3b82f6;">
+    <div class="ctop"><span class="cicon">🗺️</span><span class="cbadge" style="color:#3b82f6;background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.2);">Routing</span></div>
+    <div class="ctitle"><span data-ar>بروتوكولات التوجيه</span><span data-en>Routing Protocols</span></div>
+    <div class="cdesc"><span data-ar>OSPF، EIGRP، RIP، BGP — أفضل مسار.</span><span data-en>OSPF, EIGRP, RIP, BGP — best path selection.</span></div>
+    <div class="cfoot"><span>📖 11 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="ipv6-guide.html" data-cat="routing" style="--cc:#3b82f6;">
+    <div class="ctop"><span class="cicon">🌐</span><span class="cbadge" style="color:#3b82f6;background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.2);">Routing</span></div>
+    <div class="ctitle"><span data-ar>دليل IPv6 الشامل</span><span data-en>IPv6 Complete Guide</span></div>
+    <div class="cdesc"><span data-ar>عنونة IPv6، SLAAC، NDP، EUI-64.</span><span data-en>IPv6 addressing, SLAAC, NDP, EUI-64.</span></div>
+    <div class="cfoot"><span>📖 12 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="vlans-guide.html" data-cat="switching" style="--cc:#10b981;">
+    <div class="ctop"><span class="cicon">🔀</span><span class="cbadge" style="color:#10b981;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2);">Switching</span></div>
+    <div class="ctitle"><span data-ar>VLANs والـ Trunking</span><span data-en>VLANs & Trunking</span></div>
+    <div class="cdesc"><span data-ar>802.1Q، Access وTrunk Ports، Inter-VLAN Routing.</span><span data-en>802.1Q, access vs trunk, inter-VLAN routing.</span></div>
+    <div class="cfoot"><span>📖 11 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="stp-guide.html" data-cat="switching" style="--cc:#10b981;">
+    <div class="ctop"><span class="cicon">🌳</span><span class="cbadge" style="color:#10b981;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2);">Switching</span></div>
+    <div class="ctitle"><span data-ar>Spanning Tree Protocol</span><span data-en>Spanning Tree Protocol</span></div>
+    <div class="cdesc"><span data-ar>منع حلقات الشبكة — Root Bridge، RSTP، PortFast.</span><span data-en>Preventing loops — Root Bridge, RSTP, PortFast.</span></div>
+    <div class="cfoot"><span>📖 11 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="wireless-networking.html" data-cat="switching" style="--cc:#10b981;">
+    <div class="ctop"><span class="cicon">📡</span><span class="cbadge" style="color:#10b981;background:rgba(16,185,129,0.08);border-color:rgba(16,185,129,0.2);">Switching</span></div>
+    <div class="ctitle"><span data-ar>الشبكات اللاسلكية Wi-Fi</span><span data-en>Wireless Networking</span></div>
+    <div class="cdesc"><span data-ar>معايير 802.11، 2.4GHz مقابل 5GHz، WPA3.</span><span data-en>802.11 standards, 2.4 vs 5 GHz, WPA3.</span></div>
+    <div class="cfoot"><span>📖 10 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="network-security.html" data-cat="security" style="--cc:#8b5cf6;">
+    <div class="ctop"><span class="cicon">🔒</span><span class="cbadge" style="color:#8b5cf6;background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.2);">Security</span></div>
+    <div class="ctitle"><span data-ar>أمن الشبكات</span><span data-en>Network Security</span></div>
+    <div class="cdesc"><span data-ar>Firewalls، ACLs، VPN، Port Security.</span><span data-en>Firewalls, ACLs, VPN, Port Security.</span></div>
+    <div class="cfoot"><span>📖 11 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="network-troubleshooting.html" data-cat="security" style="--cc:#8b5cf6;">
+    <div class="ctop"><span class="cicon">🔧</span><span class="cbadge" style="color:#8b5cf6;background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.2);">Security</span></div>
+    <div class="ctitle"><span data-ar>استكشاف أخطاء الشبكة</span><span data-en>Network Troubleshooting</span></div>
+    <div class="cdesc"><span data-ar>منهجية خطوة بخطوة مع أوامر Cisco.</span><span data-en>Step-by-step methodology with Cisco commands.</span></div>
+    <div class="cfoot"><span>📖 10 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="nat-guide.html" data-cat="services" style="--cc:#f59e0b;">
+    <div class="ctop"><span class="cicon">🔄</span><span class="cbadge" style="color:#f59e0b;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);">Services</span></div>
+    <div class="ctitle"><span data-ar>دليل NAT الشامل</span><span data-en>NAT Complete Guide</span></div>
+    <div class="cdesc"><span data-ar>Static NAT، PAT، وPort Forwarding.</span><span data-en>Static NAT, PAT, and port forwarding.</span></div>
+    <div class="cfoot"><span>📖 10 min</span><div class="carr">←</div></div>
+  </a>
+  <a class="card" href="qos-guide.html" data-cat="services" style="--cc:#f59e0b;">
+    <div class="ctop"><span class="cicon">⚡</span><span class="cbadge" style="color:#f59e0b;background:rgba(245,158,11,0.08);border-color:rgba(245,158,11,0.2);">Services</span></div>
+    <div class="ctitle"><span data-ar>جودة الخدمة QoS</span><span data-en>Quality of Service (QoS)</span></div>
+    <div class="cdesc"><span data-ar>DSCP، LLQ للـ VoIP، Policing وShaping.</span><span data-en>DSCP, LLQ for VoIP, policing vs shaping.</span></div>
+    <div class="cfoot"><span>📖 12 min</span><div class="carr">←</div></div>
+  </a>
+</div>
+<footer>© 2025 NetworkingPath &nbsp;·&nbsp; <a href="/"><span data-ar>الرئيسية</span><span data-en>Home</span></a> <a href="/about.html"><span data-ar>من نحن</span><span data-en>About</span></a></footer>
+<script>
+function setLang(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l==='en'?'en':'ar';document.documentElement.dir=l==='en'?'ltr':'rtl';document.getElementById('bAr').classList.toggle('on',l==='ar');document.getElementById('bEn').classList.toggle('on',l==='en');localStorage.setItem('np_lang',l);}
+const sl=localStorage.getItem('np_lang');if(sl)setLang(sl);
+function doFilter(cat){document.querySelectorAll('.pill').forEach(p=>p.classList.toggle('on',p.dataset.cat===cat));document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',cat!=='all'&&c.dataset.cat!==cat));}
+document.querySelectorAll('.card').forEach((c,i)=>c.style.animationDelay=(i*.04)+'s');
+</script>
+</body>
+</html>

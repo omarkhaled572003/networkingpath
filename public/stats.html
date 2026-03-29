@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>My Progress | NetworkingPath</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+:root{--red:#E8453C;--text:#fff;--bg:#0f0f0f;--bg2:#1a1a1a;--card:#222;--card2:#2a2a2a;--border:#333;--gray:#aaa;--purple:#8b5cf6;--purple-light:#a78bfa;--gold:#fbbf24;}
+.lm{--text:#111;--bg:#f5f5f5;--bg2:#e8e8e8;--card:#fff;--card2:#f0f0f0;--border:#ddd;--gray:#666;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(15,15,15,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:70px;}
+.lm nav{background:rgba(245,245,245,.95);}
+.nav-logo{font-family:'Rajdhani',sans-serif;font-size:1.55rem;font-weight:700;cursor:pointer;letter-spacing:1px;}
+.nav-logo span{color:var(--red);}
+.nav-back{background:none;border:1px solid var(--border);color:var(--text);padding:7px 16px;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;font-size:.85rem;display:flex;align-items:center;gap:6px;transition:all .2s;}
+.nav-back:hover{border-color:var(--purple);color:var(--purple);}
+#themeBtn{background:none;border:1px solid var(--border);color:var(--text);width:36px;height:36px;border-radius:8px;cursor:pointer;font-size:.95rem;transition:all .2s;}
+#themeBtn:hover{border-color:var(--gold);color:var(--gold);}
+
+/* PAGE */
+.page{padding:100px 5% 60px;max-width:900px;margin:0 auto;}
+
+/* HEADER */
+.page-header{margin-bottom:36px;}
+.page-header h1{font-family:'Rajdhani',sans-serif;font-size:2.2rem;font-weight:700;margin-bottom:6px;}
+.page-header h1 span{color:var(--purple);}
+.page-header p{color:var(--gray);font-size:.9rem;}
+
+/* GRID */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+@media(max-width:600px){.stats-grid{grid-template-columns:1fr;}}
+
+/* CARDS */
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;transition:border-color .3s;}
+.stat-card.purple{border-color:rgba(139,92,246,.3);background:rgba(139,92,246,.06);}
+.stat-card.gold{border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06);}
+.stat-card.green{border-color:rgba(39,174,96,.3);background:rgba(39,174,96,.06);}
+.stat-card.full{grid-column:1/-1;}
+.card-label{font-size:.75rem;font-weight:700;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+
+/* XP CARD */
+.xp-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.xp-level-name{font-family:'Rajdhani',sans-serif;font-size:1.6rem;font-weight:700;color:var(--text);}
+.xp-total{font-size:.82rem;color:var(--purple-light);background:rgba(139,92,246,.15);padding:4px 12px;border-radius:20px;}
+.xp-bar-wrap{height:10px;background:rgba(139,92,246,.15);border-radius:10px;overflow:hidden;margin-bottom:8px;}
+.xp-bar{height:10px;background:linear-gradient(90deg,var(--purple),var(--purple-light));border-radius:10px;transition:width .8s cubic-bezier(.4,0,.2,1);width:0%;}
+.xp-bar-labels{display:flex;justify-content:space-between;font-size:.72rem;color:var(--gray);}
+
+/* XP BREAKDOWN */
+.xp-breakdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px;}
+@media(max-width:500px){.xp-breakdown{grid-template-columns:1fr 1fr;}}
+.xp-item{background:var(--card2);border-radius:10px;padding:10px;text-align:center;}
+.xp-item-val{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:var(--purple);}
+.xp-item-lbl{font-size:.7rem;color:var(--gray);margin-top:2px;}
+
+/* STREAK CARD */
+.streak-big{font-family:'Rajdhani',sans-serif;font-size:3rem;font-weight:800;color:var(--gold);line-height:1;}
+.streak-sub{font-size:.82rem;color:var(--gray);margin-top:6px;}
+.streak-msg{margin-top:14px;background:rgba(251,191,36,.1);border-radius:10px;padding:10px 14px;font-size:.82rem;color:var(--gold);}
+
+/* LEVELS CARD */
+.levels-list{display:flex;flex-direction:column;gap:2px;}
+.level-row{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;transition:background .2s;}
+.level-row.active{background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.3);}
+.level-row:not(.active){border:1px solid transparent;}
+.level-icon{font-size:1.1rem;min-width:28px;}
+.level-name{font-weight:600;font-size:.88rem;flex:1;}
+.level-xp{font-size:.75rem;color:var(--gray);}
+.level-badge{font-size:.68rem;background:var(--purple);color:#fff;padding:2px 10px;border-radius:20px;font-weight:700;}
+.level-progress{font-size:.68rem;color:var(--purple-light);}
+
+/* QUICK STATS */
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:500px){.quick-grid{grid-template-columns:1fr 1fr;}}
+.quick-item{background:var(--card2);border-radius:12px;padding:14px;text-align:center;}
+.quick-val{font-family:'Rajdhani',sans-serif;font-size:1.8rem;font-weight:700;color:var(--text);}
+.quick-lbl{font-size:.72rem;color:var(--gray);margin-top:4px;}
+
+/* NO DATA */
+.no-data{text-align:center;padding:60px 20px;color:var(--gray);}
+.no-data i{font-size:2.5rem;margin-bottom:14px;display:block;opacity:.4;}
+.no-data p{font-size:.9rem;}
+.no-data a{color:var(--purple);text-decoration:none;font-weight:600;}
+</style>
+</head>
+<body>
+
+<nav>
+  <button class="nav-back" onclick="history.back()"><i class="fas fa-arrow-left"></i> Back</button>
+  <div class="nav-logo" onclick="window.location='/'">Networking<span>Path</span></div>
+  <button id="themeBtn" onclick="toggleTheme()"><i class="fas fa-moon"></i></button>
+</nav>
+
+<div class="page">
+  <div class="page-header">
+    <h1>My <span>Progress</span></h1>
+    <p>Track your XP, level, streak, and achievements</p>
+  </div>
+
+  <div id="no-data" class="no-data" style="display:none;">
+    <i class="fas fa-chart-line"></i>
+    <p>No progress yet! <a href="/ccna.html">Open a lesson</a> to start earning XP.</p>
+  </div>
+
+  <div id="stats-content">
+    <!-- XP Card -->
+    <div class="stats-grid">
+      <div class="stat-card purple full">
+        <div class="card-label"><i class="fas fa-star" style="color:var(--purple)"></i> XP & Level</div>
+        <div class="xp-top">
+          <div class="xp-level-name" id="s-level-name">🌱 Beginner</div>
+          <div class="xp-total" id="s-xp-total">0 XP</div>
+        </div>
+        <div class="xp-bar-wrap"><div class="xp-bar" id="s-xp-bar"></div></div>
+        <div class="xp-bar-labels">
+          <span id="s-bar-left">0 XP</span>
+          <span id="s-bar-right" style="color:var(--purple-light);"></span>
+        </div>
+        <div class="xp-breakdown" id="s-xp-breakdown">
+          <div class="xp-item"><div class="xp-item-val" id="b-lessons">0</div><div class="xp-item-lbl">📖 Lessons</div></div>
+          <div class="xp-item"><div class="xp-item-val" id="b-passes">0</div><div class="xp-item-lbl">✅ Quizzes Passed</div></div>
+          <div class="xp-item"><div class="xp-item-val" id="b-perfects">0</div><div class="xp-item-lbl">🏆 Perfect Scores</div></div>
+          <div class="xp-item"><div class="xp-item-val" id="b-streaks">0</div><div class="xp-item-lbl">🔥 Streak Days</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <!-- Streak Card -->
+      <div class="stat-card gold">
+        <div class="card-label"><i class="fas fa-fire" style="color:var(--gold)"></i> Daily Streak</div>
+        <div class="streak-big" id="s-streak-count">🔥 0</div>
+        <div class="streak-sub">days in a row</div>
+        <div class="streak-msg" id="s-streak-msg">Open a lesson every day to build your streak!</div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stat-card">
+        <div class="card-label"><i class="fas fa-bolt" style="color:var(--gold)"></i> Quick Stats</div>
+        <div class="quick-grid">
+          <div class="quick-item">
+            <div class="quick-val" id="q-lessons">0</div>
+            <div class="quick-lbl">Lessons Opened</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-val" id="q-passes">0</div>
+            <div class="quick-lbl">Quizzes Passed</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-val" id="q-perfects">0</div>
+            <div class="quick-lbl">Perfect Scores</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-val" id="q-xp">0</div>
+            <div class="quick-lbl">Total XP</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-val" id="q-streak">0</div>
+            <div class="quick-lbl">Day Streak</div>
+          </div>
+          <div class="quick-item">
+            <div class="quick-val" id="q-level">1</div>
+            <div class="quick-lbl">Current Level</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Levels Card -->
+    <div class="stat-card" style="margin-bottom:18px;">
+      <div class="card-label"><i class="fas fa-trophy" style="color:var(--gold)"></i> Levels Guide</div>
+      <div class="levels-list" id="s-levels-list"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const XP_LEVELS = [
+  { name: 'Beginner',     icon: '🌱', min: 0    },
+  { name: 'Student',      icon: '📘', min: 200  },
+  { name: 'Intermediate', icon: '⚡', min: 500  },
+  { name: 'Advanced',     icon: '🔥', min: 1000 },
+  { name: 'Expert',       icon: '💎', min: 2000 },
+];
+
+function getXPData(){
+  const raw = localStorage.getItem('np_xp');
+  if(!raw) return { xp: 0, awarded: {} };
+  try { return JSON.parse(raw); } catch(e){ return { xp: 0, awarded: {} }; }
+}
+
+function getStreakData(){
+  const raw = localStorage.getItem('np_streak');
+  if(!raw) return { count: 0, lastDate: null };
+  try { return JSON.parse(raw); } catch(e){ return { count: 0, lastDate: null }; }
+}
+
+function getLevel(xp){
+  let level = XP_LEVELS[0];
+  for(const l of XP_LEVELS){ if(xp >= l.min) level = l; }
+  return level;
+}
+
+function getNextLevel(xp){
+  for(const l of XP_LEVELS){ if(xp < l.min) return l; }
+  return null;
+}
+
+function getLevelIndex(xp){
+  let idx = 0;
+  for(let i=0; i<XP_LEVELS.length; i++){ if(xp >= XP_LEVELS[i].min) idx = i; }
+  return idx;
+}
+
+function loadStats(){
+  const xpData = getXPData();
+  const xp = xpData.xp;
+  const streakData = getStreakData();
+  const awarded = xpData.awarded || {};
+
+  if(xp === 0 && streakData.count === 0){
+    document.getElementById('no-data').style.display = 'block';
+    document.getElementById('stats-content').style.display = 'none';
+    return;
+  }
+
+  const level = getLevel(xp);
+  const next = getNextLevel(xp);
+  const levelIdx = getLevelIndex(xp);
+
+  // XP section
+  document.getElementById('s-level-name').textContent = level.icon + ' ' + level.name;
+  document.getElementById('s-xp-total').textContent = xp + ' XP';
+
+  if(next){
+    const pct = Math.round(((xp - level.min) / (next.min - level.min)) * 100);
+    document.getElementById('s-xp-bar').style.width = pct + '%';
+    document.getElementById('s-bar-left').textContent = level.min + ' XP';
+    document.getElementById('s-bar-right').textContent = (next.min - xp) + ' XP to ' + next.icon + ' ' + next.name;
+  } else {
+    document.getElementById('s-xp-bar').style.width = '100%';
+    document.getElementById('s-bar-right').textContent = '🏆 MAX LEVEL';
+  }
+
+  // Breakdown
+  const lessons  = Object.keys(awarded).filter(k => k.includes('_lesson_')).length;
+  const passes   = Object.keys(awarded).filter(k => k.includes('_pass_')).length;
+  const perfects = Object.keys(awarded).filter(k => k.includes('_perfect_')).length;
+  const streaks  = Object.keys(awarded).filter(k => k.includes('streak_')).length;
+
+  document.getElementById('b-lessons').textContent  = lessons;
+  document.getElementById('b-passes').textContent   = passes;
+  document.getElementById('b-perfects').textContent = perfects;
+  document.getElementById('b-streaks').textContent  = streaks;
+
+  // Quick stats
+  document.getElementById('q-lessons').textContent  = lessons;
+  document.getElementById('q-passes').textContent   = passes;
+  document.getElementById('q-perfects').textContent = perfects;
+  document.getElementById('q-xp').textContent       = xp;
+  document.getElementById('q-streak').textContent   = streakData.count;
+  document.getElementById('q-level').textContent    = levelIdx + 1;
+
+  // Streak
+  document.getElementById('s-streak-count').textContent = '🔥 ' + streakData.count;
+  const msgs = [
+    'Open a lesson every day to build your streak!',
+    'Great start! Come back tomorrow!',
+    'You\'re on a roll! Keep going!',
+    'Amazing streak! Don\'t break it!',
+    '🔥 On fire! Incredible dedication!',
+  ];
+  const msgIdx = Math.min(streakData.count, msgs.length - 1);
+  document.getElementById('s-streak-msg').textContent = msgs[msgIdx];
+
+  // Levels list
+  const levelsHtml = XP_LEVELS.map((l, i) => {
+    const isActive = l.name === level.name;
+    const isDone = xp >= l.min;
+    const isNext = next && l.name === next.name;
+    return `<div class="level-row ${isActive ? 'active' : ''}">
+      <span class="level-icon">${isDone ? l.icon : '🔒'}</span>
+      <span class="level-name" style="color:${isDone ? 'var(--text)' : 'var(--gray)'}">${l.name}</span>
+      <span class="level-xp">${l.min === 0 ? 'Start' : l.min + ' XP'}</span>
+      ${isActive ? '<span class="level-badge">YOU ARE HERE</span>' : ''}
+      ${isNext ? '<span class="level-progress">' + (next.min - xp) + ' XP away</span>' : ''}
+    </div>`;
+  }).join('');
+  document.getElementById('s-levels-list').innerHTML = levelsHtml;
+}
+
+// Theme
+function toggleTheme(){
+  document.body.classList.toggle('lm');
+  const icon = document.querySelector('#themeBtn i');
+  icon.className = document.body.classList.contains('lm') ? 'fas fa-sun' : 'fas fa-moon';
+  localStorage.setItem('np_theme', document.body.classList.contains('lm') ? 'light' : 'dark');
+}
+
+// Load saved theme
+if(localStorage.getItem('np_theme') === 'light'){
+  document.body.classList.add('lm');
+  document.querySelector('#themeBtn i').className = 'fas fa-sun';
+}
+
+// Load stats on page load
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(loadStats, 100); // small delay for bar animation
+});
+</script>
+</body>
+</html>

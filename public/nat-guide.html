@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NAT Complete Guide – Static NAT, PAT, Port Forwarding & Configuration – NetworkingPath</title>
+  <meta name="description" content="Complete NAT guide: how Network Address Translation works, static NAT, dynamic NAT, PAT (NAT overload), port forwarding, and Cisco IOS configuration."/>
+  <meta name="keywords" content="NAT, network address translation, PAT, port address translation, static NAT, dynamic NAT, port forwarding, Cisco NAT configuration, ip nat inside"/>
+  <link rel="canonical" href="https://networking-path.web.app/nat-guide.html"/>
+  <meta property="og:title" content="NAT Complete Guide – Static NAT, PAT & Port Forwarding"/>
+  <meta property="og:description" content="Complete NAT guide: how Network Address Translation works, static NAT, dynamic NAT, PAT (NAT overload), port forwarding, and Cisco IOS configuration."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/nat-guide.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#8b5cf6;--accent2:#a78bfa;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(139,92,246,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Nunito', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(139,92,246,.02));border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+  <style></style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">🔄 NAT</div>
+  <h1>NAT <em>Complete Guide</em></h1>
+  <p class="hero-sub">Master Network Address Translation: static NAT, dynamic NAT, PAT (overload), port forwarding, and full Cisco IOS configuration — with troubleshooting.</p>
+  <div class="hero-meta">
+    <span>📖 10 min read</span>
+    <span>🗓️ Updated 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>What is NAT and Why Does It Exist?</h2>
+  <p>The internet has approximately 4.3 billion IPv4 addresses — far fewer than the number of devices that need internet connectivity. NAT was developed in the 1990s as a pragmatic solution: instead of giving every device a unique public IP, an entire organisation can share a single public IP (or a small pool) through address translation.</p>
+  <p><strong>NAT (Network Address Translation)</strong> operates on a router or firewall and modifies IP address information in packet headers as traffic passes through. Devices inside the network use private IP addresses (RFC 1918: 10.x.x.x, 172.16-31.x.x, 192.168.x.x) — the NAT device translates these to a public IP when traffic exits to the internet, and reverses the translation for returning traffic.</p>
+  <p>Beyond address conservation, NAT provides a degree of security: inside devices are unreachable from the internet unless the NAT device has an explicit translation entry (either static or dynamically created by outbound traffic). Outside devices can't initiate connections to inside hosts.</p>
+
+  <div class="highlight">
+    <p>📌 <strong>NAT Terminology:</strong> Inside Local (private IP of inside device) · Inside Global (public IP representing inside device) · Outside Local (IP of external host as seen from inside) · Outside Global (actual public IP of external host)</p>
+  </div>
+
+  <h2>NAT Types</h2>
+
+  <h2>Static NAT</h2>
+  <p>One-to-one permanent mapping between a private IP and a public IP. The same private host always maps to the same public IP. Used for servers that must be consistently reachable from the internet (web server, mail server, VPN endpoint).</p>
+  <div class="code-box"><div class="code-label">Static NAT — Cisco IOS</div><code>! Map inside host 192.168.1.10 to public IP 203.0.113.10
+Router(config)# ip nat inside source static 192.168.1.10 203.0.113.10
+
+! Define inside and outside interfaces
+Router(config)# interface GigabitEthernet0/0
+Router(config-if)# ip nat inside
+
+Router(config)# interface GigabitEthernet0/1
+Router(config-if)# ip nat outside</code></div>
+
+  <h2>Dynamic NAT</h2>
+  <p>Maps private IPs to a pool of public IPs dynamically. When an inside host initiates traffic, it gets assigned a public IP from the pool. When the session ends, the public IP returns to the pool. If the pool is exhausted, new connections are rejected — a key limitation compared to PAT.</p>
+  <div class="code-box"><div class="code-label">Dynamic NAT — Cisco IOS</div><code>! Define pool of public IPs
+Router(config)# ip nat pool MYPOOL 203.0.113.1 203.0.113.10 netmask 255.255.255.240
+
+! Define which inside addresses can use NAT (ACL)
+Router(config)# access-list 1 permit 192.168.1.0 0.0.0.255
+
+! Connect ACL to pool
+Router(config)# ip nat inside source list 1 pool MYPOOL
+
+! Interface assignments (same as static NAT)</code></div>
+
+  <h2>PAT — Port Address Translation (NAT Overload)</h2>
+  <p>PAT is by far the most common form of NAT, used in virtually every home router and most enterprise internet connections. PAT allows thousands of inside devices to share a <strong>single public IP</strong> by using unique <strong>port numbers</strong> to track each session.</p>
+  <p>When an inside device (192.168.1.100:54321) sends traffic to Google (8.8.8.8:53), the router translates it to (203.0.113.1:<strong>1024</strong>). For another device (192.168.1.101:54321) connecting simultaneously, it becomes (203.0.113.1:<strong>1025</strong>). The port number differentiates sessions from different inside hosts. The NAT table tracks all mappings.</p>
+  <div class="code-box"><div class="code-label">PAT (NAT Overload) — Most Common Configuration</div><code>! Option 1: PAT using the outside interface IP (most common for home/small office)
+Router(config)# access-list 1 permit 192.168.0.0 0.0.255.255
+Router(config)# ip nat inside source list 1 interface GigabitEthernet0/1 overload
+
+! Option 2: PAT using a pool of public IPs (enterprise with multiple public IPs)
+Router(config)# ip nat pool PATPOOL 203.0.113.1 203.0.113.5 netmask 255.255.255.248
+Router(config)# ip nat inside source list 1 pool PATPOOL overload
+
+! Verify NAT translations
+Router# show ip nat translations
+Router# show ip nat statistics
+Router# debug ip nat</code></div>
+
+  <h2>NAT Translation Table</h2>
+  <p>The NAT table is the core of PAT operation. Each entry maps an inside session to an outside translation:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Inside Local</th><th>Inside Global</th><th>Outside Local</th><th>Outside Global</th></tr></thead>
+      <tbody>
+        <tr><td>192.168.1.100:54321</td><td>203.0.113.1:1024</td><td>8.8.8.8:53</td><td>8.8.8.8:53</td></tr>
+        <tr><td>192.168.1.101:49150</td><td>203.0.113.1:1025</td><td>142.250.80.46:443</td><td>142.250.80.46:443</td></tr>
+        <tr><td>192.168.1.50:44444</td><td>203.0.113.1:1026</td><td>13.107.42.14:80</td><td>13.107.42.14:80</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>NAT table entries expire after an idle timeout (60 seconds for UDP, 24 hours for established TCP by default on Cisco). Expired entries are removed, freeing the port for reuse.</p>
+
+  <h2>Port Forwarding — Static PAT</h2>
+  <p>Port forwarding allows external devices to initiate connections to specific inside servers. It's a static NAT entry that also translates the port number. Example: map public port 443 to an internal web server on port 443.</p>
+  <div class="code-box"><div class="code-label">Port Forwarding (Static PAT)</div><code>! Forward external port 443 to internal server 192.168.1.10:443
+Router(config)# ip nat inside source static tcp 192.168.1.10 443 203.0.113.1 443
+
+! Forward external port 8080 to internal server 192.168.1.20:80
+Router(config)# ip nat inside source static tcp 192.168.1.20 80 203.0.113.1 8080
+
+! Example: SSH access to internal router (port 2222 externally → port 22 internally)
+Router(config)# ip nat inside source static tcp 192.168.1.1 22 203.0.113.1 2222</code></div>
+
+  <h2>NAT and IPv6</h2>
+  <p>IPv6 was designed to eliminate the need for NAT — with 2¹²⁸ addresses, every device can have a globally unique, routable public IP. IPv6 purists consider NAT an architectural hack that breaks end-to-end connectivity, complicates protocols like VoIP and peer-to-peer, and adds state to a stateless IP layer.</p>
+  <p>However, NAT66 (IPv6-to-IPv6 translation) exists for policy reasons — some organisations want to hide their internal IPv6 topology or use Unique Local Addresses (ULA) internally while presenting a different public prefix. NPTv6 (Network Prefix Translation) is a stateless variant that provides some of this without the port-tracking complexity of PAT.</p>
+
+  <h2>NAT Troubleshooting</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Command to Check</th></tr></thead>
+      <tbody>
+        <tr><td>Inside hosts can't reach internet</td><td>NAT not translating; ACL not matching; wrong interface direction</td><td><code>show ip nat translations</code> — are entries being created?</td></tr>
+        <tr><td>Translations not appearing</td><td>ACL doesn't match inside traffic; ip nat inside/outside on wrong interfaces</td><td><code>debug ip nat</code> — see translation attempts in real time</td></tr>
+        <tr><td>Some hosts work, others don't</td><td>Pool exhausted (Dynamic NAT without overload)</td><td><code>show ip nat statistics</code> — check misses count</td></tr>
+        <tr><td>VoIP/video calls dropping</td><td>NAT timeout expiring during long calls; ALG issue</td><td>Increase NAT timeout; check if ALG is interfering</td></tr>
+        <tr><td>Port forwarding not working</td><td>Static NAT not configured; firewall ACL blocking; ISP blocking port</td><td><code>show ip nat translations</code>; test from outside with telnet to port</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <h3>Master NAT in Our Free CCNA Course</h3>
+    <p>Static NAT, PAT, port forwarding labs with full Cisco configuration — free Arabic CCNA course.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/ip-subnetting.html" class="related-card">
+      <div class="related-card-icon">🧮</div>
+      <div class="related-card-title">IP Subnetting</div>
+      <div class="related-card-desc">Private vs public IP ranges and CIDR subnetting.</div>
+    </a>
+    <a href="/network-security.html" class="related-card">
+      <div class="related-card-icon">🔒</div>
+      <div class="related-card-title">Network Security</div>
+      <div class="related-card-desc">ACLs, firewalls, and network protection.</div>
+    </a>
+    <a href="/network-troubleshooting.html" class="related-card">
+      <div class="related-card-icon">🔧</div>
+      <div class="related-card-title">Troubleshooting</div>
+      <div class="related-card-desc">Debug NAT and diagnose connectivity issues.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cisco Cheat Sheet – NetworkingPath</title>
+<meta name="description" content="مرجع سريع لأوامر Cisco IOS — CCNA وCCNP بالعربية والإنجليزية"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=JetBrains+Mono:wght@400;500;700&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+:root{
+  --bg:#0a0c10;--bg2:#0f1117;--card:#141720;--card2:#1a1e28;
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);
+  --text:#e8eaf2;--muted:#6b7280;--dim:#9ca3af;
+  --red:#E8453C;--green:#10b981;--blue:#3b82f6;
+  --yellow:#f59e0b;--cyan:#06b6d4;--purple:#8b5cf6;
+  --orange:#f97316;
+}
+body{background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+/* SCANLINES */
+body::before{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:0;}
+
+/* GRID */
+body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(232,69,60,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(232,69,60,.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0;}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(10,12,16,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 5%;height:62px;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'JetBrains Mono',monospace;font-size:1rem;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:8px;}
+.logo .l-np{color:var(--text);}
+.logo .l-slash{color:var(--red);}
+.logo .l-cs{color:var(--green);}
+.nav-r{display:flex;align-items:center;gap:10px;}
+.back{font-size:.75rem;font-weight:600;color:var(--muted);text-decoration:none;padding:6px 14px;border-radius:7px;border:1px solid var(--border);transition:all .2s;display:flex;align-items:center;gap:6px;}
+.back:hover{color:var(--text);border-color:var(--border2);}
+.lang-t{display:flex;background:var(--card);border:1px solid var(--border);border-radius:7px;overflow:hidden;}
+.lang-t button{background:none;border:none;padding:6px 13px;font-family:'Cairo',sans-serif;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer;transition:all .2s;}
+.lang-t button.on{background:var(--red);color:#fff;}
+
+/* SEARCH */
+.search-wrap{position:relative;z-index:1;max-width:600px;margin:0 auto 40px;padding:0 5%;}
+.search-inner{position:relative;}
+.search-inner input{width:100%;background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 20px 13px 46px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;}
+.search-inner input:focus{border-color:rgba(232,69,60,.5);}
+.search-inner input::placeholder{color:var(--muted);}
+.search-inner .si{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:.9rem;}
+#searchCount{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+/* HERO */
+.hero{position:relative;z-index:1;text-align:center;padding:56px 5% 48px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.1em;padding:5px 16px;border-radius:50px;margin-bottom:20px;}
+.hero-badge::before{content:'>';color:var(--green);}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,5.5rem);letter-spacing:.08em;line-height:1;margin-bottom:10px;background:linear-gradient(135deg,var(--text),rgba(232,235,242,.5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero h1 span{-webkit-text-fill-color:var(--green);}
+.hero-sub{color:var(--muted);font-size:.9rem;max-width:500px;margin:0 auto 32px;line-height:1.8;}
+.hero-tags{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.htag{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:4px 12px;border-radius:5px;border:1px solid var(--border);color:var(--dim);}
+
+/* FILTER TABS */
+.tabs{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 5%;margin-bottom:40px;}
+.tab{padding:9px 20px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-family:'Cairo',sans-serif;font-size:.8rem;font-weight:700;cursor:pointer;transition:all .22s;display:flex;align-items:center;gap:7px;}
+.tab:hover{border-color:var(--border2);color:var(--text);}
+.tab.on{color:#fff;border-color:transparent;}
+.tab[data-t="all"].on{background:var(--red);box-shadow:0 0 20px rgba(232,69,60,.3);}
+.tab[data-t="basic"].on{background:var(--blue);box-shadow:0 0 20px rgba(59,130,246,.3);}
+.tab[data-t="vlan"].on{background:var(--green);box-shadow:0 0 20px rgba(16,185,129,.3);}
+.tab[data-t="routing"].on{background:var(--yellow);color:#000;box-shadow:0 0 20px rgba(245,158,11,.3);}
+.tab[data-t="security"].on{background:var(--purple);box-shadow:0 0 20px rgba(139,92,246,.3);}
+.tab[data-t="troubleshoot"].on{background:var(--cyan);color:#000;box-shadow:0 0 20px rgba(6,182,212,.3);}
+.tab[data-t="ospf"].on{background:var(--orange);box-shadow:0 0 20px rgba(249,115,22,.3);}
+
+/* GRID */
+.cs-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px;max-width:1200px;margin:0 auto;padding:0 5% 80px;}
+
+/* SECTION CARD */
+.cs-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.cs-card:hover{border-color:var(--border2);box-shadow:0 8px 32px rgba(0,0,0,.4);}
+.cs-card.hidden{display:none;}
+.cs-card-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.cs-card-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.cs-card-title{font-weight:700;font-size:.92rem;color:var(--text);}
+.cs-card-sub{font-size:.7rem;color:var(--muted);margin-top:2px;}
+
+/* COMMAND TABLE */
+.cmd-table{width:100%;border-collapse:collapse;}
+.cmd-row{border-bottom:1px solid var(--border);transition:background .15s;}
+.cmd-row:last-child{border-bottom:none;}
+.cmd-row:hover{background:rgba(255,255,255,.025);}
+.cmd-cell-code{padding:10px 20px;width:55%;vertical-align:top;}
+.cmd-cell-desc{padding:10px 16px 10px 20px;vertical-align:top;}
+.cmd-code{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--green);line-height:1.5;word-break:break-all;}
+.cmd-code .kw{color:var(--cyan);}
+.cmd-code .var{color:var(--yellow);}
+.cmd-code .comment{color:var(--muted);font-style:italic;}
+.cmd-desc-ar{font-size:.78rem;color:var(--dim);line-height:1.6;}
+.cmd-desc-en{font-size:.72rem;color:var(--muted);line-height:1.5;margin-top:2px;}
+.copy-btn{float:left;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.7rem;padding:2px 6px;border-radius:4px;transition:all .2s;opacity:0;}
+.cmd-row:hover .copy-btn{opacity:1;}
+.copy-btn:hover{color:var(--green);background:rgba(16,185,129,.1);}
+.copied{color:var(--green)!important;opacity:1!important;}
+
+/* NO RESULTS */
+#noRes{display:none;text-align:center;padding:60px 20px;color:var(--muted);position:relative;z-index:1;}
+
+/* FOOTER */
+footer{position:relative;z-index:1;text-align:center;padding:22px;color:var(--muted);font-size:.74rem;border-top:1px solid var(--border);}
+footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+footer a:hover{color:var(--red);}
+
+/* LANG */
+[data-en]{display:none;}
+html[data-lang="en"] [data-ar]{display:none;}
+html[data-lang="en"] [data-en]{display:revert;}
+html[data-lang="en"]{direction:ltr;}
+html[data-lang="en"] .search-inner .si{left:auto;right:16px;}
+html[data-lang="en"] .cmd-cell-code{padding:10px 20px;}
+html[data-lang="en"] .cmd-cell-desc{padding:10px 20px 10px 16px;}
+html[data-lang="en"] .copy-btn{float:right;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.hero{animation:fadeUp .6s ease both;}
+.cs-card{animation:fadeUp .5s ease both;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">
+    <span class="l-np">NetworkingPath</span>
+    <span class="l-slash">/</span>
+    <span class="l-cs">cheatsheet</span>
+  </a>
+  <div class="nav-r">
+    <a href="/" class="back">
+      <i class="fas fa-arrow-right" data-ar></i>
+      <i class="fas fa-arrow-left" data-en></i>
+      <span data-ar>الرئيسية</span><span data-en>Home</span>
+    </a>
+    <div class="lang-t">
+      <button id="bAr" class="on" onclick="setLang('ar')">عربي</button>
+      <button id="bEn" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge"><span data-ar>مرجع أوامر Cisco IOS</span><span data-en>Cisco IOS Command Reference</span></div>
+  <h1>CISCO <span>CHEAT</span> SHEET</h1>
+  <p class="hero-sub">
+    <span data-ar>كل الأوامر الأساسية في مكان واحد — Router وSwitch وSecurity. للـ CCNA والـ CCNP.</span>
+    <span data-en>All essential Cisco IOS commands in one place — Router, Switch, Security. For CCNA & CCNP.</span>
+  </p>
+  <div class="hero-tags">
+    <span class="htag">IOS CLI</span>
+    <span class="htag">CCNA 200-301</span>
+    <span class="htag">CCNP</span>
+    <span class="htag">Router</span>
+    <span class="htag">Switch</span>
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="search-inner">
+    <i class="fas fa-search si"></i>
+    <input type="text" id="csSearch" placeholder="ابحث عن أمر... مثلاً: show ip route" oninput="searchCmds(this.value)" autocomplete="off"/>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab on" data-t="all" onclick="filterTab('all')">🔴 <span data-ar>الكل</span><span data-en>All</span></button>
+  <button class="tab" data-t="basic" onclick="filterTab('basic')">⚙️ <span data-ar>أساسي</span><span data-en>Basic</span></button>
+  <button class="tab" data-t="vlan" onclick="filterTab('vlan')">🔀 VLANs</button>
+  <button class="tab" data-t="routing" onclick="filterTab('routing')">🗺️ Routing</button>
+  <button class="tab" data-t="ospf" onclick="filterTab('ospf')">🔵 OSPF</button>
+  <button class="tab" data-t="security" onclick="filterTab('security')">🔒 <span data-ar>أمان</span><span data-en>Security</span></button>
+  <button class="tab" data-t="troubleshoot" onclick="filterTab('troubleshoot')">🔧 <span data-ar>تشخيص</span><span data-en>Troubleshoot</span></button>
+</div>
+
+<!-- GRID -->
+<div class="cs-grid" id="csGrid">
+
+  <!-- BASIC CONFIG -->
+  <div class="cs-card" data-cat="basic">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(59,130,246,.1);color:#3b82f6">⚙️</div>
+      <div><div class="cs-card-title"><span data-ar>الإعداد الأساسي</span><span data-en>Basic Configuration</span></div><div class="cs-card-sub">Router / Switch</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">enable</span></span><button class="copy-btn" onclick="copyCmd('enable')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>الدخول لوضع Privileged EXEC</div><div class="cmd-desc-en" data-en>Enter privileged EXEC mode</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">conf</span> t</span><button class="copy-btn" onclick="copyCmd('conf t')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>الدخول لوضع الإعداد العام</div><div class="cmd-desc-en" data-en>Enter global configuration mode</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">hostname</span> <span class="var">R1</span></span><button class="copy-btn" onclick="copyCmd('hostname R1')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تغيير اسم الجهاز</div><div class="cmd-desc-en" data-en>Set device hostname</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">enable secret</span> <span class="var">pass</span></span><button class="copy-btn" onclick="copyCmd('enable secret Cisco123')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>كلمة مرور Enable مشفرة</div><div class="cmd-desc-en" data-en>Set encrypted enable password</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">service password-encryption</span></span><button class="copy-btn" onclick="copyCmd('service password-encryption')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تشفير كل كلمات المرور</div><div class="cmd-desc-en" data-en>Encrypt all passwords in config</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">banner motd</span> # <span class="var">msg</span> #</span><button class="copy-btn" onclick="copyCmd('banner motd # Authorized Access Only #')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>رسالة تحذيرية عند الدخول</div><div class="cmd-desc-en" data-en>Set login warning banner</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">copy run start</span></span><button class="copy-btn" onclick="copyCmd('copy running-config startup-config')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>حفظ الإعدادات</div><div class="cmd-desc-en" data-en>Save configuration</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">erase startup-config</span></span><button class="copy-btn" onclick="copyCmd('erase startup-config')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>حذف الإعدادات المحفوظة</div><div class="cmd-desc-en" data-en>Erase saved configuration</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip ssh version</span> 2<br><span class="kw">line vty</span> 0 4<br><span class="kw">transport input</span> ssh</span><button class="copy-btn" onclick="copyCmd('ip ssh version 2')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تفعيل SSH بدلاً من Telnet</div><div class="cmd-desc-en" data-en>Enable SSH instead of Telnet</div></td></tr>
+    </table>
+  </div>
+
+  <!-- INTERFACES -->
+  <div class="cs-card" data-cat="basic">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(6,182,212,.1);color:#06b6d4">🔌</div>
+      <div><div class="cs-card-title"><span data-ar>إعداد الواجهات</span><span data-en>Interface Configuration</span></div><div class="cs-card-sub">Router / Switch</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">int</span> <span class="var">g0/0</span></span><button class="copy-btn" onclick="copyCmd('interface GigabitEthernet0/0')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>الدخول لإعداد واجهة</div><div class="cmd-desc-en" data-en>Enter interface configuration</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip address</span> <span class="var">192.168.1.1 255.255.255.0</span></span><button class="copy-btn" onclick="copyCmd('ip address 192.168.1.1 255.255.255.0')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تعيين عنوان IP</div><div class="cmd-desc-en" data-en>Assign IP address</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">no shutdown</span></span><button class="copy-btn" onclick="copyCmd('no shutdown')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تشغيل الواجهة</div><div class="cmd-desc-en" data-en>Enable the interface</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">description</span> <span class="var">WAN-Link</span></span><button class="copy-btn" onclick="copyCmd('description WAN-Link')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>إضافة وصف للواجهة</div><div class="cmd-desc-en" data-en>Add interface description</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">duplex</span> full<br><span class="kw">speed</span> 100</span><button class="copy-btn" onclick="copyCmd('duplex full')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>ضبط السرعة والـ Duplex</div><div class="cmd-desc-en" data-en>Set speed and duplex</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip helper-address</span> <span class="var">10.0.0.1</span></span><button class="copy-btn" onclick="copyCmd('ip helper-address 10.0.0.1')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>توجيه DHCP لخادم مركزي</div><div class="cmd-desc-en" data-en>DHCP relay to central server</div></td></tr>
+    </table>
+  </div>
+
+  <!-- VLANs -->
+  <div class="cs-card" data-cat="vlan">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(16,185,129,.1);color:#10b981">🔀</div>
+      <div><div class="cs-card-title">VLANs & Trunking</div><div class="cs-card-sub">Switch L2/L3</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">vlan</span> <span class="var">10</span><br><span class="kw">name</span> <span class="var">Sales</span></span><button class="copy-btn" onclick="copyCmd('vlan 10\nname Sales')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>إنشاء VLAN وتسميتها</div><div class="cmd-desc-en" data-en>Create and name a VLAN</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">sw mode access</span><br><span class="kw">sw access vlan</span> <span class="var">10</span></span><button class="copy-btn" onclick="copyCmd('switchport mode access\nswitchport access vlan 10')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>ضبط منفذ Access</div><div class="cmd-desc-en" data-en>Set port as access</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">sw mode trunk</span><br><span class="kw">sw trunk allowed vlan</span> <span class="var">10,20</span></span><button class="copy-btn" onclick="copyCmd('switchport mode trunk\nswitchport trunk allowed vlan 10,20')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>ضبط منفذ Trunk</div><div class="cmd-desc-en" data-en>Set port as trunk</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">sw trunk native vlan</span> <span class="var">999</span></span><button class="copy-btn" onclick="copyCmd('switchport trunk native vlan 999')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تغيير Native VLAN</div><div class="cmd-desc-en" data-en>Change native VLAN</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">int vlan</span> <span class="var">10</span><br><span class="kw">ip address</span> <span class="var">192.168.10.1 /24</span></span><button class="copy-btn" onclick="copyCmd('interface vlan 10\nip address 192.168.10.1 255.255.255.0')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>SVI للتوجيه بين VLANs</div><div class="cmd-desc-en" data-en>SVI for inter-VLAN routing</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show vlan brief</span></span><button class="copy-btn" onclick="copyCmd('show vlan brief')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض ملخص VLANs</div><div class="cmd-desc-en" data-en>Show VLAN summary</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show int trunk</span></span><button class="copy-btn" onclick="copyCmd('show interfaces trunk')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض منافذ Trunk</div><div class="cmd-desc-en" data-en>Show trunk interfaces</div></td></tr>
+    </table>
+  </div>
+
+  <!-- STP -->
+  <div class="cs-card" data-cat="vlan">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(16,185,129,.1);color:#10b981">🌳</div>
+      <div><div class="cs-card-title">Spanning Tree (STP)</div><div class="cs-card-sub">Switch</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">spanning-tree vlan</span> <span class="var">10</span> <span class="kw">root primary</span></span><button class="copy-btn" onclick="copyCmd('spanning-tree vlan 10 root primary')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>جعل الـ Switch Root Bridge</div><div class="cmd-desc-en" data-en>Set switch as root bridge</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">spanning-tree vlan</span> <span class="var">10</span> <span class="kw">priority</span> <span class="var">4096</span></span><button class="copy-btn" onclick="copyCmd('spanning-tree vlan 10 priority 4096')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>ضبط الـ Priority يدوياً</div><div class="cmd-desc-en" data-en>Set bridge priority manually</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">spanning-tree portfast</span><br><span class="kw">spanning-tree bpduguard enable</span></span><button class="copy-btn" onclick="copyCmd('spanning-tree portfast\nspanning-tree bpduguard enable')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>PortFast + BPDU Guard للـ Access</div><div class="cmd-desc-en" data-en>PortFast + BPDU Guard for access ports</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show spanning-tree vlan</span> <span class="var">10</span></span><button class="copy-btn" onclick="copyCmd('show spanning-tree vlan 10')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض حالة STP</div><div class="cmd-desc-en" data-en>Show STP status</div></td></tr>
+    </table>
+  </div>
+
+  <!-- ROUTING -->
+  <div class="cs-card" data-cat="routing">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(245,158,11,.1);color:#f59e0b">🗺️</div>
+      <div><div class="cs-card-title"><span data-ar>التوجيه الثابت</span><span data-en>Static Routing</span></div><div class="cs-card-sub">Router</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip route</span> <span class="var">10.0.0.0 255.0.0.0 192.168.1.2</span></span><button class="copy-btn" onclick="copyCmd('ip route 10.0.0.0 255.0.0.0 192.168.1.2')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>مسار ثابت عبر Next-Hop</div><div class="cmd-desc-en" data-en>Static route via next-hop</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip route</span> 0.0.0.0 0.0.0.0 <span class="var">192.168.1.1</span></span><button class="copy-btn" onclick="copyCmd('ip route 0.0.0.0 0.0.0.0 192.168.1.1')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>Default Route للإنترنت</div><div class="cmd-desc-en" data-en>Default route to internet</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ip route</span></span><button class="copy-btn" onclick="copyCmd('show ip route')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض جدول التوجيه</div><div class="cmd-desc-en" data-en>Show routing table</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ip route</span> <span class="var">10.0.0.0</span></span><button class="copy-btn" onclick="copyCmd('show ip route 10.0.0.0')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>البحث عن مسار شبكة محددة</div><div class="cmd-desc-en" data-en>Lookup specific network route</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip routing</span></span><button class="copy-btn" onclick="copyCmd('ip routing')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تفعيل التوجيه على Switch L3</div><div class="cmd-desc-en" data-en>Enable routing on L3 switch</div></td></tr>
+    </table>
+  </div>
+
+  <!-- OSPF -->
+  <div class="cs-card" data-cat="ospf">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(249,115,22,.1);color:#f97316">🔵</div>
+      <div><div class="cs-card-title">OSPF</div><div class="cs-card-sub">Router / Switch L3</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">router ospf</span> <span class="var">1</span><br><span class="kw">router-id</span> <span class="var">1.1.1.1</span></span><button class="copy-btn" onclick="copyCmd('router ospf 1\nrouter-id 1.1.1.1')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تشغيل OSPF وتعيين Router-ID</div><div class="cmd-desc-en" data-en>Start OSPF and set Router-ID</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">network</span> <span class="var">192.168.1.0 0.0.0.255</span> <span class="kw">area</span> <span class="var">0</span></span><button class="copy-btn" onclick="copyCmd('network 192.168.1.0 0.0.0.255 area 0')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>إضافة شبكة لـ OSPF</div><div class="cmd-desc-en" data-en>Advertise network in OSPF</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">passive-interface</span> <span class="var">g0/1</span></span><button class="copy-btn" onclick="copyCmd('passive-interface GigabitEthernet0/1')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>منع إرسال Hello على واجهة</div><div class="cmd-desc-en" data-en>Stop sending OSPF hellos</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ip ospf neighbor</span></span><button class="copy-btn" onclick="copyCmd('show ip ospf neighbor')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض جيران OSPF وحالتهم</div><div class="cmd-desc-en" data-en>Show OSPF neighbors and state</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ip ospf database</span></span><button class="copy-btn" onclick="copyCmd('show ip ospf database')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض قاعدة بيانات OSPF</div><div class="cmd-desc-en" data-en>Show OSPF link state database</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">default-information originate</span></span><button class="copy-btn" onclick="copyCmd('default-information originate')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>نشر Default Route عبر OSPF</div><div class="cmd-desc-en" data-en>Redistribute default route into OSPF</div></td></tr>
+    </table>
+  </div>
+
+  <!-- NAT -->
+  <div class="cs-card" data-cat="routing">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(245,158,11,.1);color:#f59e0b">🔄</div>
+      <div><div class="cs-card-title">NAT / PAT</div><div class="cs-card-sub">Router</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip nat inside source list</span> <span class="var">1</span> <span class="kw">int</span> <span class="var">g0/1</span> <span class="kw">overload</span></span><button class="copy-btn" onclick="copyCmd('ip nat inside source list 1 interface GigabitEthernet0/1 overload')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>PAT — مشاركة IP واحد</div><div class="cmd-desc-en" data-en>PAT — share single public IP</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip nat inside source static</span> <span class="var">192.168.1.10 203.0.113.10</span></span><button class="copy-btn" onclick="copyCmd('ip nat inside source static 192.168.1.10 203.0.113.10')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>Static NAT — تعيين ثابت</div><div class="cmd-desc-en" data-en>Static NAT — fixed mapping</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip nat inside</span> <span class="comment">! على الواجهة الداخلية</span><br><span class="kw">ip nat outside</span> <span class="comment">! على الواجهة الخارجية</span></span><button class="copy-btn" onclick="copyCmd('ip nat inside')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تحديد الواجهات الداخلية والخارجية</div><div class="cmd-desc-en" data-en>Define inside and outside interfaces</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ip nat translations</span></span><button class="copy-btn" onclick="copyCmd('show ip nat translations')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض جدول NAT</div><div class="cmd-desc-en" data-en>Show NAT translation table</div></td></tr>
+    </table>
+  </div>
+
+  <!-- SECURITY -->
+  <div class="cs-card" data-cat="security">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(139,92,246,.1);color:#8b5cf6">🔒</div>
+      <div><div class="cs-card-title"><span data-ar>الأمان — ACL</span><span data-en>Security — ACL</span></div><div class="cs-card-sub">Router / Switch</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip access-list extended</span> <span class="var">BLOCK</span><br><span class="kw">deny tcp</span> <span class="var">10.0.0.0 0.255.255.255</span> <span class="kw">any eq</span> <span class="var">80</span><br><span class="kw">permit ip any any</span></span><button class="copy-btn" onclick="copyCmd('ip access-list extended BLOCK')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>Extended ACL — حجب HTTP</div><div class="cmd-desc-en" data-en>Extended ACL — block HTTP</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">int</span> <span class="var">g0/0</span><br><span class="kw">ip access-group</span> <span class="var">BLOCK</span> in</span><button class="copy-btn" onclick="copyCmd('ip access-group BLOCK in')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تطبيق ACL على واجهة</div><div class="cmd-desc-en" data-en>Apply ACL to interface</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">sw port-security</span><br><span class="kw">sw port-security max</span> <span class="var">1</span><br><span class="kw">sw port-security violation shutdown</span></span><button class="copy-btn" onclick="copyCmd('switchport port-security\nswitchport port-security maximum 1\nswitchport port-security violation shutdown')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>Port Security — حد MAC واحد</div><div class="cmd-desc-en" data-en>Port Security — limit to 1 MAC</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ip dhcp snooping</span><br><span class="kw">ip dhcp snooping vlan</span> <span class="var">10</span></span><button class="copy-btn" onclick="copyCmd('ip dhcp snooping\nip dhcp snooping vlan 10')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>DHCP Snooping لحماية DHCP</div><div class="cmd-desc-en" data-en>DHCP Snooping protection</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ip access-lists</span></span><button class="copy-btn" onclick="copyCmd('show ip access-lists')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض كل ACLs</div><div class="cmd-desc-en" data-en>Show all ACLs</div></td></tr>
+    </table>
+  </div>
+
+  <!-- TROUBLESHOOT -->
+  <div class="cs-card" data-cat="troubleshoot">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(6,182,212,.1);color:#06b6d4">🔧</div>
+      <div><div class="cs-card-title"><span data-ar>أوامر Show الأساسية</span><span data-en>Essential Show Commands</span></div><div class="cs-card-sub"><span data-ar>استكشاف الأخطاء</span><span data-en>Troubleshooting</span></div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ip int brief</span></span><button class="copy-btn" onclick="copyCmd('show ip interface brief')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>ملخص حالة كل الواجهات</div><div class="cmd-desc-en" data-en>Summary of all interface states</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show interfaces</span> <span class="var">g0/0</span></span><button class="copy-btn" onclick="copyCmd('show interfaces GigabitEthernet0/0')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تفاصيل واجهة + الأخطاء</div><div class="cmd-desc-en" data-en>Interface details and errors</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show run</span></span><button class="copy-btn" onclick="copyCmd('show running-config')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>عرض الإعدادات الحالية</div><div class="cmd-desc-en" data-en>Show current running config</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show version</span></span><button class="copy-btn" onclick="copyCmd('show version')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>IOS version + معلومات الجهاز</div><div class="cmd-desc-en" data-en>IOS version and hardware info</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show mac address-table</span></span><button class="copy-btn" onclick="copyCmd('show mac address-table')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>جدول MAC الخاص بالـ Switch</div><div class="cmd-desc-en" data-en>Switch MAC address table</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show cdp neighbors</span></span><button class="copy-btn" onclick="copyCmd('show cdp neighbors')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>الأجهزة المتصلة مباشرة</div><div class="cmd-desc-en" data-en>Directly connected devices</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ping</span> <span class="var">8.8.8.8</span><br><span class="kw">traceroute</span> <span class="var">8.8.8.8</span></span><button class="copy-btn" onclick="copyCmd('ping 8.8.8.8')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>اختبار الاتصال وتتبع المسار</div><div class="cmd-desc-en" data-en>Test connectivity and trace path</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">debug ip ospf events</span><br><span class="kw">undebug all</span></span><button class="copy-btn" onclick="copyCmd('undebug all')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>Debug OSPF ثم إيقافه</div><div class="cmd-desc-en" data-en>Debug OSPF then stop all debug</div></td></tr>
+    </table>
+  </div>
+
+  <!-- IPv6 -->
+  <div class="cs-card" data-cat="routing">
+    <div class="cs-card-head">
+      <div class="cs-card-icon" style="background:rgba(59,130,246,.1);color:#3b82f6">🌐</div>
+      <div><div class="cs-card-title">IPv6</div><div class="cs-card-sub">Router</div></div>
+    </div>
+    <table class="cmd-table">
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ipv6 unicast-routing</span></span><button class="copy-btn" onclick="copyCmd('ipv6 unicast-routing')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تفعيل IPv6 على الـ Router</div><div class="cmd-desc-en" data-en>Enable IPv6 routing</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ipv6 address</span> <span class="var">2001:DB8:1::1/64</span></span><button class="copy-btn" onclick="copyCmd('ipv6 address 2001:DB8:1::1/64')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تعيين عنوان IPv6</div><div class="cmd-desc-en" data-en>Assign IPv6 address</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">ipv6 address</span> <span class="var">FE80::1</span> <span class="kw">link-local</span></span><button class="copy-btn" onclick="copyCmd('ipv6 address FE80::1 link-local')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>تعيين Link-Local يدوياً</div><div class="cmd-desc-en" data-en>Set link-local address manually</div></td></tr>
+      <tr class="cmd-row"><td class="cmd-cell-code"><span class="cmd-code"><span class="kw">show ipv6 int brief</span><br><span class="kw">show ipv6 route</span><br><span class="kw">show ipv6 neighbors</span></span><button class="copy-btn" onclick="copyCmd('show ipv6 interface brief')"><i class="fas fa-copy"></i></button></td><td class="cmd-cell-desc"><div class="cmd-desc-ar" data-ar>أوامر Show لـ IPv6</div><div class="cmd-desc-en" data-en>IPv6 show commands</div></td></tr>
+    </table>
+  </div>
+
+</div>
+
+<div id="noRes" style="display:none;text-align:center;padding:60px;color:var(--muted);position:relative;z-index:1;">
+  <div style="font-size:2rem;margin-bottom:12px">🔍</div>
+  <p data-ar>لا توجد نتائج — جرّب كلمة مختلفة</p>
+  <p data-en style="display:none">No results found — try a different keyword</p>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/">Home</a>
+  <a href="/articles.html" data-ar>المقالات</a>
+  <a href="/articles.html" data-en style="display:none">Articles</a>
+  <a href="/about.html" data-ar>من نحن</a>
+  <a href="/about.html" data-en style="display:none">About</a>
+</footer>
+
+<div id="toast" style="position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:#10b981;color:#fff;padding:10px 22px;border-radius:8px;font-size:.82rem;font-weight:700;opacity:0;transition:all .3s;z-index:999;pointer-events:none;font-family:'JetBrains Mono',monospace;">✓ copied!</div>
+
+<script>
+// ── LANG ──
+function setLang(l){
+  document.documentElement.setAttribute('data-lang',l);
+  document.documentElement.lang=l==='en'?'en':'ar';
+  document.documentElement.dir=l==='en'?'ltr':'rtl';
+  document.getElementById('bAr').classList.toggle('on',l==='ar');
+  document.getElementById('bEn').classList.toggle('on',l==='en');
+  const ph = l==='en'?'Search commands... e.g. show ip route':'ابحث عن أمر... مثلاً: show ip route';
+  document.getElementById('csSearch').placeholder=ph;
+  localStorage.setItem('np_lang',l);
+}
+const sl=localStorage.getItem('np_lang');
+if(sl) setLang(sl);
+
+// ── FILTER ──
+let activeTab='all';
+function filterTab(t){
+  activeTab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  applyFilters();
+}
+
+// ── SEARCH ──
+function searchCmds(q){applyFilters(q);}
+function applyFilters(q=''){
+  q = q || document.getElementById('csSearch').value;
+  let shown=0;
+  document.querySelectorAll('.cs-card').forEach(card=>{
+    const matchCat = activeTab==='all' || card.dataset.cat===activeTab;
+    const text = card.innerText.toLowerCase();
+    const matchQ = !q.trim() || text.includes(q.toLowerCase());
+    const show = matchCat && matchQ;
+    card.classList.toggle('hidden',!show);
+    if(show) shown++;
+  });
+  document.getElementById('noRes').style.display = shown===0?'block':'none';
+}
+
+// ── COPY ──
+function copyCmd(cmd){
+  navigator.clipboard.writeText(cmd).then(()=>{
+    const t=document.getElementById('toast');
+    t.style.opacity='1';t.style.transform='translateX(-50%) translateY(0)';
+    setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(-50%) translateY(20px)';},1800);
+  });
+}
+
+// stagger cards
+document.querySelectorAll('.cs-card').forEach((c,i)=>c.style.animationDelay=(i*.06)+'s');
+</script>
+</body>
+</html>

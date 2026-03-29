@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Networking Quiz – Test Your CCNA Knowledge | NetworkingPath</title>
+  <meta name="description" content="Free interactive networking quiz covering OSI Model, Subnetting, Routing Protocols, Security and more. Test your CCNA knowledge with instant feedback."/>
+  <meta name="keywords" content="CCNA quiz, networking quiz, OSI model test, subnetting quiz, routing protocols quiz"/>
+  <link rel="canonical" href="https://networking-path.web.app/quiz.html"/>
+  <meta property="og:title" content="Networking Quiz – Test Your CCNA Knowledge"/>
+  <meta property="og:description" content="Free interactive networking quiz with instant feedback. Test your CCNA knowledge now."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://networking-path.web.app/quiz.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#07090e;--s1:#0c0f18;--s2:#111520;--text:#eef0f8;--muted:#4a5270;
+      --border:#151a28;--accent:#e8453c;--accent2:#ff6b63;
+      --green:#22c55e;--red-ans:#ef4444;--yellow:#f59e0b;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden;}
+
+    /* noise */
+    body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+    nav{position:sticky;top:0;z-index:100;background:rgba(7,9,14,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:14px 6%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.1rem;color:var(--text);text-decoration:none;letter-spacing:-.02em;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.82rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.78rem;font-family:'Outfit',sans-serif;transition:all .2s;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f4f5fa;--s1:#fff;--s2:#eef0f5;--text:#0d1018;--muted:#7880a0;--border:#dde0ea;}
+    body.light nav{background:rgba(244,245,250,.93);}
+
+    /* ===== HOME SCREEN ===== */
+    #homeScreen{max-width:760px;margin:0 auto;padding:60px 6%;}
+    .home-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(232,69,60,.08);border:1px solid rgba(232,69,60,.2);color:var(--accent);font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;padding:6px 16px;border-radius:4px;margin-bottom:24px;font-family:'JetBrains Mono',monospace;}
+    #homeScreen h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.08;letter-spacing:-.04em;margin-bottom:14px;}
+    #homeScreen h1 em{font-style:normal;color:var(--accent);}
+    #homeScreen .sub{color:#5a637a;font-size:.95rem;max-width:540px;line-height:1.9;margin-bottom:36px;}
+
+    .topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:36px;}
+    .topic-card{background:var(--s1);border:2px solid var(--border);border-radius:12px;padding:18px 20px;cursor:pointer;transition:border-color .2s,transform .2s,background .2s;user-select:none;text-align:center;}
+    .topic-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .topic-card.selected{border-color:var(--accent);background:rgba(232,69,60,.06);}
+    .topic-icon{font-size:1.8rem;margin-bottom:8px;}
+    .topic-name{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:4px;}
+    .topic-count{font-size:.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+    .start-options{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
+    .count-select{background:var(--s1);border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:8px;font-size:.88rem;font-family:'Outfit',sans-serif;outline:none;cursor:pointer;}
+    .btn-start{background:var(--accent);color:#fff;border:none;padding:12px 32px;border-radius:8px;font-size:.95rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:opacity .2s,transform .2s;display:inline-flex;align-items:center;gap:8px;}
+    .btn-start:hover{opacity:.88;transform:translateY(-2px);}
+    .btn-start:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+    .select-hint{font-size:.75rem;color:var(--muted);}
+
+    /* ===== QUIZ SCREEN ===== */
+    #quizScreen{display:none;max-width:720px;margin:0 auto;padding:40px 6% 80px;}
+
+    .quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+    .q-topic-badge{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:rgba(232,69,60,.08);border:1px solid rgba(232,69,60,.15);padding:5px 14px;border-radius:4px;font-family:'JetBrains Mono',monospace;}
+    .q-counter{font-size:.82rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+
+    /* progress bar */
+    .q-progress-wrap{background:var(--s2);border-radius:4px;height:4px;margin-bottom:32px;overflow:hidden;}
+    .q-progress-fill{height:100%;background:linear-gradient(to right,var(--accent),var(--accent2));border-radius:4px;transition:width .4s ease;}
+
+    .q-card{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:30px 28px;margin-bottom:20px;}
+    .q-num{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;font-family:'JetBrains Mono',monospace;}
+    .q-text{font-size:1.05rem;font-weight:600;line-height:1.6;color:var(--text);margin-bottom:28px;}
+
+    .options{display:flex;flex-direction:column;gap:10px;}
+    .opt{background:var(--s2);border:2px solid var(--border);border-radius:10px;padding:13px 18px;cursor:pointer;font-size:.88rem;color:var(--text);font-weight:500;transition:border-color .15s,background .15s;display:flex;align-items:center;gap:12px;text-align:left;}
+    .opt:hover:not(.disabled){border-color:var(--accent);background:rgba(232,69,60,.05);}
+    .opt.disabled{cursor:default;}
+    .opt.correct{border-color:var(--green)!important;background:rgba(34,197,94,.08)!important;}
+    .opt.wrong{border-color:var(--red-ans)!important;background:rgba(239,68,68,.08)!important;}
+    .opt-letter{width:26px;height:26px;border-radius:6px;background:var(--border);font-size:.72rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'JetBrains Mono',monospace;transition:background .15s;}
+    .opt.correct .opt-letter{background:var(--green);color:#fff;}
+    .opt.wrong .opt-letter{background:var(--red-ans);color:#fff;}
+
+    .explanation{display:none;background:var(--s2);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:14px;font-size:.82rem;color:#8890a8;line-height:1.8;}
+    .explanation.show{display:block;}
+    .explanation strong{color:var(--text);}
+
+    .q-actions{display:flex;justify-content:flex-end;margin-top:8px;}
+    .btn-next{background:var(--accent);color:#fff;border:none;padding:11px 28px;border-radius:8px;font-size:.88rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:opacity .2s;display:none;}
+    .btn-next:hover{opacity:.88;}
+
+    /* ===== RESULT SCREEN ===== */
+    #resultScreen{display:none;max-width:660px;margin:0 auto;padding:60px 6%;}
+    .result-circle{width:140px;height:140px;border-radius:50%;border:4px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 32px;position:relative;}
+    .result-circle::before{content:'';position:absolute;inset:4px;border-radius:50%;background:radial-gradient(circle,rgba(232,69,60,.1),transparent);}
+    .result-score{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;font-family:'JetBrains Mono',monospace;color:var(--text);}
+    .result-total{font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+    .result-title{font-size:1.6rem;font-weight:800;text-align:center;margin-bottom:10px;letter-spacing:-.03em;}
+    .result-subtitle{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:36px;line-height:1.7;}
+    .result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:36px;}
+    .rstat{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center;}
+    .rstat-num{font-size:1.5rem;font-weight:800;font-family:'JetBrains Mono',monospace;}
+    .rstat-num.green{color:var(--green);}
+    .rstat-num.red{color:var(--red-ans);}
+    .rstat-num.yellow{color:var(--yellow);}
+    .rstat-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+    .result-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn-retry{background:var(--accent);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:.9rem;font-weight:700;font-family:'Outfit',sans-serif;cursor:pointer;transition:opacity .2s;}
+    .btn-retry:hover{opacity:.88;}
+    .btn-home{background:var(--s1);color:var(--text);border:1px solid var(--border);padding:12px 24px;border-radius:8px;font-size:.9rem;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;transition:border-color .2s;}
+    .btn-home:hover{border-color:var(--accent);}
+
+    /* review section */
+    .review-title{font-size:1rem;font-weight:700;margin:40px 0 16px;display:flex;align-items:center;gap:8px;}
+    .review-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .review-item{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:10px;}
+    .review-item.r-correct{border-left:3px solid var(--green);}
+    .review-item.r-wrong{border-left:3px solid var(--red-ans);}
+    .review-q{font-size:.85rem;font-weight:600;color:var(--text);margin-bottom:10px;}
+    .review-ans{font-size:.78rem;padding:6px 12px;border-radius:6px;margin-bottom:4px;}
+    .review-ans.your-correct{background:rgba(34,197,94,.1);color:var(--green);}
+    .review-ans.your-wrong{background:rgba(239,68,68,.1);color:var(--red-ans);}
+    .review-ans.correct-ans{background:rgba(34,197,94,.08);color:var(--green);border:1px dashed rgba(34,197,94,.3);}
+
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.76rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/leaderboard.html" class="nav-back" style="margin-left:4px;">🏆 Leaderboard</a>
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<!-- ===== HOME SCREEN ===== -->
+<div id="homeScreen">
+  <div class="home-tag">// QUIZ MODE</div>
+  <h1>Test Your<br><em>Networking</em> Knowledge</h1>
+  <p class="sub">Pick a topic, choose how many questions, and get instant feedback with explanations. Great for CCNA exam prep.</p>
+
+  <div class="topics-grid" id="topicsGrid"></div>
+
+  <div class="start-options">
+    <select class="count-select" id="countSelect">
+      <option value="5">5 Questions</option>
+      <option value="10" selected>10 Questions</option>
+      <option value="15">15 Questions</option>
+      <option value="20">20 Questions</option>
+    </select>
+    <button class="btn-start" id="startBtn" onclick="startQuiz()" disabled>
+      🚀 Start Quiz
+    </button>
+  </div>
+  <p class="select-hint" id="selectHint">Select one or more topics to start</p>
+</div>
+
+<!-- ===== QUIZ SCREEN ===== -->
+<div id="quizScreen">
+  <div class="quiz-header">
+    <span class="q-topic-badge" id="qTopicBadge"></span>
+    <span class="q-counter" id="qCounter"></span>
+  </div>
+  <div class="q-progress-wrap"><div class="q-progress-fill" id="qProgress"></div></div>
+
+  <div class="q-card">
+    <div class="q-num" id="qNum"></div>
+    <div class="q-text" id="qText"></div>
+    <div class="options" id="qOptions"></div>
+    <div class="explanation" id="qExplanation"></div>
+  </div>
+  <div class="q-actions">
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next →</button>
+  </div>
+</div>
+
+<!-- ===== RESULT SCREEN ===== -->
+<div id="resultScreen">
+  <div class="result-circle">
+    <div class="result-score" id="resScore"></div>
+    <div class="result-total" id="resTotal"></div>
+  </div>
+  <div class="result-title" id="resTitle"></div>
+  <div class="result-subtitle" id="resSub"></div>
+  <div class="result-stats">
+    <div class="rstat"><div class="rstat-num green" id="resCorrect"></div><div class="rstat-label">Correct</div></div>
+    <div class="rstat"><div class="rstat-num red" id="resWrong"></div><div class="rstat-label">Wrong</div></div>
+    <div class="rstat"><div class="rstat-num yellow" id="resPercent"></div><div class="rstat-label">Score %</div></div>
+  </div>
+  <div class="result-actions">
+    <button class="btn-retry" onclick="retryQuiz()">🔄 Retry</button>
+    <button class="btn-retry" onclick="goHome()" style="background:var(--s1);color:var(--text);border:1px solid var(--border);">🏠 Change Topic</button>
+    <a href="/blog.html" class="btn-home">📚 Read Articles</a>
+    <a href="/leaderboard.html" class="btn-home">🏆 Leaderboard</a>
+    <a href="/leaderboard.html" class="btn-home" style="background:var(--accent);color:#fff;border-color:var(--accent);">🏆 Leaderboard</a>
+  </div>
+  <div class="review-title">Question Review</div>
+  <div id="reviewList"></div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy</a>
+  <a href="/terms.html">Terms</a>
+</footer>
+
+<script>
+// ===== QUESTION BANK =====
+const QB = {
+  "OSI Model": {icon:"🧱", questions:[
+    {q:"How many layers does the OSI model have?",opts:["5","6","7","8"],ans:2,exp:"The OSI model has <strong>7 layers</strong>: Physical, Data Link, Network, Transport, Session, Presentation, Application."},
+    {q:"Which OSI layer is responsible for logical addressing (IP)?",opts:["Layer 1","Layer 2","Layer 3","Layer 4"],ans:2,exp:"<strong>Layer 3 (Network)</strong> handles logical addressing using IP addresses and routing between networks."},
+    {q:"Which layer converts data into bits for transmission?",opts:["Data Link","Transport","Session","Physical"],ans:3,exp:"<strong>Layer 1 (Physical)</strong> converts data into electrical, optical, or radio signals (bits) for transmission."},
+    {q:"What PDU does the Transport layer use?",opts:["Bits","Frames","Packets","Segments"],ans:3,exp:"The <strong>Transport layer (Layer 4)</strong> uses <strong>Segments</strong> as its PDU."},
+    {q:"Which OSI layer handles MAC addresses?",opts:["Layer 1","Layer 2","Layer 3","Layer 4"],ans:1,exp:"<strong>Layer 2 (Data Link)</strong> uses MAC addresses for node-to-node delivery within the same network."},
+    {q:"HTTP operates at which OSI layer?",opts:["Layer 3","Layer 4","Layer 6","Layer 7"],ans:3,exp:"HTTP is an Application layer (<strong>Layer 7</strong>) protocol used for web communication."},
+    {q:"Which layer is responsible for encryption and data formatting?",opts:["Session","Presentation","Application","Transport"],ans:1,exp:"<strong>Layer 6 (Presentation)</strong> handles encryption, decryption, compression, and data format translation."},
+    {q:"The Transport layer protocol that provides reliable delivery is:",opts:["UDP","IP","TCP","ICMP"],ans:2,exp:"<strong>TCP (Transmission Control Protocol)</strong> provides reliable, connection-oriented delivery with error checking and retransmission."},
+    {q:"What device operates primarily at Layer 2?",opts:["Router","Hub","Switch","Firewall"],ans:2,exp:"A <strong>Switch</strong> operates at Layer 2 (Data Link), forwarding frames based on MAC addresses."},
+    {q:"Which layer manages dialog control between applications?",opts:["Layer 4","Layer 5","Layer 6","Layer 7"],ans:1,exp:"<strong>Layer 5 (Session)</strong> manages sessions — establishing, maintaining, and terminating dialog between applications."},
+    {q:"What is the PDU at Layer 2 called?",opts:["Packet","Segment","Frame","Bit"],ans:2,exp:"Layer 2 (Data Link) uses <strong>Frames</strong> as its PDU."},
+    {q:"Which layer adds a trailer (FCS) to detect errors?",opts:["Physical","Data Link","Network","Transport"],ans:1,exp:"<strong>Layer 2 (Data Link)</strong> adds a Frame Check Sequence (FCS) trailer for error detection."},
+  ]},
+  "IP Subnetting": {icon:"🔢", questions:[
+    {q:"How many usable hosts does a /24 subnet provide?",opts:["254","255","256","512"],ans:0,exp:"A /24 has 256 addresses (2^8). Subtract 2 (network + broadcast) = <strong>254 usable hosts</strong>."},
+    {q:"What is the subnet mask for /26?",opts:["255.255.255.0","255.255.255.128","255.255.255.192","255.255.255.224"],ans:2,exp:"A /26 borrows 2 bits from the host portion: 128+64 = <strong>192</strong>, so the mask is <strong>255.255.255.192</strong>."},
+    {q:"How many subnets does /28 give from a /24 block?",opts:["4","8","16","32"],ans:2,exp:"A /28 = 4 host bits used for subnetting. From /24, that's 4 additional bits = 2^4 = <strong>16 subnets</strong>."},
+    {q:"What is the broadcast address of 192.168.1.0/25?",opts:["192.168.1.63","192.168.1.127","192.168.1.128","192.168.1.255"],ans:1,exp:"/25 = 128 addresses per subnet. First subnet: 192.168.1.0–192.168.1.127. Broadcast = <strong>192.168.1.127</strong>."},
+    {q:"How many hosts can a /30 subnet support?",opts:["1","2","4","6"],ans:1,exp:"A /30 has 4 addresses. Subtract network + broadcast = <strong>2 usable hosts</strong>. Ideal for point-to-point links."},
+    {q:"Which address class uses the range 172.16.0.0 – 172.31.255.255?",opts:["Class A private","Class B private","Class C private","Class D"],ans:1,exp:"<strong>Class B private</strong> addresses range from 172.16.0.0 to 172.31.255.255 (RFC 1918)."},
+    {q:"What does CIDR stand for?",opts:["Classless Inter-Domain Routing","Class Internal Domain Routing","Classful Internet Data Routing","None of the above"],ans:0,exp:"<strong>CIDR = Classless Inter-Domain Routing</strong>. It replaced the old class-based system and allows variable-length subnet masks (VLSM)."},
+    {q:"How many bits are in an IPv4 address?",opts:["16","32","64","128"],ans:1,exp:"IPv4 addresses are <strong>32 bits</strong> long, written as 4 octets of 8 bits each (e.g., 192.168.1.1)."},
+    {q:"The loopback address range is:",opts:["10.0.0.0/8","127.0.0.0/8","169.254.0.0/16","192.168.0.0/16"],ans:1,exp:"<strong>127.0.0.0/8</strong> is reserved for loopback. The most commonly used address is 127.0.0.1 (localhost)."},
+    {q:"What is the first usable host in the subnet 192.168.10.64/26?",opts:["192.168.10.64","192.168.10.65","192.168.10.66","192.168.10.63"],ans:1,exp:"Network address = 192.168.10.64. First usable host = network address + 1 = <strong>192.168.10.65</strong>."},
+  ]},
+  "Routing Protocols": {icon:"🛣️", questions:[
+    {q:"What is the Administrative Distance of OSPF?",opts:["90","100","110","120"],ans:2,exp:"OSPF has an Administrative Distance of <strong>110</strong>. Lower AD = more trusted. EIGRP=90, RIP=120."},
+    {q:"Which routing protocol uses Dijkstra's SPF algorithm?",opts:["RIP","EIGRP","OSPF","BGP"],ans:2,exp:"<strong>OSPF (Open Shortest Path First)</strong> uses Dijkstra's Shortest Path First algorithm to calculate the best route."},
+    {q:"What is the maximum hop count for RIP?",opts:["10","15","16","255"],ans:1,exp:"RIP has a maximum hop count of <strong>15</strong>. A route with 16 hops is considered unreachable. This limits RIP to small networks."},
+    {q:"BGP is classified as which type of routing protocol?",opts:["Distance Vector","Link State","Path Vector","Hybrid"],ans:2,exp:"<strong>BGP (Border Gateway Protocol)</strong> is a Path Vector protocol — it tracks the full AS path to prevent routing loops."},
+    {q:"Which protocol uses the DUAL algorithm?",opts:["RIP","OSPF","EIGRP","IS-IS"],ans:2,exp:"<strong>EIGRP</strong> uses the Diffusing Update Algorithm (DUAL) for fast, loop-free convergence with backup routes (Feasible Successors)."},
+    {q:"What metric does OSPF use to determine the best path?",opts:["Hop count","Bandwidth (Cost)","Delay","MTU"],ans:1,exp:"OSPF uses <strong>Cost</strong> as its metric, calculated from interface bandwidth. Higher bandwidth = lower cost = preferred path."},
+    {q:"Which routing protocol is used between different Autonomous Systems?",opts:["OSPF","EIGRP","RIP","BGP"],ans:3,exp:"<strong>BGP (Border Gateway Protocol)</strong> is the EGP (Exterior Gateway Protocol) used to route between different Autonomous Systems — it powers the internet."},
+    {q:"What is the Administrative Distance of a static route?",opts:["0","1","5","10"],ans:1,exp:"Static routes have an AD of <strong>1</strong> — second only to directly connected routes (AD 0). They are very trusted but not automatic."},
+    {q:"In OSPF, what is the mandatory area that all other areas must connect to?",opts:["Area 1","Area 0","Area 255","Any area"],ans:1,exp:"<strong>Area 0</strong> is the OSPF backbone area. All other OSPF areas must connect to Area 0 either directly or via a virtual link."},
+    {q:"Which routing type sends updates only when there's a topology change?",opts:["Periodic updates","Triggered updates","Broadcast updates","Multicast updates"],ans:1,exp:"<strong>Triggered updates</strong> are sent immediately when the network topology changes, rather than waiting for the next periodic update cycle. Used by EIGRP and OSPF."},
+  ]},
+  "Network Security": {icon:"🔒", questions:[
+    {q:"What does the 'I' in the CIA triad stand for?",opts:["Identity","Integrity","Infrastructure","Internet"],ans:1,exp:"The CIA triad stands for Confidentiality, <strong>Integrity</strong>, and Availability — the three core principles of information security."},
+    {q:"Which ACL type filters only by source IP address?",opts:["Extended ACL","Standard ACL","Named ACL","Time-based ACL"],ans:1,exp:"<strong>Standard ACLs</strong> (1–99, 1300–1999) filter traffic based on source IP address only."},
+    {q:"What port does HTTPS use by default?",opts:["80","443","8080","8443"],ans:1,exp:"<strong>HTTPS</strong> (HTTP Secure) uses port <strong>443</strong> by default. Regular HTTP uses port 80."},
+    {q:"What does VPN stand for?",opts:["Virtual Private Network","Very Private Network","Virtual Protocol Network","Verified Private Node"],ans:0,exp:"<strong>VPN = Virtual Private Network</strong>. It creates an encrypted tunnel over the internet for secure remote access."},
+    {q:"Which attack floods a network to make it unavailable?",opts:["Phishing","Man-in-the-Middle","DoS / DDoS","Brute Force"],ans:2,exp:"A <strong>DoS (Denial of Service)</strong> or DDoS (Distributed DoS) attack floods a target with traffic to exhaust resources and deny service."},
+    {q:"WEP wireless security is considered:",opts:["Secure","Adequate","Deprecated and broken","Future standard"],ans:2,exp:"<strong>WEP (Wired Equivalent Privacy)</strong> is completely broken and can be cracked in minutes. Never use it. Use WPA2 or WPA3."},
+    {q:"What protocol uses port 22 for secure remote access?",opts:["Telnet","HTTP","SSH","FTP"],ans:2,exp:"<strong>SSH (Secure Shell)</strong> uses port <strong>22</strong> and provides encrypted remote access to network devices. Always use SSH instead of Telnet."},
+    {q:"AAA in network security stands for:",opts:["Authentication Authorization Accounting","Access Audit Awareness","Admin Auth Accounting","All Apply Always"],ans:0,exp:"<strong>AAA = Authentication, Authorization, Accounting</strong>. It controls who can access network devices, what they can do, and records their actions."},
+    {q:"Which is a stronger wireless security protocol?",opts:["WEP","WPA","WPA2","WPA3"],ans:3,exp:"<strong>WPA3</strong> is the strongest current wireless security protocol, using SAE (Simultaneous Authentication of Equals) to resist brute-force attacks."},
+    {q:"What does TACACS+ use for device administration AAA?",opts:["Port 1812","Port 49","Port 80","Port 22"],ans:1,exp:"<strong>TACACS+</strong> uses TCP <strong>port 49</strong>. It's preferred for device administration. RADIUS (ports 1812/1813) is used for network access."},
+  ]},
+  "Networking Tools": {icon:"🛠️", questions:[
+    {q:"Which tool is used to capture and analyze network packets?",opts:["Nmap","GNS3","Wireshark","PuTTY"],ans:2,exp:"<strong>Wireshark</strong> is the most popular packet analyzer. It captures live traffic and lets you inspect every byte of every packet."},
+    {q:"What command tests basic IP connectivity?",opts:["traceroute","ping","nslookup","netstat"],ans:1,exp:"<strong>ping</strong> sends ICMP Echo Requests to test if a host is reachable and measures round-trip time."},
+    {q:"Which tool shows the path a packet takes to a destination?",opts:["ping","traceroute","netstat","arp"],ans:1,exp:"<strong>traceroute</strong> (or tracert on Windows) shows each hop along the path to a destination, with latency at each hop."},
+    {q:"Nmap is primarily used for:",opts:["Packet capture","Network scanning","VPN setup","Cable testing"],ans:1,exp:"<strong>Nmap (Network Mapper)</strong> is used for network scanning — discovering hosts, open ports, running services, and OS detection."},
+    {q:"Which command displays the routing table on a Cisco router?",opts:["show interfaces","show ip arp","show ip route","show version"],ans:2,exp:"<strong>show ip route</strong> displays the routing table on Cisco IOS, showing all known routes and their sources."},
+    {q:"What does the 'show interfaces' command display?",opts:["Routing table","Interface status and statistics","Connected devices","VLAN information"],ans:1,exp:"<strong>show interfaces</strong> shows detailed info about each interface: status, speed, duplex, errors, and traffic counters."},
+    {q:"PuTTY is commonly used for:",opts:["Packet sniffing","SSH/Telnet terminal access","Network simulation","IP scanning"],ans:1,exp:"<strong>PuTTY</strong> is a popular SSH and Telnet client used to connect to network devices and servers from Windows."},
+    {q:"GNS3 is a tool used for:",opts:["Real network deployment","Network simulation and lab practice","Cable management","Security auditing"],ans:1,exp:"<strong>GNS3 (Graphical Network Simulator 3)</strong> is used to simulate network topologies with real IOS images for lab practice without physical hardware."},
+  ]},
+  "Wireless Networking": {icon:"📶", questions:[
+    {q:"What does SSID stand for?",opts:["Service Set Identifier","Secure Signal ID","Station Set Interface","System Signal Identifier"],ans:0,exp:"<strong>SSID = Service Set Identifier</strong>. It's the name of the wireless network broadcast by an access point."},
+    {q:"Which Wi-Fi standard introduced speeds up to 9.6 Gbps?",opts:["802.11ac (Wi-Fi 5)","802.11ax (Wi-Fi 6)","802.11n (Wi-Fi 4)","802.11be (Wi-Fi 7)"],ans:1,exp:"<strong>802.11ax (Wi-Fi 6)</strong> introduced a theoretical maximum of 9.6 Gbps and improved efficiency in dense environments."},
+    {q:"The 2.4 GHz band has how many non-overlapping channels?",opts:["1","3","11","23"],ans:1,exp:"The 2.4 GHz band has only <strong>3 non-overlapping channels</strong>: 1, 6, and 11. Always use these to minimize interference."},
+    {q:"What wireless security protocol uses SAE handshake?",opts:["WEP","WPA","WPA2","WPA3"],ans:3,exp:"<strong>WPA3</strong> uses SAE (Simultaneous Authentication of Equals) which provides stronger protection against offline dictionary attacks."},
+    {q:"What is a good RSSI value for a wireless connection?",opts:["Below -90 dBm","Between -70 and -50 dBm","Above 0 dBm","Exactly -100 dBm"],ans:1,exp:"A good RSSI is between <strong>-70 and -50 dBm</strong>. Below -70 dBm may cause issues; below -80 dBm usually causes connection problems."},
+    {q:"Which frequency band has longer range but more interference?",opts:["5 GHz","6 GHz","2.4 GHz","60 GHz"],ans:2,exp:"<strong>2.4 GHz</strong> has longer range due to better wall penetration, but suffers more interference from microwaves, Bluetooth, and neighboring networks."},
+    {q:"BSS stands for:",opts:["Basic Service Set","Broadcast Station Signal","Band Switching System","Base Station Security"],ans:0,exp:"<strong>BSS = Basic Service Set</strong> — one access point and all its associated clients. Multiple BSSs sharing the same SSID form an ESS."},
+    {q:"Wi-Fi 5 (802.11ac) operates on which frequency band?",opts:["2.4 GHz only","5 GHz only","Both 2.4 and 5 GHz","6 GHz only"],ans:1,exp:"<strong>802.11ac (Wi-Fi 5)</strong> operates exclusively on the <strong>5 GHz</strong> band. This is why it's faster but has shorter range than 802.11n."},
+  ]},
+  "Network Protocols": {icon:"📋", questions:[
+    {q:"Which protocol translates domain names to IP addresses?",opts:["DHCP","DNS","HTTP","ARP"],ans:1,exp:"<strong>DNS (Domain Name System)</strong> resolves domain names (like google.com) to IP addresses. It uses port 53 (UDP for queries, TCP for zone transfers)."},
+    {q:"What port does DNS use by default?",opts:["25","53","80","443"],ans:1,exp:"<strong>DNS uses port 53</strong> — UDP for standard queries and TCP for zone transfers or responses over 512 bytes."},
+    {q:"Which protocol automatically assigns IP addresses to devices?",opts:["DNS","FTP","DHCP","SMTP"],ans:2,exp:"<strong>DHCP (Dynamic Host Configuration Protocol)</strong> automatically assigns IP addresses, subnet masks, gateways, and DNS servers to clients."},
+    {q:"TCP is different from UDP because TCP is:",opts:["Faster","Connectionless","Connection-oriented with reliability","Used only for streaming"],ans:2,exp:"<strong>TCP</strong> is connection-oriented (3-way handshake), provides guaranteed delivery, error checking, and flow control. UDP is faster but unreliable."},
+    {q:"Which protocol is used for sending email?",opts:["IMAP","POP3","SMTP","FTP"],ans:2,exp:"<strong>SMTP (Simple Mail Transfer Protocol)</strong> uses port 25 (or 587 for submission) and is used to send email between servers."},
+    {q:"ARP resolves:",opts:["IP to MAC","MAC to IP","Domain to IP","IP to Port"],ans:0,exp:"<strong>ARP (Address Resolution Protocol)</strong> resolves IP addresses to MAC addresses within the same local network segment."},
+    {q:"Which protocol uses port 21?",opts:["SSH","Telnet","FTP","SFTP"],ans:2,exp:"<strong>FTP (File Transfer Protocol)</strong> uses port 21 for control and port 20 for data transfer. Use SFTP (port 22) for secure file transfer."},
+    {q:"ICMP is mainly used for:",opts:["File transfer","Error reporting and diagnostics","Email delivery","Encryption"],ans:1,exp:"<strong>ICMP (Internet Control Message Protocol)</strong> is used for error reporting and diagnostics — ping and traceroute both use ICMP."},
+    {q:"Which transport protocol is used by DNS queries?",opts:["TCP","UDP","Both TCP and UDP","Neither"],ans:2,exp:"DNS uses <strong>both UDP and TCP</strong>. UDP port 53 for standard queries (faster), TCP port 53 for zone transfers and large responses."},
+    {q:"NTP is used for:",opts:["Network address translation","Time synchronization","Traffic prioritization","Tunnel encryption"],ans:1,exp:"<strong>NTP (Network Time Protocol)</strong> synchronizes clocks across network devices. Accurate time is critical for logs, certificates, and Kerberos authentication."},
+  ]},
+};
+
+// ===== STATE =====
+var selectedTopics = [];
+var allQuestions = [];
+var currentQ = 0;
+var score = 0;
+var answered = false;
+var userAnswers = [];
+var quizQuestions = [];
+
+// ===== TOPIC CARDS =====
+function buildTopicCards(){
+  var grid = document.getElementById('topicsGrid');
+  Object.keys(QB).forEach(function(name){
+    var t = QB[name];
+    var card = document.createElement('div');
+    card.className = 'topic-card';
+    card.dataset.topic = name;
+    card.innerHTML = '<div class="topic-icon">'+t.icon+'</div><div class="topic-name">'+name+'</div><div class="topic-count">'+t.questions.length+' questions</div>';
+    card.onclick = function(){ toggleTopic(name, card); };
+    grid.appendChild(card);
+  });
+}
+
+function toggleTopic(name, card){
+  var idx = selectedTopics.indexOf(name);
+  if(idx === -1){ selectedTopics.push(name); card.classList.add('selected'); }
+  else{ selectedTopics.splice(idx,1); card.classList.remove('selected'); }
+  document.getElementById('startBtn').disabled = selectedTopics.length === 0;
+  document.getElementById('selectHint').textContent = selectedTopics.length > 0
+    ? selectedTopics.length + ' topic(s) selected — ' + countAvailable() + ' questions available'
+    : 'Select one or more topics to start';
+}
+
+function countAvailable(){
+  var n = 0;
+  selectedTopics.forEach(function(t){ n += QB[t].questions.length; });
+  return n;
+}
+
+// ===== START QUIZ =====
+function startQuiz(){
+  var count = parseInt(document.getElementById('countSelect').value);
+  var pool = [];
+  selectedTopics.forEach(function(t){ pool = pool.concat(QB[t].questions.map(function(q){ return Object.assign({}, q, {topic:t}); })); });
+  // shuffle
+  pool.sort(function(){ return Math.random() - 0.5; });
+  quizQuestions = pool.slice(0, Math.min(count, pool.length));
+  currentQ = 0; score = 0; userAnswers = []; answered = false;
+
+  document.getElementById('homeScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'block';
+  document.getElementById('resultScreen').style.display = 'none';
+  renderQuestion();
+}
+
+// ===== RENDER QUESTION =====
+function renderQuestion(){
+  var q = quizQuestions[currentQ];
+  answered = false;
+  document.getElementById('qTopicBadge').textContent = q.topic;
+  document.getElementById('qCounter').textContent = 'Question ' + (currentQ+1) + ' / ' + quizQuestions.length;
+  document.getElementById('qProgress').style.width = ((currentQ / quizQuestions.length)*100) + '%';
+  document.getElementById('qNum').textContent = 'Q' + (currentQ+1);
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qExplanation').className = 'explanation';
+  document.getElementById('qExplanation').innerHTML = '';
+  document.getElementById('btnNext').style.display = 'none';
+
+  var optDiv = document.getElementById('qOptions');
+  optDiv.innerHTML = '';
+  var letters = ['A','B','C','D'];
+  q.opts.forEach(function(opt, i){
+    var el = document.createElement('div');
+    el.className = 'opt';
+    el.innerHTML = '<span class="opt-letter">'+letters[i]+'</span> '+opt;
+    el.onclick = function(){ if(!answered) selectAnswer(i, el); };
+    optDiv.appendChild(el);
+  });
+}
+
+// ===== SELECT ANSWER =====
+function selectAnswer(idx, el){
+  answered = true;
+  var q = quizQuestions[currentQ];
+  var opts = document.querySelectorAll('.opt');
+  opts.forEach(function(o){ o.classList.add('disabled'); });
+
+  if(idx === q.ans){
+    el.classList.add('correct');
+    score++;
+    userAnswers.push({correct:true, chosen:idx});
+  } else {
+    el.classList.add('wrong');
+    opts[q.ans].classList.add('correct');
+    userAnswers.push({correct:false, chosen:idx});
+  }
+
+  var exp = document.getElementById('qExplanation');
+  exp.innerHTML = '💡 ' + q.exp;
+  exp.classList.add('show');
+
+  document.getElementById('btnNext').style.display = 'block';
+  document.getElementById('btnNext').textContent = currentQ < quizQuestions.length-1 ? 'Next →' : 'See Results';
+}
+
+// ===== NEXT QUESTION =====
+function nextQuestion(){
+  currentQ++;
+  if(currentQ < quizQuestions.length){ renderQuestion(); }
+  else { showResult(); }
+}
+
+// ===== SHOW RESULT =====
+function showResult(){
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('resultScreen').style.display = 'block';
+  var total = quizQuestions.length;
+  var pct = Math.round((score/total)*100);
+
+  document.getElementById('resScore').textContent = score;
+  document.getElementById('resTotal').textContent = '/ '+total;
+  document.getElementById('resCorrect').textContent = score;
+  document.getElementById('resWrong').textContent = total-score;
+  document.getElementById('resPercent').textContent = pct+'%';
+
+  var grade = pct >= 90 ? ['🏆 Excellent!','You\'re CCNA-ready on this topic. Keep it up!']
+             : pct >= 75 ? ['✅ Good Job!','Solid performance. Review the missed questions.']
+             : pct >= 60 ? ['📚 Keep Studying','You\'re making progress. Review the articles below.']
+             : ['💪 Keep Practicing','Review the topics and try again. You\'ll get there!'];
+  document.getElementById('resTitle').textContent = grade[0];
+  document.getElementById('resSub').textContent = grade[1];
+
+  // review list
+  var rl = document.getElementById('reviewList');
+  rl.innerHTML = '';
+  quizQuestions.forEach(function(q, i){
+    var ua = userAnswers[i];
+    var div = document.createElement('div');
+    div.className = 'review-item ' + (ua.correct ? 'r-correct' : 'r-wrong');
+    var chosenClass = ua.correct ? 'your-correct' : 'your-wrong';
+    var wrongExtra = ua.correct ? '' : '<div class="review-ans correct-ans">✓ Correct: '+q.opts[q.ans]+'</div>';
+    div.innerHTML = '<div class="review-q">'+(i+1)+'. '+q.q+'</div>'
+      +'<div class="review-ans '+chosenClass+'">'+(ua.correct?'✓':'✗')+' Your answer: '+q.opts[ua.chosen]+'</div>'
+      +wrongExtra;
+    rl.appendChild(div);
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ===== HOME / RETRY =====
+function goHome(){
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('quizScreen').style.display = 'none';
+  document.getElementById('homeScreen').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function retryQuiz(){ startQuiz(); }
+
+// ===== THEME =====
+(function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+  document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+}
+
+buildTopicCards();
+</script>
+</body>
+</html>

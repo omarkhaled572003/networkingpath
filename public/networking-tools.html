@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Top Networking Tools Every Engineer Must Know – NetworkingPath</title>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Top Networking Tools Every Engineer Must Know"/>
+  <meta property="og:description" content="The essential networking tools every network engineer needs: Packet Tracer, GNS3, Wireshark, PuTTY, Nmap and more — with use cases and commands."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/networking-tools.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Top Networking Tools Every Engineer Must Know"/>
+  <meta name="twitter:description" content="Essential tools for network engineers: Packet Tracer, GNS3, Wireshark, Nmap, PuTTY and more."/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta name="description" content="The essential networking tools every network engineer needs: Cisco Packet Tracer, GNS3, Wireshark, PuTTY, Nmap, and more — with use cases and download links."/>
+  <meta name="keywords" content="networking tools, Packet Tracer, GNS3, Wireshark, PuTTY, Nmap, network engineer tools, best networking software"/>
+  <link rel="canonical" href="https://networking-path.web.app/networking-tools.html"/>
+    <!-- Schema Markup -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Top Networking Tools Every Engineer Must Know",
+    "description": "The essential networking tools every network engineer needs: Packet Tracer, GNS3, Wireshark, PuTTY, Nmap and more.",
+    "url": "https://networking-path.web.app/networking-tools.html",
+    "image": "https://networking-path.web.app/icon-512.png.png",
+    "author": {"@type": "Organization", "name": "NetworkingPath"},
+    "publisher": {"@type": "Organization", "name": "NetworkingPath", "logo": {"@type": "ImageObject", "url": "https://networking-path.web.app/icon-512.png.png"}},
+    "datePublished": "2025-03-09",
+    "dateModified": "2025-03-09"
+  }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#070a0f;--s1:#0c1018;--s2:#111620;
+      --purple:#8b5cf6;--purple2:#a78bfa;
+      --text:#eef0f8;--muted:#5a6176;--border:#151b28;
+      --green:#10b981;--blue:#3b82f6;--orange:#f59e0b;--red:#ef4444;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;line-height:1.8;overflow-x:hidden;}
+
+    nav{position:sticky;top:0;z-index:100;background:rgba(7,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--purple);}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--purple);}
+
+    .hero{padding:72px 5% 52px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:var(--purple2);font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.3rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--purple2);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+
+    /* FILTER TABS */
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;max-width:860px;margin:32px auto 0;padding:0 5%;}
+    .filter-btn{padding:7px 18px;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--s1);color:var(--muted);transition:all .2s;font-family:'Plus Jakarta Sans',sans-serif;}
+    .filter-btn.active,.filter-btn:hover{background:rgba(139,92,246,.12);border-color:rgba(139,92,246,.35);color:var(--purple2);}
+
+    article{max-width:860px;margin:0 auto;padding:20px 5% 80px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 16px;color:var(--text);display:flex;align-items:center;gap:10px;}
+    h2 .h2-dot{width:8px;height:8px;border-radius:50%;background:var(--purple);flex-shrink:0;}
+    p{color:#7880a0;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+
+    /* TOOL CARDS */
+    .tools-grid{display:grid;gap:16px;margin:20px 0;}
+    .tool-card{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .2s;}
+    .tool-card:hover{border-color:rgba(139,92,246,.3);transform:translateY(-2px);}
+    .tool-head{padding:20px 22px 16px;display:flex;align-items:flex-start;gap:14px;}
+    .tool-emoji{font-size:2rem;flex-shrink:0;line-height:1;}
+    .tool-info{flex:1;}
+    .tool-name{font-weight:700;font-size:1rem;margin-bottom:4px;}
+    .tool-tagline{font-size:.82rem;color:var(--muted);}
+    .tool-badges{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto;}
+    .badge{font-size:.67rem;padding:3px 9px;border-radius:3px;font-weight:600;letter-spacing:.04em;}
+    .badge-free{background:rgba(16,185,129,.12);color:var(--green);}
+    .badge-paid{background:rgba(245,158,11,.1);color:var(--orange);}
+    .badge-os{background:rgba(59,130,246,.1);color:var(--blue);}
+    .tool-body{padding:0 22px 20px;}
+    .tool-desc{font-size:.87rem;color:#6870a0;line-height:1.75;margin-bottom:14px;}
+    .tool-use-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:600;}
+    .use-tags{display:flex;gap:6px;flex-wrap:wrap;}
+    .use-tag{font-size:.72rem;padding:3px 9px;border-radius:3px;background:var(--s2);color:#6878a8;}
+    .tool-cmd{font-family:'IBM Plex Mono',monospace;font-size:.78rem;background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:8px 12px;margin-top:10px;color:#8b9ac8;white-space:pre-wrap;word-break:break-all;}
+
+    /* COMPARISON TABLE */
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#7880a0;vertical-align:middle;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    .check{color:var(--green);}
+    .cross{color:var(--red);}
+
+    .highlight{background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(139,92,246,.02));border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:22px 26px;margin:24px 0;}
+    .highlight p{margin:0;color:#8088a8;}
+
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:52px;}
+    .cta h3{font-size:1.25rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--purple);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--purple);}
+
+    @media(max-width:600px){.tool-head{flex-wrap:wrap;}.tool-badges{margin-left:0;}}
+  
+    /* PROGRESS BAR */
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,#E8453C,#ff6b5b);z-index:9999;transition:width .1s;}
+    /* SCROLL TO TOP */
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:#E8453C;color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(232,69,60,.4);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{background:#c73b33;transform:translateY(-3px)!important;}
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <a href="/" class="nav-back">← Back to Home</a>
+</nav>
+
+<div class="hero">
+  <div class="tag">🛠️ Tools Guide</div>
+  <h1>Essential <em>Networking</em><br>Tools for Engineers</h1>
+  <p class="hero-sub">From simulation labs to packet analysis — the complete toolkit every network engineer relies on daily. With use cases, commands, and honest reviews.</p>
+  <div class="hero-meta">
+    <span>📖 8 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ 10 Tools Covered</span>
+  </div>
+</div>
+
+<article>
+
+  <h2><span class="h2-dot"></span>Simulation & Lab Tools</h2>
+  <p>Before touching real hardware, every network engineer practices on simulators. These tools let you build and test complete network topologies on your laptop.</p>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">📦</div>
+        <div class="tool-info">
+          <div class="tool-name">Cisco Packet Tracer</div>
+          <div class="tool-tagline">The #1 simulator for CCNA students</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-free">FREE</span><span class="badge badge-os">Win/Mac/Linux</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">Cisco's official network simulation tool. Perfect for CCNA and CCNP beginners — supports routers, switches, wireless, IoT, and even basic Python scripting. The interface is drag-and-drop, making it easy to build topologies quickly. While it doesn't emulate real IOS, it covers 90% of what you need for CCNA labs.</div>
+        <div class="tool-use-label">Best for</div>
+        <div class="use-tags"><span class="use-tag">CCNA Labs</span><span class="use-tag">Beginners</span><span class="use-tag">Routing & Switching</span><span class="use-tag">Wireless</span></div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">🔧</div>
+        <div class="tool-info">
+          <div class="tool-name">GNS3</div>
+          <div class="tool-tagline">Real IOS emulation for advanced labs</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-free">FREE</span><span class="badge badge-os">Win/Mac/Linux</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">GNS3 runs real Cisco IOS images, giving you a 1:1 experience with actual hardware. It supports complex topologies with routers, switches, firewalls, and Linux containers. Used by CCNP and CCIE candidates who need realistic lab environments. Requires more RAM and setup than Packet Tracer, but the realism is worth it.</div>
+        <div class="tool-use-label">Best for</div>
+        <div class="use-tags"><span class="use-tag">CCNP/CCIE</span><span class="use-tag">Real IOS</span><span class="use-tag">Advanced Labs</span><span class="use-tag">BGP/OSPF</span></div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">🌐</div>
+        <div class="tool-info">
+          <div class="tool-name">EVE-NG / PNetLab</div>
+          <div class="tool-tagline">Browser-based multi-vendor emulation</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-free">FREE (Community)</span><span class="badge badge-os">Web-based</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">EVE-NG and its successor PNetLab run as virtual machines and provide a web browser interface for building labs. They support Cisco, Juniper, Palo Alto, Fortinet, and many other vendors. Ideal for enterprise engineers who need to test multi-vendor environments without a physical lab.</div>
+        <div class="tool-use-label">Best for</div>
+        <div class="use-tags"><span class="use-tag">Multi-vendor</span><span class="use-tag">Enterprise</span><span class="use-tag">CCIE Prep</span><span class="use-tag">Collaboration</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="h2-dot"></span>Traffic Analysis Tools</h2>
+  <p>Understanding what's happening on a network requires capturing and analyzing actual packets. These tools are essential for troubleshooting and security analysis.</p>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">🦈</div>
+        <div class="tool-info">
+          <div class="tool-name">Wireshark</div>
+          <div class="tool-tagline">The world's most popular packet analyzer</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-free">FREE</span><span class="badge badge-os">Win/Mac/Linux</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">Wireshark captures live network traffic and lets you inspect every packet in detail. You can filter by protocol, follow TCP streams, decode VoIP calls, and analyze security incidents. Every network engineer should be comfortable using Wireshark — it's the gold standard for network troubleshooting and protocol analysis.</div>
+        <div class="tool-use-label">Common use cases</div>
+        <div class="use-tags"><span class="use-tag">Troubleshooting</span><span class="use-tag">Protocol Analysis</span><span class="use-tag">Security</span><span class="use-tag">Learning Protocols</span></div>
+        <div class="tool-cmd">Filter example: ip.addr == 192.168.1.1 && tcp.port == 80</div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="h2-dot"></span>Terminal & Remote Access Tools</h2>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">💻</div>
+        <div class="tool-info">
+          <div class="tool-name">PuTTY</div>
+          <div class="tool-tagline">The classic SSH & Telnet client for Windows</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-free">FREE</span><span class="badge badge-os">Windows</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">PuTTY is the most widely used terminal emulator on Windows. Connect to routers, switches, and servers via SSH, Telnet, or serial console. Lightweight, reliable, and has been an industry staple for over 20 years. Mac and Linux users have built-in SSH via Terminal, but PuTTY remains essential on Windows networks.</div>
+        <div class="tool-use-label">Best for</div>
+        <div class="use-tags"><span class="use-tag">SSH</span><span class="use-tag">Telnet</span><span class="use-tag">Serial Console</span><span class="use-tag">Device Management</span></div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">⚡</div>
+        <div class="tool-info">
+          <div class="tool-name">SecureCRT / MobaXterm</div>
+          <div class="tool-tagline">Professional multi-session terminals</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-paid">PAID / Free tier</span><span class="badge badge-os">Windows</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">For engineers managing dozens of devices, professional terminals like SecureCRT and MobaXterm offer tabbed sessions, session scripting, SFTP file transfer, and color-coded output. MobaXterm has a generous free version. SecureCRT is the industry standard in large enterprise environments.</div>
+        <div class="tool-use-label">Best for</div>
+        <div class="use-tags"><span class="use-tag">Multi-session</span><span class="use-tag">Scripting</span><span class="use-tag">Enterprise</span><span class="use-tag">SFTP</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="h2-dot"></span>Network Scanning & Diagnostic Tools</h2>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">🔍</div>
+        <div class="tool-info">
+          <div class="tool-name">Nmap</div>
+          <div class="tool-tagline">The network mapper — discover devices & ports</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-free">FREE</span><span class="badge badge-os">Win/Mac/Linux</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">Nmap (Network Mapper) scans networks to discover hosts, open ports, running services, and operating systems. It's used by network administrators for inventory and security auditing, and by security teams for vulnerability assessment. Essential knowledge for anyone in networking or cybersecurity.</div>
+        <div class="tool-use-label">Common commands</div>
+        <div class="use-tags"><span class="use-tag">Host Discovery</span><span class="use-tag">Port Scanning</span><span class="use-tag">OS Detection</span><span class="use-tag">Security Audit</span></div>
+        <div class="tool-cmd">nmap -sn 192.168.1.0/24        # Ping sweep
+nmap -sV -p 22,80,443 10.0.0.1  # Service scan</div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-head">
+        <div class="tool-emoji">📡</div>
+        <div class="tool-info">
+          <div class="tool-name">ping / traceroute / pathping</div>
+          <div class="tool-tagline">Built-in but irreplaceable diagnostics</div>
+        </div>
+        <div class="tool-badges"><span class="badge badge-free">BUILT-IN</span><span class="badge badge-os">All OS</span></div>
+      </div>
+      <div class="tool-body">
+        <div class="tool-desc">Never underestimate the built-in tools. <strong>ping</strong> tests basic connectivity and latency. <strong>traceroute</strong> (tracert on Windows) shows every hop between you and a destination. <strong>pathping</strong> combines both. These three commands solve the majority of real-world connectivity issues.</div>
+        <div class="tool-use-label">Daily use cases</div>
+        <div class="use-tags"><span class="use-tag">Connectivity Test</span><span class="use-tag">Latency</span><span class="use-tag">Route Tracing</span><span class="use-tag">Packet Loss</span></div>
+        <div class="tool-cmd">ping -t 8.8.8.8               # Continuous ping
+tracert google.com             # Trace route (Windows)
+traceroute google.com          # Trace route (Linux/Mac)</div>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="h2-dot"></span>Quick Comparison</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tool</th><th>Free?</th><th>Beginner Friendly</th><th>Best Use</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Packet Tracer</strong></td><td><span class="check">✓</span></td><td><span class="check">✓ Easy</span></td><td>CCNA Labs</td></tr>
+        <tr><td><strong>GNS3</strong></td><td><span class="check">✓</span></td><td>Medium</td><td>Real IOS Emulation</td></tr>
+        <tr><td><strong>Wireshark</strong></td><td><span class="check">✓</span></td><td>Medium</td><td>Packet Analysis</td></tr>
+        <tr><td><strong>PuTTY</strong></td><td><span class="check">✓</span></td><td><span class="check">✓ Easy</span></td><td>SSH/Console Access</td></tr>
+        <tr><td><strong>Nmap</strong></td><td><span class="check">✓</span></td><td>Medium</td><td>Network Scanning</td></tr>
+        <tr><td><strong>PNetLab</strong></td><td><span class="check">✓</span></td><td>Advanced</td><td>Multi-vendor Labs</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="highlight">
+    <p>🎯 <strong>Recommended starter kit:</strong> Install <strong>Packet Tracer</strong> for daily labs, <strong>Wireshark</strong> for protocol learning, and <strong>PuTTY</strong> for device access. These three tools will cover 90% of your needs as a CCNA student.</p>
+  </div>
+
+  <div class="cta">
+    <h3>Put These Tools to Work in Our Free Labs</h3>
+    <p>Our CCNA course includes Packet Tracer lab files for every lesson — download and practice immediately.</p>
+    <a href="/" class="btn">🛠️ Access Free Labs</a>
+  </div>
+
+
+  <h2><span class="h2-dot"></span>Essential CLI Troubleshooting Tools</h2>
+  <p>Before reaching for a GUI tool, every network engineer needs to master the built-in command-line tools available on any OS:</p>
+  <p><strong>ping</strong> — tests Layer 3 (IP) connectivity and measures latency. Key options: <code>ping -t</code> (continuous, Windows), <code>ping -n 100</code> (send 100 packets), <code>ping -l 1472</code> (test MTU — 1472 bytes + 28-byte header = 1500 MTU). On Cisco IOS: <code>ping 10.0.0.1 repeat 1000 size 1472 source GigabitEthernet0/0</code>.</p>
+  <p><strong>traceroute / tracert</strong> — maps every router hop between you and a destination by sending packets with incrementally increasing TTL. Each router that decrements TTL to zero sends back an ICMP Time Exceeded message, revealing its IP. Asterisks (*) mean that router doesn't respond to ICMP — common on internet routers — but doesn't always mean the path is broken.</p>
+  <p><strong>ipconfig / ifconfig / ip</strong> — reveal your device's network config. <code>ipconfig /all</code> (Windows): shows IP, mask, gateway, DNS, DHCP server, MAC, and lease information — always run this before anything else. <code>ipconfig /flushdns</code>: clears DNS cache. <code>ipconfig /renew</code>: forces a new DHCP lease. Linux equivalents: <code>ip addr show</code>, <code>ip route show</code>.</p>
+  <p><strong>nslookup / dig</strong> — DNS troubleshooting. <code>nslookup google.com</code> tests basic DNS resolution. <code>nslookup google.com 8.8.8.8</code> queries Google DNS directly — compare to local DNS to spot stale cache issues. <code>dig google.com</code> gives more detail: TTL, query time, authoritative flag, and which server answered.</p>
+  <p><strong>netstat -an</strong> — shows all active network connections and listening ports. Useful for identifying what's listening on a port, or confirming a TCP connection is established. On Linux/Mac: <code>ss -tulpn</code> is the modern equivalent.</p>
+  <p><strong>arp -a</strong> — displays the local ARP cache (IP-to-MAC mappings). Useful for verifying Layer 2 reachability to the default gateway, or detecting ARP spoofing (gateway IP mapped to unexpected MAC).</p>
+
+  <h2><span class="h2-dot"></span>Cisco IOS Show Commands</h2>
+  <p>When working on Cisco devices, these <code>show</code> commands are your primary diagnostic tools:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Command</th><th>What It Reveals</th></tr></thead>
+      <tbody>
+        <tr><td><code>show ip interface brief</code></td><td>All interfaces, IP addresses, and up/down status at a glance</td></tr>
+        <tr><td><code>show ip route</code></td><td>Full routing table — can the router reach the destination?</td></tr>
+        <tr><td><code>show running-config</code></td><td>Active configuration — verify interfaces, ACLs, NAT, routing</td></tr>
+        <tr><td><code>show interfaces</code></td><td>Detailed stats — input errors, CRC, drops (high CRC = bad cable)</td></tr>
+        <tr><td><code>show ip ospf neighbor</code></td><td>OSPF adjacencies — are neighbours reaching Full state?</td></tr>
+        <tr><td><code>show vlan brief</code></td><td>VLANs and port assignments — is the port in the right VLAN?</td></tr>
+        <tr><td><code>show mac address-table</code></td><td>Switch CAM table — which port has the device's MAC?</td></tr>
+        <tr><td><code>show ip nat translations</code></td><td>Active NAT entries — is traffic being translated correctly?</td></tr>
+        <tr><td><code>show spanning-tree</code></td><td>STP topology — root bridge, port roles, blocking ports</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2><span class="h2-dot"></span>When to Use Which Tool</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Symptom</th><th>First Tool to Use</th><th>Then Use</th></tr></thead>
+      <tbody>
+        <tr><td>Can't reach anything</td><td>ipconfig /all — check IP/gateway</td><td>ping gateway → ping 8.8.8.8 → traceroute</td></tr>
+        <tr><td>Can ping IP, not hostname</td><td>nslookup to test DNS</td><td>ipconfig /flushdns, check DNS server IP</td></tr>
+        <tr><td>Intermittent packet loss</td><td>ping -t to detect pattern</td><td>Wireshark to see retransmissions; show interfaces for CRC errors</td></tr>
+        <tr><td>Slow application performance</td><td>ping to check latency/loss</td><td>Wireshark to analyse TCP retransmits and window size; traceroute for hop latency</td></tr>
+        <tr><td>Port not reachable</td><td>netstat -an to see if port is listening</td><td>Wireshark to see if SYN is sent and what the response is</td></tr>
+        <tr><td>Unknown devices on network</td><td>nmap -sn 192.168.1.0/24 (ping sweep)</td><td>nmap -sV for service detection; arp -a for MAC addresses</td></tr>
+        <tr><td>OSPF not forming neighbour</td><td>show ip ospf neighbor</td><td>debug ip ospf events; check hello/dead timers, area, auth</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</article>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+
+<div class="read-progress" id="readProgress"></div>
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+  window.addEventListener('scroll', function(){
+    var el = document.getElementById('readProgress');
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    el.style.width = pct + '%';
+    var btn = document.getElementById('scrollTop');
+    if(scrollTop > 300){ btn.classList.add('show'); }
+    else { btn.classList.remove('show'); }
+  });
+</script>
+
+</body>
+</html>

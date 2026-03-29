@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Network Protocols Explained – TCP, UDP, HTTP, DNS & More – NetworkingPath</title>
+  <meta name="description" content="A complete guide to the most important network protocols: TCP, UDP, HTTP, HTTPS, DNS, DHCP, FTP, SMTP and more — with port numbers and use cases."/>
+  <meta name="keywords" content="network protocols, TCP UDP, HTTP HTTPS, DNS protocol, DHCP, networking protocols list, protocol port numbers"/>
+  <link rel="canonical" href="https://networking-path.web.app/network-protocols.html"/>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Network Protocols Explained – TCP, UDP, HTTP, DNS & More"/>
+  <meta property="og:description" content="Complete guide to the most important network protocols with port numbers and use cases."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/network-protocols.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Network Protocols Explained – TCP, UDP, HTTP, DNS & More"/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Network Protocols Explained – TCP, UDP, HTTP, DNS & More","description":"A complete guide to the most important network protocols with port numbers and use cases.","url":"https://networking-path.web.app/network-protocols.html","image":"https://networking-path.web.app/icon-512.png.png","author":{"@type":"Organization","name":"NetworkingPath"},"publisher":{"@type":"Organization","name":"NetworkingPath","logo":{"@type":"ImageObject","url":"https://networking-path.web.app/icon-512.png.png"}},"datePublished":"2025-03-09","dateModified":"2025-03-09"}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#08090e;--s1:#0e1018;--s2:#131620;--blue:#4f8ef7;--blue2:#7eb3ff;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;--red:#E8453C;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--blue),var(--blue2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--blue);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(79,142,247,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{background:#3b7de0;transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,9,14,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:700;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--blue);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--blue);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;}
+    .theme-toggle:hover{border-color:var(--blue);color:var(--blue);}
+    body.light{--bg:#f4f6fb;--s1:#ffffff;--s2:#eef0f8;--text:#111;--muted:#555;--border:#d8dce8;}
+    body.light nav{background:rgba(244,246,251,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.3);color:var(--blue);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--blue);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--blue);border-radius:2px;flex-shrink:0;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    /* PROTOCOL CARDS */
+    .proto-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:20px 0;}
+    .proto-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .proto-card:hover{border-color:var(--blue);transform:translateY(-2px);}
+    .proto-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+    .proto-name{font-family:'DM Mono',monospace;font-size:1rem;font-weight:500;color:var(--blue);}
+    .proto-port{font-family:'DM Mono',monospace;font-size:.72rem;background:rgba(79,142,247,.1);color:var(--blue);padding:3px 8px;border-radius:4px;}
+    .proto-desc{font-size:.83rem;color:#6878a0;line-height:1.65;}
+    .proto-layer{font-size:.68rem;color:var(--muted);margin-top:8px;text-transform:uppercase;letter-spacing:.08em;}
+    /* TABLE */
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{font-family:'DM Mono',monospace;color:var(--blue);font-size:.85rem;}
+    /* TCP VS UDP */
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+    .compare-card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:20px;}
+    .compare-card h3{font-size:.95rem;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+    .compare-card li{font-size:.83rem;color:#7080a0;margin-bottom:6px;padding-left:14px;position:relative;list-style:none;}
+    .compare-card li::before{content:'→';position:absolute;left:0;color:var(--blue);}
+    .tcp-card{border-top:3px solid #10b981;}
+    .tcp-card h3{color:#10b981;}
+    .udp-card{border-top:3px solid #f59e0b;}
+    .udp-card h3{color:#f59e0b;}
+    /* HIGHLIGHT */
+    .highlight{background:linear-gradient(135deg,rgba(79,142,247,.07),rgba(79,142,247,.02));border:1px solid rgba(79,142,247,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    /* RELATED */
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--blue);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--blue);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--blue);}
+    @media(max-width:600px){.compare{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">📋 Reference Guide</div>
+  <h1>Network <em>Protocols</em><br>Explained</h1>
+  <p class="hero-sub">Every important network protocol explained — what it does, which port it uses, and when it's used. Your essential reference for CCNA and beyond.</p>
+  <div class="hero-meta">
+    <span>📖 9 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ CCNA Reference</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>What is a Network Protocol?</h2>
+  <p>A <strong>network protocol</strong> is a set of rules that defines how data is transmitted and received across a network. Think of protocols as a common language — for two devices to communicate, they must speak the same protocol.</p>
+  <p>Without protocols, every manufacturer could build devices that communicate differently — a Dell PC couldn't talk to an HP printer, and your phone couldn't reach Google's servers. Protocols create universal standards that make the global internet work seamlessly across billions of different devices from thousands of manufacturers.</p>
+  <p>Protocols define everything: packet format, how connections are established and terminated, how errors are detected and corrected, how devices are identified, and how traffic is prioritised. Every action you take online involves multiple protocols working in parallel simultaneously.</p>
+
+  <h2>TCP vs UDP — The Two Workhorses</h2>
+  <p>Both TCP and UDP operate at OSI Layer 4 (Transport), but they take fundamentally different approaches to data delivery:</p>
+  <p><strong>TCP (Transmission Control Protocol)</strong> is connection-oriented and reliable. Before data flows, a connection is established via the <strong>3-way handshake</strong>:</p>
+  <ul>
+    <li><strong>SYN:</strong> Client → Server: "I want to connect; my sequence starts at X."</li>
+    <li><strong>SYN-ACK:</strong> Server → Client: "Accepted; I acknowledge X+1; my sequence starts at Y."</li>
+    <li><strong>ACK:</strong> Client → Server: "I acknowledge Y+1. Connection established."</li>
+  </ul>
+  <p>TCP reliability mechanisms: <strong>sequence numbers</strong> (detect lost/out-of-order packets), <strong>acknowledgements</strong> (receiver confirms each segment), <strong>retransmission</strong> (sender re-sends if no ACK received within timeout), <strong>flow control/windowing</strong> (receiver advertises how much data it can buffer — sender cannot exceed the window size). Connection teardown uses a 4-way FIN-ACK-FIN-ACK exchange.</p>
+  <p><strong>UDP (User Datagram Protocol)</strong> is connectionless. No handshake, no acknowledgements, no retransmission. "Fire and forget." This sounds unreliable — and it is — but that's exactly what many applications need. A retransmitted VoIP packet from 2 seconds ago is useless; you want the latest audio now. UDP is 40–50% faster than TCP for equivalent data due to lower overhead.</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>TCP</th><th>UDP</th></tr></thead>
+      <tbody>
+        <tr><td>Connection</td><td>Connection-oriented (3-way handshake)</td><td>Connectionless — no setup</td></tr>
+        <tr><td>Reliability</td><td>Guaranteed delivery with retransmission</td><td>Best-effort, no retransmission</td></tr>
+        <tr><td>Ordering</td><td>Data delivered in sequence</td><td>No ordering guarantee</td></tr>
+        <tr><td>Speed</td><td>Slower — acknowledgements add overhead</td><td>Faster — minimal overhead</td></tr>
+        <tr><td>Header size</td><td>20–60 bytes</td><td>8 bytes</td></tr>
+        <tr><td>Flow control</td><td>Yes — windowing prevents overflow</td><td>No</td></tr>
+        <tr><td>Use cases</td><td>HTTP, SSH, FTP, SMTP — accuracy critical</td><td>DNS, VoIP, streaming, gaming — speed critical</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Application Layer Protocols</h2>
+  <p><strong>HTTP / HTTPS</strong> — the web's foundation (TCP 80 / 443). HTTP sends requests and responses in plaintext — your password travels as readable text. HTTPS wraps HTTP in TLS encryption. The TLS handshake: client sends supported cipher suites → server sends certificate → client verifies certificate against trusted CAs → session keys exchanged using asymmetric crypto → all data encrypted with fast symmetric cipher (AES). Always use HTTPS — HTTP in 2024 is unacceptable for any authenticated session.</p>
+
+  <p><strong>DNS — Domain Name System</strong> (UDP/TCP 53). Translates names to IPs. The full resolution journey for a brand-new query:</p>
+  <ol>
+    <li>Browser checks local DNS cache</li>
+    <li>OS checks the hosts file</li>
+    <li>OS queries configured DNS resolver (your ISP or 8.8.8.8) via UDP port 53</li>
+    <li>Resolver checks its cache</li>
+    <li>Resolver queries a Root server → directed to TLD server (.com, .net, etc.)</li>
+    <li>Resolver queries TLD server → directed to authoritative nameserver</li>
+    <li>Authoritative nameserver returns the IP address</li>
+    <li>Resolver caches the answer (for the duration of the TTL) and returns it to the client</li>
+  </ol>
+  <p>DNS record types: <strong>A</strong> (IPv4), <strong>AAAA</strong> (IPv6), <strong>CNAME</strong> (alias), <strong>MX</strong> (mail server), <strong>NS</strong> (nameserver), <strong>TXT</strong> (SPF/DKIM email verification), <strong>PTR</strong> (reverse lookup — IP to name).</p>
+
+  <p><strong>DHCP — Dynamic Host Configuration Protocol</strong> (UDP 67/68). Automatically assigns IP, mask, gateway, and DNS to devices. The DORA process:</p>
+  <ul>
+    <li><strong>Discover:</strong> Client broadcasts (src 0.0.0.0 → dst 255.255.255.255): "I need an IP"</li>
+    <li><strong>Offer:</strong> DHCP server unicasts or broadcasts an IP offer</li>
+    <li><strong>Request:</strong> Client broadcasts its acceptance (lets all DHCP servers know which offer was accepted)</li>
+    <li><strong>Acknowledge:</strong> Server confirms the lease with IP, mask, gateway, DNS, and lease duration</li>
+  </ul>
+
+  <p><strong>Email Protocols</strong></p>
+  <ul>
+    <li><strong>SMTP</strong> (TCP 25/587/465) — sends email. Port 25: server-to-server. Port 587: client submission (authenticated). Port 465: SMTPS (SMTP over SSL).</li>
+    <li><strong>POP3</strong> (TCP 110/995) — downloads email to device, deletes from server. Single-device access. Port 995: POP3S.</li>
+    <li><strong>IMAP</strong> (TCP 143/993) — syncs email across all devices; keeps mail on server. Why your email appears on phone, laptop, and webmail simultaneously. Port 993: IMAPS. Always prefer IMAP over POP3 for modern deployments.</li>
+  </ul>
+
+  <p><strong>SSH vs Telnet</strong></p>
+  <p>Both provide remote CLI access to network devices. Telnet (TCP 23) sends everything — including passwords — in plaintext. SSH (TCP 22) encrypts the entire session. Telnet is never acceptable in production. Configure SSH on all Cisco devices: generate RSA keys (<code>crypto key generate rsa modulus 2048</code>), enable SSH transport on VTY lines (<code>transport input ssh</code>).</p>
+
+  <p><strong>FTP vs SFTP vs FTPS</strong></p>
+  <ul>
+    <li><strong>FTP</strong> (TCP 20/21) — file transfer, plaintext, two channels (control on 21, data on 20). Insecure.</li>
+    <li><strong>SFTP</strong> (TCP 22) — FTP over SSH. Completely encrypted. One channel. The modern standard.</li>
+    <li><strong>FTPS</strong> (TCP 990) — FTP over TLS. Adds TLS to traditional FTP.</li>
+  </ul>
+
+  <p><strong>SNMP — Simple Network Management Protocol</strong> (UDP 161/162). Monitors and manages network devices. Three versions: SNMPv1/v2c use community strings (plaintext passwords — weak). <strong>SNMPv3</strong> adds authentication (MD5/SHA) and encryption (DES/AES) — the only version acceptable in production. The manager queries agents on devices (port 161); devices send unsolicited alerts called Traps to the manager (port 162).</p>
+
+  <p><strong>NTP — Network Time Protocol</strong> (UDP 123). Synchronises clocks across all network devices. Critical for: log correlation (if clocks are off, correlating events across devices is impossible), certificate validation (expired or future-dated certs get rejected), Kerberos authentication (requires clocks within 5 minutes), and SNMP timestamp accuracy. NTP uses a stratum system — Stratum 0 is an atomic clock; each layer adds 1. Configure NTP server on all devices: <code>ntp server 216.239.35.0</code>.</p>
+
+  <h2>Complete Port Number Reference</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Protocol</th><th>Port</th><th>Transport</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>FTP data</td><td>20</td><td>TCP</td><td>Active mode data channel</td></tr>
+        <tr><td>FTP control</td><td>21</td><td>TCP</td><td>Commands and responses</td></tr>
+        <tr><td>SSH / SFTP</td><td>22</td><td>TCP</td><td>Encrypted remote access and file transfer</td></tr>
+        <tr><td>Telnet</td><td>23</td><td>TCP</td><td>Plaintext remote access — never use in production</td></tr>
+        <tr><td>SMTP</td><td>25</td><td>TCP</td><td>Server-to-server email</td></tr>
+        <tr><td>DNS</td><td>53</td><td>UDP/TCP</td><td>UDP for queries; TCP for zone transfers and large responses</td></tr>
+        <tr><td>DHCP server</td><td>67</td><td>UDP</td><td>Server listens here</td></tr>
+        <tr><td>DHCP client</td><td>68</td><td>UDP</td><td>Client sends from here</td></tr>
+        <tr><td>TFTP</td><td>69</td><td>UDP</td><td>Trivial FTP — used for IOS/firmware transfers on LAN, no auth</td></tr>
+        <tr><td>HTTP</td><td>80</td><td>TCP</td><td>Unencrypted web</td></tr>
+        <tr><td>POP3</td><td>110</td><td>TCP</td><td>Email download</td></tr>
+        <tr><td>NTP</td><td>123</td><td>UDP</td><td>Time synchronisation</td></tr>
+        <tr><td>IMAP</td><td>143</td><td>TCP</td><td>Email sync across devices</td></tr>
+        <tr><td>SNMP</td><td>161</td><td>UDP</td><td>Manager queries agents</td></tr>
+        <tr><td>SNMP Trap</td><td>162</td><td>UDP</td><td>Agent sends alerts to manager</td></tr>
+        <tr><td>HTTPS</td><td>443</td><td>TCP</td><td>TLS-encrypted web</td></tr>
+        <tr><td>SMTPS</td><td>465</td><td>TCP</td><td>SMTP over SSL</td></tr>
+        <tr><td>FTPS</td><td>990</td><td>TCP</td><td>FTP over TLS</td></tr>
+        <tr><td>IMAPS</td><td>993</td><td>TCP</td><td>IMAP over TLS</td></tr>
+        <tr><td>POP3S</td><td>995</td><td>TCP</td><td>POP3 over TLS</td></tr>
+        <tr><td>BGP</td><td>179</td><td>TCP</td><td>Inter-AS routing protocol</td></tr>
+        <tr><td>RDP</td><td>3389</td><td>TCP</td><td>Windows Remote Desktop</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <h3>Master Network Protocols in Our Free CCNA Course</h3>
+    <p>Hands-on labs: TCP/UDP analysis with Wireshark, DHCP config, DNS troubleshooting — free Arabic CCNA course.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/osi-model.html" class="related-card">
+      <div class="related-card-icon">🧱</div>
+      <div class="related-card-title">OSI Model Explained</div>
+      <div class="related-card-desc">All 7 layers with real-world examples and protocols.</div>
+    </a>
+    <a href="/ip-subnetting.html" class="related-card">
+      <div class="related-card-icon">🔢</div>
+      <div class="related-card-title">IP Subnetting Guide</div>
+      <div class="related-card-desc">Master subnetting with examples and practice.</div>
+    </a>
+    <a href="/ccna-roadmap.html" class="related-card">
+      <div class="related-card-icon">🗺️</div>
+      <div class="related-card-title">CCNA Roadmap 2025</div>
+      <div class="related-card-desc">Step-by-step guide to pass the CCNA 200-301 exam.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var el = document.getElementById('readProgress');
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    el.style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

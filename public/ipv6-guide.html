@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IPv6 Complete Guide – Addressing, NDP, SLAAC & Configuration – NetworkingPath</title>
+  <meta name="description" content="Complete IPv6 guide: addressing format, address types, subnetting, NDP vs ARP, SLAAC, DHCPv6, EUI-64, and Cisco configuration commands."/>
+  <meta name="keywords" content="IPv6, IPv6 addressing, SLAAC, NDP, DHCPv6, EUI-64, IPv6 subnetting, dual stack, IPv6 CCNA"/>
+  <link rel="canonical" href="https://networking-path.web.app/ipv6-guide.html"/>
+  <meta property="og:title" content="IPv6 Complete Guide – Addressing, NDP & Configuration"/>
+  <meta property="og:description" content="Complete IPv6 guide: addressing format, address types, subnetting, NDP vs ARP, SLAAC, DHCPv6, EUI-64, and Cisco configuration commands."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/ipv6-guide.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#8b5cf6;--accent2:#a78bfa;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(139,92,246,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Nunito', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(139,92,246,.02));border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+  <style></style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">🌐 IPv6</div>
+  <h1>IPv6 <em>Complete Guide</em></h1>
+  <p class="hero-sub">Master IPv6 addressing, autoconfiguration, NDP, subnetting, and Cisco configuration — from beginner to CCNA exam-ready.</p>
+  <div class="hero-meta">
+    <span>📖 12 min read</span>
+    <span>🗓️ Updated 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>What is IPv6 and Why Do We Need It?</h2>
+  <p>IPv4 uses <strong>32-bit addresses</strong>, providing approximately 4.3 billion unique addresses. That sounds like a lot — until you realise the world has over 15 billion internet-connected devices and growing. IPv4 exhaustion hit IANA (the address authority) in 2011. Regional registries ran out shortly after. The internet only survived this long through NAT, CIDR, and aggressive address conservation.</p>
+  <p><strong>IPv6</strong> uses <strong>128-bit addresses</strong>, providing 2¹²⁸ = approximately 340 undecillion addresses (340 followed by 36 zeros). That's enough to give every atom on Earth's surface its own IP address — many times over. IPv6 wasn't designed as a quick fix; it was a complete redesign of IP with built-in improvements for security, autoconfiguration, and efficiency.</p>
+
+  <div class="highlight">
+    <p>📌 <strong>CCNA Exam:</strong> IPv6 appears throughout the 200-301 exam — addressing, OSPFv3, DHCPv6, NDP, and configuration. Expect 8–12 questions.</p>
+  </div>
+
+  <h2>IPv6 Address Format</h2>
+  <p>IPv6 addresses are <strong>128 bits</strong> written as eight groups of four hexadecimal digits, separated by colons:</p>
+  <div class="code-box"><div class="code-label">Full IPv6 Address</div><code>2001:0DB8:0000:0001:0000:0000:0000:0001</code></div>
+  <p>Two abbreviation rules make IPv6 addresses shorter:</p>
+  <ul>
+    <li><strong>Rule 1 — Remove leading zeros:</strong> 0DB8 → DB8, 0001 → 1, 0000 → 0</li>
+    <li><strong>Rule 2 — Replace one consecutive group of all-zero groups with ::</strong> (can only be used once per address)</li>
+  </ul>
+  <div class="code-box"><div class="code-label">Abbreviated</div><code>2001:DB8:0:1::1</code></div>
+  <p>The :: in this address represents three consecutive groups of zeros (0000:0000:0000). To expand ::, count the groups present, subtract from 8, and fill with that many 0000 groups.</p>
+
+  <h2>IPv6 Address Types</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Type</th><th>Prefix</th><th>IPv4 Equivalent</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Global Unicast</td><td>2000::/3</td><td>Public IP</td><td>Routable on the internet — like a public IPv4 address</td></tr>
+        <tr><td>Link-Local</td><td>FE80::/10</td><td>169.254.x.x (APIPA)</td><td>Auto-configured on every IPv6 interface; not routed beyond local link</td></tr>
+        <tr><td>Unique Local</td><td>FC00::/7 (FD00::/8)</td><td>10.x.x.x / 192.168.x.x</td><td>Private addresses — not routed on internet; used inside organisations</td></tr>
+        <tr><td>Loopback</td><td>::1/128</td><td>127.0.0.1</td><td>Device's own loopback (just one address, not a whole /8)</td></tr>
+        <tr><td>Unspecified</td><td>::/128</td><td>0.0.0.0</td><td>Not yet assigned — used by DHCP discovery</td></tr>
+        <tr><td>Multicast</td><td>FF00::/8</td><td>224.0.0.0/4</td><td>One-to-many — IPv6 uses multicast instead of broadcast</td></tr>
+        <tr><td>Anycast</td><td>From GUA space</td><td>No direct equivalent</td><td>Assigned to multiple devices; routed to nearest one — used for DNS/CDN</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Important:</strong> IPv6 has NO broadcast. Functions that required broadcast in IPv4 (ARP, DHCP discovery) are replaced by multicast. This dramatically reduces wasted bandwidth on large LANs.</p>
+
+  <h2>IPv6 Subnetting</h2>
+  <p>Standard IPv6 LAN subnets use <strong>/64 prefixes</strong> — leaving 64 bits for host addresses. That's 2⁶⁴ ≈ 18 quintillion addresses per subnet — effectively unlimited for any single network segment.</p>
+  <p>ISPs typically assign a <strong>/48 prefix</strong> to customers. With /48, you have 16 bits for subnetting (bits 49–64), giving you 2¹⁶ = 65,536 possible /64 subnets — more than enough for any organisation. Then each subnet has 2⁶⁴ host addresses.</p>
+  <div class="code-box"><div class="code-label">IPv6 Subnet Planning Example</div><code>ISP assigns: 2001:DB8:ABCD::/48
+Your subnets:
+  Floor 1:  2001:DB8:ABCD:0001::/64
+  Floor 2:  2001:DB8:ABCD:0002::/64
+  Floor 3:  2001:DB8:ABCD:0003::/64
+  WAN link: 2001:DB8:ABCD:FFFF::/64
+  (65,532 subnets remaining...)</code></div>
+
+  <h2>IPv6 Address Assignment Methods</h2>
+  <ul>
+    <li><strong>Static Manual:</strong> Admin assigns address manually. Used for routers, servers, and infrastructure.</li>
+    <li><strong>SLAAC (Stateless Address Autoconfiguration):</strong> The device automatically generates its own address using the /64 prefix from the router's RA (Router Advertisement) + a self-generated Interface ID (64 bits). No DHCP server needed. The interface ID can be derived from the MAC address (EUI-64) or randomly generated (for privacy).</li>
+    <li><strong>DHCPv6 Stateful:</strong> Like DHCP in IPv4 — DHCPv6 server assigns full address, prefix, DNS. Used when you need to control exactly which device gets which address.</li>
+    <li><strong>DHCPv6 Stateless:</strong> Router provides prefix via RA; DHCPv6 provides only DNS server (not the address itself). A hybrid approach.</li>
+  </ul>
+
+  <h2>NDP — Neighbor Discovery Protocol</h2>
+  <p>NDP (RFC 4861) replaces ARP in IPv6. It uses ICMPv6 multicast messages — no more broadcast-based address resolution:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>NDP Message</th><th>IPv4 Equivalent</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>Router Solicitation (RS)</td><td>DHCP Discover</td><td>Host asks "are there any routers on this link?"</td></tr>
+        <tr><td>Router Advertisement (RA)</td><td>DHCP Offer (sort of)</td><td>Router announces itself, prefix, flags, MTU, gateway info</td></tr>
+        <tr><td>Neighbor Solicitation (NS)</td><td>ARP Request</td><td>"Who has this IPv6 address? Tell me your MAC."</td></tr>
+        <tr><td>Neighbor Advertisement (NA)</td><td>ARP Reply</td><td>"I have that address, here's my MAC."</td></tr>
+        <tr><td>Redirect</td><td>ICMP Redirect</td><td>Router tells host of a better next-hop</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>NDP also handles <strong>DAD (Duplicate Address Detection)</strong> — before using a self-configured address, the device sends an NS for that address. If anyone responds, the address is already in use.</p>
+
+  <h2>EUI-64 Interface ID Generation</h2>
+  <p>When generating a SLAAC address using EUI-64, the device creates the 64-bit Interface ID from its 48-bit MAC address:</p>
+  <ol>
+    <li>Take the MAC address: <code>00:1A:2B:3C:4D:5E</code></li>
+    <li>Split in half and insert <code>FF:FE</code> in the middle: <code>00:1A:2B:FF:FE:3C:4D:5E</code></li>
+    <li>Flip the 7th bit (Universal/Local bit) of the first byte: 00 → 02</li>
+    <li>Result: <code>021A:2BFF:FE3C:4D5E</code></li>
+  </ol>
+  <p>This guarantees a globally unique interface ID derived from the hardware address. Modern systems often use <strong>random/privacy addresses</strong> instead, rotating them periodically to prevent tracking.</p>
+
+  <h2>IPv6 Header vs IPv4 Header</h2>
+  <p>The IPv6 header is actually <strong>simpler</strong> than IPv4 despite larger addresses — it's fixed at 40 bytes, and many IPv4 fields were removed or moved to extension headers:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>IPv4</th><th>IPv6</th></tr></thead>
+      <tbody>
+        <tr><td>Header size</td><td>20–60 bytes (variable)</td><td>40 bytes (fixed)</td></tr>
+        <tr><td>Checksum</td><td>Yes (requires recalculation at every hop)</td><td>No (handled by L4)</td></tr>
+        <tr><td>Fragmentation</td><td>Routers can fragment</td><td>Only source can fragment (via extension header)</td></tr>
+        <tr><td>ARP / Broadcast</td><td>Uses ARP, uses broadcast</td><td>Uses NDP, uses multicast only</td></tr>
+        <tr><td>IPsec</td><td>Optional</td><td>Built-in support (extension headers)</td></tr>
+        <tr><td>QoS</td><td>ToS / DSCP field</td><td>Traffic Class + Flow Label (better QoS support)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Configuring IPv6 on Cisco Routers</h2>
+  <div class="code-box"><div class="code-label">Cisco IOS — Enable IPv6 and Assign Address</div><code>! Enable IPv6 routing globally
+Router(config)# ipv6 unicast-routing
+
+! Configure interface
+Router(config)# interface GigabitEthernet0/0
+Router(config-if)# ipv6 address 2001:DB8:1:1::1/64
+Router(config-if)# ipv6 address FE80::1 link-local
+Router(config-if)# no shutdown
+
+! Verify
+Router# show ipv6 interface brief
+Router# show ipv6 neighbors    (like show arp)
+Router# show ipv6 route</code></div>
+
+  <h2>IPv6 Transition Mechanisms</h2>
+  <p>The internet doesn't switch to IPv6 overnight. Transition mechanisms allow IPv4 and IPv6 to coexist:</p>
+  <ul>
+    <li><strong>Dual Stack:</strong> Devices run both IPv4 and IPv6 simultaneously. Prefer IPv6 when available, fall back to IPv4. The most common approach — your phone is almost certainly dual-stack right now.</li>
+    <li><strong>Tunneling (6in4, GRE):</strong> IPv6 packets are encapsulated inside IPv4 packets to traverse IPv4-only infrastructure. Used to connect IPv6 islands across IPv4 networks.</li>
+    <li><strong>NAT64 / DNS64:</strong> Allows IPv6-only clients to reach IPv4-only servers. NAT64 translates between IPv6 and IPv4. DNS64 synthesises AAAA records from A records.</li>
+  </ul>
+
+  <div class="cta">
+    <h3>Master IPv6 in Our Free CCNA Course</h3>
+    <p>IPv6 addressing, SLAAC, NDP, OSPFv3, and full configuration labs — free Arabic CCNA course.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/network-protocols.html" class="related-card">
+      <div class="related-card-icon">📋</div>
+      <div class="related-card-title">Network Protocols</div>
+      <div class="related-card-desc">TCP, UDP, DNS, DHCP and all key protocols explained.</div>
+    </a>
+    <a href="/ip-subnetting.html" class="related-card">
+      <div class="related-card-icon">🧮</div>
+      <div class="related-card-title">IP Subnetting</div>
+      <div class="related-card-desc">Master IPv4 subnetting with the magic number method.</div>
+    </a>
+    <a href="/routing-protocols.html" class="related-card">
+      <div class="related-card-icon">🗺️</div>
+      <div class="related-card-title">Routing Protocols</div>
+      <div class="related-card-desc">OSPF, EIGRP, BGP and how routers make decisions.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>VLANs Complete Guide – 802.1Q Trunking, Inter-VLAN Routing & Configuration – NetworkingPath</title>
+  <meta name="description" content="Master VLANs: 802.1Q tagging, access vs trunk ports, native VLAN, router-on-a-stick, SVI, voice VLANs, and Cisco configuration commands."/>
+  <meta name="keywords" content="VLAN, 802.1Q, trunk port, access port, inter-VLAN routing, router on a stick, SVI, native VLAN, Cisco VLAN configuration"/>
+  <link rel="canonical" href="https://networking-path.web.app/vlans-guide.html"/>
+  <meta property="og:title" content="VLANs Complete Guide – 802.1Q, Trunking & Inter-VLAN Routing"/>
+  <meta property="og:description" content="Master VLANs: 802.1Q tagging, access vs trunk ports, native VLAN, router-on-a-stick, SVI, voice VLANs, and Cisco configuration commands."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/vlans-guide.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#8b5cf6;--accent2:#a78bfa;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(139,92,246,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Nunito', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(139,92,246,.02));border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+  <style></style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">🔀 VLANs</div>
+  <h1>VLANs & <em>Trunking</em><br>Complete Guide</h1>
+  <p class="hero-sub">Master Virtual LANs: 802.1Q tagging, trunk configuration, inter-VLAN routing, and security best practices — from concept to Cisco CLI.</p>
+  <div class="hero-meta">
+    <span>📖 11 min read</span>
+    <span>🗓️ Updated 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>What is a VLAN?</h2>
+  <p>A <strong>VLAN (Virtual Local Area Network)</strong> is a logical grouping of devices on a network, regardless of their physical location. Without VLANs, every device plugged into a switch belongs to the same broadcast domain — everyone hears every broadcast. A 500-device network becomes a broadcast storm waiting to happen.</p>
+  <p>VLANs solve this by partitioning a single physical switch into multiple virtual switches. Each VLAN is its own broadcast domain, its own logical network segment. Devices in VLAN 10 can't directly communicate with devices in VLAN 20 without going through a router or Layer 3 switch — even if they're plugged into adjacent ports on the same physical switch.</p>
+  <p>Think of VLANs like floors in an office building. All floors share the same building (switch), but the Sales floor (VLAN 10) and Finance floor (VLAN 20) are logically separated — traffic doesn't randomly mix between them.</p>
+
+  <div class="highlight">
+    <p>🔑 <strong>Key benefit:</strong> VLANs improve <strong>security</strong> (isolate sensitive departments), <strong>performance</strong> (reduce broadcast traffic), and <strong>flexibility</strong> (change logical network without rewiring).</p>
+  </div>
+
+  <h2>How VLANs Work — Access vs Trunk Ports</h2>
+  <p>Every switch port operates in one of two modes:</p>
+  <ul>
+    <li><strong>Access Port:</strong> Belongs to exactly one VLAN. End devices (PCs, printers, IP phones) connect to access ports. The device doesn't know it's on a VLAN — the switch handles VLAN membership transparently. Frames leaving an access port are untagged (normal Ethernet).</li>
+    <li><strong>Trunk Port:</strong> Carries traffic for multiple VLANs simultaneously. Used between switches, between a switch and a router (for inter-VLAN routing), or between a switch and a server with multiple VMs. Frames on a trunk port are tagged with their VLAN ID using <strong>802.1Q</strong>.</li>
+  </ul>
+
+  <h2>IEEE 802.1Q — VLAN Tagging</h2>
+  <p>802.1Q is the standard that defines how VLAN information is added to Ethernet frames on trunk links. A 4-byte tag is inserted into the Ethernet frame between the source MAC address and the EtherType field:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Size</th><th>Value</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td>TPID</td><td>16 bits</td><td>0x8100</td><td>Identifies frame as 802.1Q tagged</td></tr>
+        <tr><td>PCP</td><td>3 bits</td><td>0–7</td><td>Priority Code Point — used for QoS</td></tr>
+        <tr><td>DEI</td><td>1 bit</td><td>0 or 1</td><td>Drop Eligible Indicator (congestion)</td></tr>
+        <tr><td>VID</td><td>12 bits</td><td>1–4094</td><td>VLAN Identifier — which VLAN this frame belongs to</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The 12-bit VLAN ID supports VLANs 1–4094. VLAN 0 and 4095 are reserved. VLAN 1 is the default VLAN and always exists — it's the native VLAN by default (untagged frames on a trunk belong to the native VLAN).</p>
+
+  <h2>Native VLAN</h2>
+  <p>The <strong>native VLAN</strong> is the VLAN for untagged frames on a trunk port. By default, it's VLAN 1. When a switch receives an untagged frame on a trunk port, it assigns it to the native VLAN. When a switch sends a frame belonging to the native VLAN on a trunk port, it sends it untagged.</p>
+  <p><strong>Security risk:</strong> If native VLAN differs between two connected switches, traffic can cross VLAN boundaries unintentionally. Best practice: change native VLAN to an unused VLAN (e.g., VLAN 999) on all trunk ports, and never put users in the native VLAN. Configure: <code>switchport trunk native vlan 999</code>.</p>
+
+  <h2>Cisco VLAN Configuration</h2>
+  <div class="code-box"><div class="code-label">Creating VLANs and Configuring Access Ports</div><code>! Create VLANs
+Switch(config)# vlan 10
+Switch(config-vlan)# name Sales
+Switch(config)# vlan 20
+Switch(config-vlan)# name Finance
+Switch(config)# vlan 30
+Switch(config-vlan)# name IT
+
+! Configure access port (for end devices)
+Switch(config)# interface FastEthernet0/1
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10
+
+! Configure trunk port (between switches or to router)
+Switch(config)# interface GigabitEthernet0/1
+Switch(config-if)# switchport mode trunk
+Switch(config-if)# switchport trunk allowed vlan 10,20,30
+Switch(config-if)# switchport trunk native vlan 999
+
+! Verify
+Switch# show vlan brief
+Switch# show interfaces trunk</code></div>
+
+  <h2>Inter-VLAN Routing</h2>
+  <p>Devices in different VLANs cannot communicate by default — they're in different broadcast domains (different Layer 3 networks). To route between VLANs you need one of three approaches:</p>
+  <ul>
+    <li><strong>Router-on-a-Stick:</strong> One physical router interface connected to a switch trunk port. The interface is divided into subinterfaces, one per VLAN. Each subinterface has an IP address and handles routing for that VLAN. Simple, but a single link is a bottleneck for large traffic volumes.</li>
+    <li><strong>Layer 3 Switch (SVI — Switch Virtual Interface):</strong> A Layer 3 switch has a virtual interface (SVI) for each VLAN. Each SVI gets an IP address and acts as the default gateway for that VLAN. Routing happens in hardware at wire speed — much faster than a router-on-a-stick. Best for campus networks.</li>
+    <li><strong>Separate Router Interfaces:</strong> One physical router interface per VLAN. Each interface connects to a different switch. Simple but wasteful of physical interfaces — impractical beyond 2–3 VLANs.</li>
+  </ul>
+
+  <div class="code-box"><div class="code-label">Router-on-a-Stick Configuration</div><code>! Router subinterface per VLAN
+Router(config)# interface GigabitEthernet0/0.10
+Router(config-subif)# encapsulation dot1q 10
+Router(config-subif)# ip address 192.168.10.1 255.255.255.0
+
+Router(config)# interface GigabitEthernet0/0.20
+Router(config-subif)# encapsulation dot1q 20
+Router(config-subif)# ip address 192.168.20.1 255.255.255.0
+
+Router(config)# interface GigabitEthernet0/0
+Router(config-if)# no shutdown</code></div>
+
+  <div class="code-box"><div class="code-label">Layer 3 Switch SVI Configuration</div><code>! Enable IP routing on L3 switch
+Switch(config)# ip routing
+
+! Create SVIs (one per VLAN)
+Switch(config)# interface vlan 10
+Switch(config-if)# ip address 192.168.10.1 255.255.255.0
+Switch(config-if)# no shutdown
+
+Switch(config)# interface vlan 20
+Switch(config-if)# ip address 192.168.20.1 255.255.255.0
+Switch(config-if)# no shutdown</code></div>
+
+  <h2>Voice VLANs</h2>
+  <p>IP phones need special treatment. A single switch port can carry <strong>two VLANs</strong>: a data VLAN for the PC and a voice VLAN for the IP phone. The phone is connected to the switch port; the PC connects through a built-in switch on the phone.</p>
+  <div class="code-box"><div class="code-label">Voice VLAN Configuration</div><code>Switch(config)# interface FastEthernet0/5
+Switch(config-if)# switchport mode access
+Switch(config-if)# switchport access vlan 10       ! Data VLAN for PC
+Switch(config-if)# switchport voice vlan 100       ! Voice VLAN for IP phone
+Switch(config-if)# spanning-tree portfast          ! Enable PortFast for fast convergence</code></div>
+
+  <h2>VLAN Troubleshooting</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Check</th><th>Command</th></tr></thead>
+      <tbody>
+        <tr><td>Two devices can't communicate</td><td>Same VLAN? Same subnet?</td><td><code>show vlan brief</code></td></tr>
+        <tr><td>Trunk not passing traffic</td><td>VLAN allowed on trunk? Native VLAN match?</td><td><code>show interfaces trunk</code></td></tr>
+        <tr><td>VLAN exists but no connectivity</td><td>VLAN active? Port assigned?</td><td><code>show vlan id 10</code></td></tr>
+        <tr><td>Inter-VLAN routing fails</td><td>SVI up? IP routing enabled? Default gateway correct?</td><td><code>show ip interface brief</code></td></tr>
+        <tr><td>Native VLAN mismatch warning</td><td>Native VLAN same on both ends?</td><td><code>show interfaces trunk</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>VLAN Security Best Practices</h2>
+  <ul>
+    <li>Never use VLAN 1 for user traffic — it's the default and too visible</li>
+    <li>Change native VLAN to an unused VLAN (e.g., 999) on all trunks</li>
+    <li>Disable unused switch ports and put them in an unused VLAN: <code>switchport access vlan 999</code> then <code>shutdown</code></li>
+    <li>Explicitly allow only needed VLANs on trunk ports: <code>switchport trunk allowed vlan 10,20,30</code></li>
+    <li>Disable DTP (Dynamic Trunking Protocol) on access ports: <code>switchport nonegotiate</code></li>
+    <li>Use private VLANs (PVLANs) in DMZ environments to isolate servers from each other</li>
+  </ul>
+
+  <div class="cta">
+    <h3>Master VLANs in Our Free CCNA Course</h3>
+    <p>VLAN configuration labs, inter-VLAN routing, trunking — free Arabic CCNA course with Packet Tracer exercises.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/network-security.html" class="related-card">
+      <div class="related-card-icon">🔒</div>
+      <div class="related-card-title">Network Security</div>
+      <div class="related-card-desc">Port security, DHCP snooping, DAI and switch hardening.</div>
+    </a>
+    <a href="/routing-protocols.html" class="related-card">
+      <div class="related-card-icon">🗺️</div>
+      <div class="related-card-title">Routing Protocols</div>
+      <div class="related-card-desc">OSPF, EIGRP, BGP — how routers make decisions.</div>
+    </a>
+    <a href="/network-troubleshooting.html" class="related-card">
+      <div class="related-card-icon">🔧</div>
+      <div class="related-card-title">Troubleshooting</div>
+      <div class="related-card-desc">Step-by-step methodology with Cisco show commands.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

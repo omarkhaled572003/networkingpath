@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QoS Complete Guide – Traffic Classification, DSCP, LLQ & VoIP – NetworkingPath</title>
+  <meta name="description" content="Complete QoS guide: why QoS matters, traffic classification, DSCP marking, queuing (LLQ, CBWFQ), policing vs shaping, and Cisco MQC configuration."/>
+  <meta name="keywords" content="QoS, quality of service, DSCP, LLQ, CBWFQ, traffic shaping, traffic policing, VoIP QoS, MQC, Cisco QoS configuration"/>
+  <link rel="canonical" href="https://networking-path.web.app/qos-guide.html"/>
+  <meta property="og:title" content="QoS Complete Guide – DSCP, LLQ, VoIP & Cisco Configuration"/>
+  <meta property="og:description" content="Complete QoS guide: why QoS matters, traffic classification, DSCP marking, queuing (LLQ, CBWFQ), policing vs shaping, and Cisco MQC configuration."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/qos-guide.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#8b5cf6;--accent2:#a78bfa;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(139,92,246,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Nunito', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(139,92,246,.02));border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+  <style></style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">⚡ QoS</div>
+  <h1>Quality of <em>Service</em><br>QoS Complete Guide</h1>
+  <p class="hero-sub">Master QoS: traffic classification, DSCP marking, LLQ queuing for VoIP, policing vs shaping, and full Cisco MQC configuration.</p>
+  <div class="hero-meta">
+    <span>📖 12 min read</span>
+    <span>🗓️ Updated 2025</span>
+    <span>🏷️ CCNA / CCNP</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>What is QoS and Why Does It Matter?</h2>
+  <p>Networks carry many types of traffic simultaneously — VoIP calls, video conferences, file downloads, web browsing, and background software updates. Without prioritisation, all traffic is treated equally. When a link gets congested, packets are dropped or delayed randomly. A 100 MB file download hogging bandwidth during a VoIP call produces broken, choppy audio — even though the actual data rate needed for voice is tiny (64–128 Kbps).</p>
+  <p><strong>QoS (Quality of Service)</strong> is a set of mechanisms that classify, mark, and prioritise traffic based on its type and sensitivity to delay or loss. QoS doesn't create more bandwidth — it manages how existing bandwidth is allocated so critical traffic always gets served first.</p>
+  <p>The three problems QoS addresses: <strong>Bandwidth</strong> (not enough capacity for all traffic simultaneously), <strong>Delay/Latency</strong> (packets take too long to arrive — critical for real-time voice/video), <strong>Jitter</strong> (variable delay between packets — voice packets arriving at irregular intervals produce distorted audio even without packet loss).</p>
+
+  <div class="highlight">
+    <p>🎯 <strong>QoS Golden Rule:</strong> QoS is only needed when there's congestion. On an uncongested link, all traffic gets through instantly regardless of priority settings. QoS becomes critical on WAN links, internet connections, and heavily loaded enterprise links.</p>
+  </div>
+
+  <h2>The QoS Toolset — Three Steps</h2>
+  <p>QoS implementation follows three steps: <strong>Classify</strong> (identify traffic type), <strong>Mark</strong> (tag packets for treatment downstream), <strong>Act</strong> (queue, schedule, police, or shape traffic based on its marking).</p>
+
+  <h2>Traffic Classification</h2>
+  <p>Classification identifies what type of traffic a packet belongs to. You can classify based on:</p>
+  <ul>
+    <li><strong>IP address / subnet:</strong> Traffic from 192.168.10.0/24 is the finance department</li>
+    <li><strong>Protocol and port:</strong> TCP port 443 = HTTPS, UDP port 5060 = SIP (VoIP)</li>
+    <li><strong>DSCP / CoS marking:</strong> Already-marked packets from trusted sources</li>
+    <li><strong>Application (NBAR — Network Based Application Recognition):</strong> Deep packet inspection to identify applications like YouTube, Skype, or Netflix even on non-standard ports</li>
+    <li><strong>VLAN:</strong> Traffic from VLAN 100 (voice) always gets high priority</li>
+  </ul>
+
+  <h2>Marking — DSCP and CoS</h2>
+  <p><strong>DSCP (Differentiated Services Code Point)</strong> is a 6-bit field in the IPv4/IPv6 header (part of the ToS byte in IPv4). Provides 64 possible values (0–63). Marking at Layer 3 — preserved end-to-end across routed networks.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>DSCP Name</th><th>DSCP Value</th><th>Decimal</th><th>Use Case</th></tr></thead>
+      <tbody>
+        <tr><td>Default (BE)</td><td>000000</td><td>0</td><td>Best-effort — normal internet traffic</td></tr>
+        <tr><td>CS1</td><td>001000</td><td>8</td><td>Scavenger — background, low-priority (P2P, updates)</td></tr>
+        <tr><td>AF11</td><td>001010</td><td>10</td><td>Bulk data</td></tr>
+        <tr><td>AF21</td><td>010010</td><td>18</td><td>Transactional data</td></tr>
+        <tr><td>AF31</td><td>011010</td><td>26</td><td>Mission-critical data</td></tr>
+        <tr><td>AF41</td><td>100010</td><td>34</td><td>Video — interactive (AF4x for video)</td></tr>
+        <tr><td>CS5</td><td>101000</td><td>40</td><td>Video signalling</td></tr>
+        <tr><td>EF</td><td>101110</td><td>46</td><td>Expedited Forwarding — VoIP, real-time traffic</td></tr>
+        <tr><td>CS6</td><td>110000</td><td>48</td><td>Network control — routing protocols, OSPF, BGP</td></tr>
+        <tr><td>CS7</td><td>111000</td><td>56</td><td>Network control — highest priority</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>EF (Expedited Forwarding, DSCP 46)</strong> is the marking for VoIP. Routers treat EF traffic as the highest-priority queue — guaranteed low latency, low jitter, and no drop. Voice should always be marked EF.</p>
+  <p><strong>CoS (Class of Service)</strong> is a 3-bit field in the 802.1Q VLAN tag (Layer 2). Values 0–7. Only exists on trunk ports with 802.1Q tags — it's lost when traffic is routed. Cisco IP phones mark voice traffic as CoS 5, which maps to DSCP EF.</p>
+
+  <h2>Queuing — How Packets Are Scheduled</h2>
+  <p>When a link is congested, packets queue in buffers. The queuing algorithm determines which packet gets transmitted next:</p>
+  <ul>
+    <li><strong>FIFO (First In First Out):</strong> No intelligence — first packet queued is first sent. Default on high-speed interfaces (no congestion = no need for QoS). On congested links, a large file download can delay all VoIP packets.</li>
+    <li><strong>PQ (Priority Queuing):</strong> Four queues (High, Medium, Normal, Low). High queue is always emptied before medium, etc. Problem: low queues can starve if high queue is always full.</li>
+    <li><strong>WFQ (Weighted Fair Queuing):</strong> Default on interfaces below 2 Mbps. Automatically identifies flows and gives each fair bandwidth. No explicit config needed. Better than FIFO but not optimised for VoIP.</li>
+    <li><strong>CBWFQ (Class-Based Weighted Fair Queuing):</strong> Admin defines traffic classes and assigns minimum bandwidth guarantees to each. Each class gets at least its guaranteed bandwidth; excess goes to best-effort classes.</li>
+    <li><strong>LLQ (Low Latency Queuing):</strong> CBWFQ + a strict Priority Queue. The priority queue (for VoIP/EF traffic) is always served first before CBWFQ classes. The gold standard for VoIP QoS. Also called PQ-CBWFQ.</li>
+  </ul>
+
+  <h2>Policing vs Shaping</h2>
+  <p>Both police and shape traffic to enforce bandwidth limits, but they handle excess traffic differently:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>Policing</th><th>Shaping</th></tr></thead>
+      <tbody>
+        <tr><td>Action on excess</td><td>Drop or re-mark packets immediately</td><td>Buffer (delay) excess packets until rate drops</td></tr>
+        <tr><td>Delay introduced</td><td>No — excess is dropped instantly</td><td>Yes — buffered packets are delayed</td></tr>
+        <tr><td>Bursty traffic</td><td>Poor handling — bursts get dropped</td><td>Smooths bursts — better for TCP</td></tr>
+        <tr><td>Where used</td><td>Inbound (enforce customer SLA), outbound drops</td><td>Outbound — match ISP rate, smooth WAN traffic</td></tr>
+        <tr><td>CPU impact</td><td>Low</td><td>Higher (requires buffers)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Cisco QoS — MQC (Modular QoS CLI)</h2>
+  <p>Cisco implements QoS using a three-part structure: class-map (classify), policy-map (define actions), service-policy (apply to interface).</p>
+  <div class="code-box"><div class="code-label">MQC QoS Configuration — VoIP Priority with Bandwidth Guarantees</div><code>! Step 1: Classify traffic
+class-map match-any VOICE
+ match dscp ef
+class-map match-any VIDEO
+ match dscp af41
+class-map match-any CRITICAL-DATA
+ match dscp af31
+
+! Step 2: Define policy (LLQ + CBWFQ)
+policy-map WAN-QOS
+ class VOICE
+  priority 128            ! Strict priority queue, 128 kbps guaranteed
+ class VIDEO
+  bandwidth 512           ! Min 512 kbps guaranteed
+ class CRITICAL-DATA
+  bandwidth 256           ! Min 256 kbps guaranteed
+ class class-default
+  fair-queue              ! Best-effort gets remaining bandwidth
+
+! Step 3: Apply to outbound WAN interface
+interface Serial0/0/0
+ service-policy output WAN-QOS
+
+! Verify
+Router# show policy-map interface Serial0/0/0</code></div>
+
+  <h2>QoS for VoIP — Design Requirements</h2>
+  <p>VoIP has strict QoS requirements defined in RFC 4594 and Cisco's recommended design:</p>
+  <ul>
+    <li><strong>One-way delay:</strong> Max 150 ms (end-to-end). Above 150 ms, conversations feel awkward. Above 400 ms, conversations break down.</li>
+    <li><strong>Jitter:</strong> Max 30 ms variation between packets. Jitter buffers at the endpoint absorb variation, but excessive jitter exceeds buffer capacity.</li>
+    <li><strong>Packet loss:</strong> Max 1%. Voice codecs can conceal 1% loss; above this, audio quality degrades noticeably.</li>
+    <li><strong>Bandwidth per call:</strong> G.711 (64 Kbps codec) + headers = ~87 Kbps per call. G.729 (8 Kbps codec) + headers = ~27 Kbps. Plan WAN capacity accordingly.</li>
+    <li><strong>Marking:</strong> Mark voice RTP as DSCP EF (46). Mark voice signalling (SIP, H.323) as CS3 (24). Cisco IP phones auto-mark traffic with CoS 5 / DSCP EF.</li>
+  </ul>
+
+  <div class="cta">
+    <h3>Master QoS in Our Free CCNA Course</h3>
+    <p>QoS classification, marking, LLQ configuration — free Arabic CCNA course covering all IP services topics.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/network-protocols.html" class="related-card">
+      <div class="related-card-icon">📋</div>
+      <div class="related-card-title">Network Protocols</div>
+      <div class="related-card-desc">TCP, UDP, and how applications use the network.</div>
+    </a>
+    <a href="/routing-protocols.html" class="related-card">
+      <div class="related-card-icon">🗺️</div>
+      <div class="related-card-title">Routing Protocols</div>
+      <div class="related-card-desc">How routers forward traffic efficiently.</div>
+    </a>
+    <a href="/wireless-networking.html" class="related-card">
+      <div class="related-card-icon">📡</div>
+      <div class="related-card-title">Wireless Networking</div>
+      <div class="related-card-desc">Wi-Fi 6 and wireless QoS considerations.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

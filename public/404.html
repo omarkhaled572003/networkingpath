@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>404 – Page Not Found | NetworkingPath</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --bg:#0a0a0a;
+      --card:#111;
+      --border:#1e1e1e;
+      --red:#E8453C;
+      --red-dark:#c73b33;
+      --text:#f0f0f0;
+      --gray:#666;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Cairo',sans-serif;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      text-align:center;
+      padding:20px;
+    }
+
+    /* ANIMATED GRID BACKGROUND */
+    .grid-bg{
+      position:fixed;inset:0;
+      background-image:
+        linear-gradient(rgba(232,69,60,.04) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(232,69,60,.04) 1px,transparent 1px);
+      background-size:50px 50px;
+      animation:gridMove 20s linear infinite;
+      pointer-events:none;
+    }
+    @keyframes gridMove{from{background-position:0 0}to{background-position:50px 50px}}
+
+    /* GLOW */
+    .glow{
+      position:fixed;
+      top:50%;left:50%;
+      transform:translate(-50%,-50%);
+      width:600px;height:600px;
+      background:radial-gradient(circle,rgba(232,69,60,.08) 0%,transparent 65%);
+      pointer-events:none;
+      animation:pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+
+    /* CONTENT */
+    .content{position:relative;z-index:1;}
+
+    /* 404 BIG NUMBER */
+    .big-404{
+      font-family:'Rajdhani',sans-serif;
+      font-size:clamp(120px,22vw,220px);
+      font-weight:700;
+      line-height:1;
+      color:transparent;
+      -webkit-text-stroke:2px rgba(232,69,60,.3);
+      position:relative;
+      letter-spacing:-8px;
+      animation:flicker 5s ease-in-out infinite;
+    }
+    .big-404::before{
+      content:'404';
+      position:absolute;inset:0;
+      color:transparent;
+      -webkit-text-stroke:2px var(--red);
+      clip-path:polygon(0 0,100% 0,100% 45%,0 45%);
+      animation:glitch1 3s ease-in-out infinite;
+    }
+    .big-404::after{
+      content:'404';
+      position:absolute;inset:0;
+      color:transparent;
+      -webkit-text-stroke:2px #4f8ef7;
+      clip-path:polygon(0 55%,100% 55%,100% 100%,0 100%);
+      animation:glitch2 3s ease-in-out infinite;
+    }
+    @keyframes flicker{0%,95%,100%{opacity:1}96%,98%{opacity:.7}}
+    @keyframes glitch1{0%,90%,100%{transform:translateX(0)}92%{transform:translateX(-4px)}94%{transform:translateX(4px)}}
+    @keyframes glitch2{0%,90%,100%{transform:translateX(0)}92%{transform:translateX(4px)}94%{transform:translateX(-4px)}}
+
+    /* SIGNAL ICON */
+    .signal-wrap{
+      display:flex;align-items:flex-end;justify-content:center;
+      gap:5px;height:40px;margin:8px auto 0;
+    }
+    .bar{
+      width:8px;border-radius:3px;
+      background:var(--border);
+      transition:.3s;
+    }
+    .bar.active{background:var(--red);}
+    .bar:nth-child(1){height:12px;animation:barAnim 1.5s .0s ease-in-out infinite;}
+    .bar:nth-child(2){height:20px;animation:barAnim 1.5s .2s ease-in-out infinite;}
+    .bar:nth-child(3){height:30px;animation:barAnim 1.5s .4s ease-in-out infinite;}
+    .bar:nth-child(4){height:40px;animation:barAnim 1.5s .6s ease-in-out infinite;}
+    @keyframes barAnim{0%,100%{background:var(--border)}50%{background:var(--red)}}
+
+    h1{
+      font-size:clamp(1.4rem,3vw,2rem);
+      font-weight:900;
+      margin:24px 0 12px;
+      color:var(--text);
+    }
+    p{
+      color:var(--gray);
+      font-size:1rem;
+      max-width:420px;
+      line-height:1.8;
+      margin:0 auto 32px;
+    }
+
+    /* BUTTONS */
+    .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+    .btn-main{
+      display:inline-flex;align-items:center;gap:8px;
+      background:var(--red);color:#fff;
+      padding:13px 28px;border-radius:10px;
+      text-decoration:none;font-weight:700;font-size:.95rem;
+      transition:background .2s,transform .2s;
+    }
+    .btn-main:hover{background:var(--red-dark);transform:translateY(-3px);}
+    .btn-sec{
+      display:inline-flex;align-items:center;gap:8px;
+      background:transparent;color:var(--text);
+      border:1px solid var(--border);
+      padding:13px 28px;border-radius:10px;
+      text-decoration:none;font-weight:600;font-size:.95rem;
+      transition:border-color .2s,transform .2s;
+    }
+    .btn-sec:hover{border-color:var(--red);color:var(--red);transform:translateY(-3px);}
+
+    /* QUICK LINKS */
+    .quick{margin-top:48px;}
+    .quick p{font-size:.82rem;color:var(--gray);margin-bottom:14px;}
+    .quick-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+    .ql{
+      padding:7px 16px;border-radius:6px;
+      background:var(--card);border:1px solid var(--border);
+      color:var(--gray);text-decoration:none;font-size:.8rem;
+      transition:all .2s;
+    }
+    .ql:hover{border-color:var(--red);color:var(--text);}
+
+    /* LOGO */
+    .logo{
+      position:fixed;top:22px;left:50%;transform:translateX(-50%);
+      font-family:'Rajdhani',sans-serif;font-weight:700;font-size:1.2rem;
+      color:var(--text);text-decoration:none;letter-spacing:.5px;
+      z-index:10;
+    }
+    .logo span{color:var(--red);}
+
+    @media(max-width:480px){.btns{flex-direction:column;align-items:center;}}
+  </style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="glow"></div>
+
+<a href="/" class="logo">Networking<span>Path</span></a>
+
+<div class="content">
+
+  <div class="big-404">404</div>
+
+  <div class="signal-wrap">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+  </div>
+
+  <h1>الصفحة دي مش موجودة</h1>
+  <p>يبدو إن الـ packet اتوه في الطريق! الصفحة اللي بتدور عليها مش موجودة أو اتنقلت لمكان تاني.</p>
+
+  <div class="btns">
+    <a href="/" class="btn-main">🏠 ارجع للرئيسية</a>
+    <a href="/#courses-section" class="btn-sec">📚 شوف الكورسات</a>
+  </div>
+
+  <div class="quick">
+    <p>أو روح مباشرة لـ</p>
+    <div class="quick-links">
+      <a href="/what-is-networking.html" class="ql">What is Networking</a>
+      <a href="/osi-model.html" class="ql">OSI Model</a>
+      <a href="/ccna-roadmap.html" class="ql">CCNA Roadmap</a>
+      <a href="/networking-tools.html" class="ql">Networking Tools</a>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

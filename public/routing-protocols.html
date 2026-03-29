@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Routing Protocols Explained – OSPF, EIGRP, BGP & More – NetworkingPath</title>
+  <meta name="description" content="A complete guide to routing protocols: static vs dynamic, distance vector vs link-state, RIP, OSPF, EIGRP, and BGP. Essential for CCNA and CCNP."/>
+  <meta name="keywords" content="routing protocols, OSPF, EIGRP, BGP, RIP, static routing, dynamic routing, CCNA routing"/>
+  <link rel="canonical" href="https://networking-path.web.app/routing-protocols.html"/>
+  <meta property="og:title" content="Routing Protocols Explained – OSPF, EIGRP, BGP & More"/>
+  <meta property="og:description" content="A complete guide to routing protocols: static vs dynamic, distance vector vs link-state, RIP, OSPF, EIGRP, and BGP. Essential for CCNA and CCNP."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/routing-protocols.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Routing Protocols Explained – OSPF, EIGRP, BGP & More"/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Routing Protocols Explained – OSPF, EIGRP, BGP & More","description":"A complete guide to routing protocols: static vs dynamic, distance vector vs link-state, RIP, OSPF, EIGRP, and BGP. Essential for CCNA and CCNP.","url":"https://networking-path.web.app/routing-protocols.html","image":"https://networking-path.web.app/icon-512.png.png","author":{"@type":"Organization","name":"NetworkingPath"},"publisher":{"@type":"Organization","name":"NetworkingPath","logo":{"@type":"ImageObject","url":"https://networking-path.web.app/icon-512.png.png"}},"datePublished":"2025-03-09","dateModified":"2025-03-09"}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#f59e0b;--accent2:#fbbf24;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Inter', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(245,158,11,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Inter', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(245,158,11,.07),rgba(245,158,11,.02));border:1px solid rgba(245,158,11,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  
+    /* share bar */
+    .share-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:32px 0 0;}
+    .share-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+    .share-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:.78rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:opacity .2s,transform .2s;}
+    .share-btn:hover{opacity:.85;transform:translateY(-2px);}
+    .share-btn.twitter{background:#1a8cd8;color:#fff;}
+    .share-btn.linkedin{background:#0a66c2;color:#fff;}
+    .share-btn.copy{background:var(--s2);color:var(--text);border:1px solid var(--border);}
+    .share-btn.copy.copied{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  
+    /* ===== RATING & COMMENTS ===== */
+    .rc-section{max-width:860px;margin:0 auto;padding:0 5% 50px;}
+    .rc-title{font-size:1.05rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text);}
+    .rc-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+
+    /* stars */
+    .stars-wrap{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+    .stars-left{text-align:center;min-width:80px;}
+    .stars-avg{font-size:2.8rem;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1;color:var(--text);}
+    .stars-count{font-size:.72rem;color:var(--muted);margin-top:4px;}
+    .stars-divider{width:1px;height:60px;background:var(--border);}
+    .stars-right{flex:1;}
+    .stars-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+    .star-label{font-size:.72rem;color:var(--muted);width:28px;text-align:right;flex-shrink:0;}
+    .star-bar-wrap{flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;}
+    .star-bar-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .6s ease;}
+    .star-bar-cnt{font-size:.68rem;color:var(--muted);width:20px;font-family:'JetBrains Mono',monospace;}
+
+    /* user rating */
+    .rate-wrap{text-align:center;padding:10px 0;}
+    .rate-label{font-size:.78rem;color:var(--muted);margin-bottom:10px;}
+    .rate-stars{display:flex;gap:6px;justify-content:center;font-size:1.8rem;cursor:pointer;}
+    .rate-stars span{transition:transform .15s;user-select:none;opacity:.35;}
+    .rate-stars span:hover,.rate-stars span.active{opacity:1;transform:scale(1.2);}
+    .rate-done{font-size:.8rem;color:var(--accent);font-weight:600;margin-top:8px;min-height:20px;}
+
+    /* comments */
+    .comments-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+    .comment-item{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+    .comment-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+    .comment-avatar{width:32px;height:32px;border-radius:8px;background:rgba(232,69,60,.1);border:1px solid rgba(232,69,60,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--accent);flex-shrink:0;}
+    .comment-name{font-size:.85rem;font-weight:600;color:var(--text);}
+    .comment-time{font-size:.68rem;color:var(--muted);margin-right:auto;}
+    .comment-stars{font-size:.7rem;letter-spacing:1px;color:var(--accent);}
+    .comment-text{font-size:.83rem;color:#8890a8;line-height:1.75;}
+    .comment-empty{text-align:center;padding:28px;color:var(--muted);font-size:.82rem;}
+
+    /* add comment form */
+    .comment-form{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:20px 24px;}
+    .comment-form h4{font-size:.85rem;font-weight:700;margin-bottom:14px;color:var(--text);}
+    .cf-row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+    .cf-field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px;}
+    .cf-field label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+    .cf-field input,.cf-field textarea{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:.83rem;font-family:inherit;outline:none;resize:none;transition:border-color .2s;}
+    .cf-field input:focus,.cf-field textarea:focus{border-color:var(--accent);}
+    .cf-field input::placeholder,.cf-field textarea::placeholder{color:var(--muted);}
+    .cf-rate{margin-bottom:12px;}
+    .cf-rate label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;}
+    .cf-stars{display:flex;gap:5px;font-size:1.5rem;cursor:pointer;}
+    .cf-stars span{opacity:.3;transition:opacity .15s,transform .15s;user-select:none;}
+    .cf-stars span:hover,.cf-stars span.sel{opacity:1;transform:scale(1.15);}
+    .btn-comment{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s;margin-top:4px;}
+    .btn-comment:hover{opacity:.85;}
+    .btn-comment:disabled{opacity:.4;cursor:not-allowed;}
+    .cf-msg{font-size:.76rem;font-weight:600;margin-top:8px;min-height:18px;}
+    .cf-msg.ok{color:var(--green, #22c55e);}
+    .cf-msg.err{color:var(--accent);}
+
+  </style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">🛣️ Routing</div>
+  <h1>Routing <em>Protocols</em><br>Explained</h1>
+  <p class="hero-sub">From static routes to BGP — understand how routers decide the best path for every packet, and master the protocols that power the internet.</p>
+  <div class="hero-meta">
+    <span>📖 10 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+  <div class="share-bar">
+    <span class="share-label">Share</span>
+    <a class="share-btn twitter" id="shareTwitter" href="#" target="_blank" rel="noopener">𝕏 Twitter</a>
+    <a class="share-btn linkedin" id="shareLinkedin" href="#" target="_blank" rel="noopener">in LinkedIn</a>
+    <button class="share-btn copy" id="shareCopy">🔗 Copy Link</button>
+  </div>
+
+  <h2>What is Routing?</h2>
+  <p>Routing is the process of selecting paths in a network along which to send data packets from source to destination. Routers examine each packet's destination IP address and consult their <strong>routing table</strong> to determine the best next hop. Without routing, communication beyond your local LAN segment would be impossible.</p>
+  <p>Think of routers as the post offices of the internet. Each post office (router) looks at the destination address on the package (packet), checks its own route map, and forwards it toward the destination — passing through multiple post offices until it arrives. The internet itself is nothing more than millions of routers continuously making these decisions billions of times per second.</p>
+  <p>The routing table contains entries learned from three sources: directly connected networks (added automatically when you configure an interface), static routes (manually added by an administrator), and dynamic routes (learned automatically from other routers via routing protocols).</p>
+
+  <h2>Static vs Dynamic Routing</h2>
+  <p><strong>Static routing:</strong> An administrator manually configures each route. Cisco IOS: <code>ip route 192.168.2.0 255.255.255.0 10.0.0.2</code> — "to reach 192.168.2.0/24, send packets to 10.0.0.2."</p>
+  <ul>
+    <li>Advantages: predictable, zero routing overhead, more secure (no protocol to attack), full admin control.</li>
+    <li>Disadvantages: doesn't adapt to failures, every change requires manual intervention, completely impractical for large or changing networks.</li>
+  </ul>
+  <p><strong>Default route</strong> (the "gateway of last resort"): <code>ip route 0.0.0.0 0.0.0.0 203.0.113.1</code> — "for any destination with no more specific route, send to 203.0.113.1." This is how stub routers (e.g., branch offices) reach the internet without knowing every route.</p>
+  <p><strong>Dynamic routing:</strong> Routers automatically discover networks and share routing information using protocols. Advantages: self-healing (automatically reroutes around failures), scalable, manageable at any size. Disadvantages: CPU/memory/bandwidth overhead, added complexity, convergence time after topology changes.</p>
+  <p>Most networks combine both: a default static route pointing to the ISP, dynamic protocols for the internal network.</p>
+
+  <h2>Administrative Distance</h2>
+  <p>When a router learns the same destination from multiple sources, it uses <strong>Administrative Distance (AD)</strong> to choose the most trusted source. Lower AD wins.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source</th><th>AD</th></tr></thead>
+      <tbody>
+        <tr><td>Directly connected</td><td>0</td></tr>
+        <tr><td>Static route</td><td>1</td></tr>
+        <tr><td>EIGRP summary route</td><td>5</td></tr>
+        <tr><td>External BGP (eBGP)</td><td>20</td></tr>
+        <tr><td>EIGRP (internal)</td><td>90</td></tr>
+        <tr><td>OSPF</td><td>110</td></tr>
+        <tr><td>IS-IS</td><td>115</td></tr>
+        <tr><td>RIP</td><td>120</td></tr>
+        <tr><td>External EIGRP</td><td>170</td></tr>
+        <tr><td>Internal BGP (iBGP)</td><td>200</td></tr>
+        <tr><td>Unknown / unreachable</td><td>255</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Routing Protocol Types</h2>
+  <ul>
+    <li><strong>Distance Vector (RIP, EIGRP):</strong> Share routing table with neighbours. Know distance and direction to destinations but not full topology. Simple but slow to converge. Analogy: asking a friend for directions — they say "go 3 blocks north" without showing you the whole map.</li>
+    <li><strong>Link State (OSPF, IS-IS):</strong> Every router shares the state of its links with all routers in the area. All routers build a complete topology map (LSDB) and independently calculate shortest paths using Dijkstra's SPF algorithm. Faster convergence, better scalability, more CPU/memory intensive. Analogy: everyone gets the same complete city map and plans their own optimal route.</li>
+    <li><strong>Path Vector (BGP):</strong> Used between autonomous systems (organisations). Shares the complete AS path to destinations. Enables policy-based routing — the foundation of the global internet.</li>
+  </ul>
+
+  <h2>RIP — Routing Information Protocol</h2>
+  <p>RIP is a distance-vector protocol using <strong>hop count</strong> as its metric (max 15 hops — 16 = unreachable). Simple to configure but unsuitable for large networks due to slow convergence (30-second update interval) and hop count limitation.</p>
+  <p><strong>RIPv1</strong> is classful (no subnet mask in updates). <strong>RIPv2</strong> is classless (includes mask, supports VLSM/CIDR), uses multicast 224.0.0.9, and supports MD5 authentication. Always use RIPv2 if you use RIP.</p>
+  <p>Loop prevention: <strong>split horizon</strong> (don't advertise a route back through the interface it was learned on), <strong>route poisoning</strong> (advertise failed route with metric 16 to accelerate removal), <strong>holddown timers</strong> (ignore updates about a failed route for a period to prevent premature re-learning). RIP is rarely used in modern production networks.</p>
+
+  <h2>OSPF — Open Shortest Path First</h2>
+  <p>OSPF is the most widely deployed interior routing protocol. Open standard (RFC 2328 for OSPFv2, RFC 5340 for OSPFv3/IPv6). Supports VLSM, triggers immediate updates on topology changes, and scales through hierarchical area design.</p>
+  <p><strong>OSPF Areas:</strong> Large networks divide into areas to reduce LSDB size and limit topology change flooding. <strong>Area 0 (backbone)</strong> is mandatory — all other areas must connect directly to Area 0 (or via virtual link). Area design reduces SPF recalculation scope and improves stability.</p>
+  <p><strong>OSPF Neighbour States:</strong> Down → Init → 2-Way → Exstart → Exchange → Loading → <strong>Full</strong>. Routers are "neighbours" at 2-Way but only "adjacent" at Full state (full LSDB synchronised). Only Full adjacencies contribute to SPF calculation.</p>
+  <p><strong>DR/BDR Election</strong> on broadcast segments (Ethernet): reduces adjacency count from n(n-1)/2 to just 2n. Election based on highest OSPF priority (default 1, range 0–255 — priority 0 means never become DR) then highest Router ID (highest loopback IP, or highest physical interface IP). All non-DR/BDR routers form Full adjacency only with DR and BDR, not with each other (they stay 2-Way).</p>
+  <p><strong>OSPF Metric (Cost):</strong> Reference Bandwidth / Interface Bandwidth. Default reference = 100 Mbps. A FastEthernet (100 Mbps) gets cost 1; Gigabit also gets cost 1 with defaults! Fix this: <code>auto-cost reference-bandwidth 10000</code> on ALL routers for 10G networks.</p>
+
+  <h2>EIGRP — Enhanced Interior Gateway Routing Protocol</h2>
+  <p>EIGRP is Cisco's proprietary advanced distance-vector protocol (now partially open standard). Combines fast convergence, low bandwidth usage, and support for VLSM. Uses multicast 224.0.0.10 for updates.</p>
+  <p><strong>EIGRP Metric</strong> uses Bandwidth and Delay by default: <em>Metric = 256 × (10^7 / min_bandwidth + sum_delay / 10)</em>. The lowest bandwidth link in the path and cumulative delay determine the metric. K-values must match between neighbours.</p>
+  <p><strong>DUAL Algorithm:</strong> Guarantees loop-free, instant failover. For each destination, EIGRP calculates the <strong>Feasible Distance (FD)</strong> — best metric through the Successor (primary next-hop). A neighbour qualifies as a <strong>Feasible Successor</strong> (backup) if its Reported Distance (RD) is less than the current FD — the Feasibility Condition. When the Successor fails, EIGRP instantly promotes the Feasible Successor with zero recalculation. If no Feasible Successor exists, EIGRP sends queries to all neighbours to find a new path (ACTIVE state).</p>
+
+  <h2>BGP — Border Gateway Protocol</h2>
+  <p>BGP is the internet's routing protocol — the only EGP in production use. It runs over TCP port 179. <strong>eBGP</strong> connects different ASes (e.g., your company to your ISP). <strong>iBGP</strong> connects routers within the same AS to distribute externally-learned routes internally.</p>
+  <p>BGP selects the best path based on attributes (in order): Weight (Cisco-only, local) → Local Preference (prefer routes staying inside AS, higher = better) → Locally originated → Shortest AS-Path → Lowest Origin type → Lowest MED → eBGP over iBGP → Lowest IGP metric to next-hop → Oldest eBGP route → Lowest Router ID.</p>
+  <p>BGP is intentionally slow to converge — stability on the internet is more important than speed. Rapid convergence in BGP would cause massive route flapping globally.</p>
+
+  <div class="cta">
+    <h3>Master Routing Protocols in Our Free CCNP Course</h3>
+    <p>OSPF, EIGRP, and BGP labs with real configurations — free Arabic CCNP Routing course.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/what-is-networking.html" class="related-card">
+      <div class="related-card-icon">📡</div>
+      <div class="related-card-title">What is Networking?</div>
+      <div class="related-card-desc">Fundamentals of computer networking explained.</div>
+    </a>
+    <a href="/osi-model.html" class="related-card">
+      <div class="related-card-icon">🧱</div>
+      <div class="related-card-title">OSI Model Explained</div>
+      <div class="related-card-desc">All 7 layers with real-world examples.</div>
+    </a>
+    <a href="/ccna-roadmap.html" class="related-card">
+      <div class="related-card-icon">🗺️</div>
+      <div class="related-card-title">CCNA Roadmap 2025</div>
+      <div class="related-card-desc">Step-by-step guide to pass the CCNA 200-301 exam.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+
+  // share
+  (function(){
+    var url = encodeURIComponent(window.location.href);
+    var title = encodeURIComponent(document.title);
+    var tw = document.getElementById('shareTwitter');
+    var li = document.getElementById('shareLinkedin');
+    if(tw) tw.href = 'https://twitter.com/intent/tweet?url='+url+'&text='+title;
+    if(li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url='+url;
+  })();
+  function copyLink(){
+    navigator.clipboard.writeText(window.location.href).then(function(){
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = '🔗 Copy Link'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, doc, updateDoc, increment, getDoc, setDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const app = initializeApp({
+    apiKey:"AIzaSyBczCtpAEw55p3JuRTBRm-ilc-Itu0HRKY",
+    authDomain:"networking-path.firebaseapp.com",
+    projectId:"networking-path",
+    storageBucket:"networking-path.firebasestorage.app",
+    messagingSenderId:"434930535189",
+    appId:"1:434930535189:web:f5cec4e2e1ef27006cf71c"
+  });
+  const db = getFirestore(app);
+  const ARTICLE = "routing-protocols";
+  let cfRating = 0;
+
+  // ---- live comments ----
+  const cq = query(collection(db,"article_comments"), orderBy("ts","desc"), limit(30));
+  onSnapshot(cq, snap => {
+    const all = snap.docs.map(d=>d.data()).filter(d=>d.article===ARTICLE);
+    renderComments(all);
+  });
+
+  // ---- live ratings ----
+  const rRef = doc(db,"article_ratings",ARTICLE);
+  onSnapshot(rRef, snap => {
+    if(snap.exists()){
+      const d = snap.data();
+      const total = (d.c1||0)+(d.c2||0)+(d.c3||0)+(d.c4||0)+(d.c5||0);
+      const sum = (d.c1||0)*1+(d.c2||0)*2+(d.c3||0)*3+(d.c4||0)*4+(d.c5||0)*5;
+      const avg = total>0?(sum/total).toFixed(1):'–';
+      document.getElementById('avgRating').textContent = avg;
+      document.getElementById('ratingCount').textContent = total+' تقييم';
+      [1,2,3,4,5].forEach(n=>{
+        const cnt = d['c'+n]||0;
+        document.getElementById('cnt'+n).textContent = cnt;
+        document.getElementById('bar'+n).style.width = total>0?Math.round((cnt/total)*100)+'%':'0%';
+      });
+    }
+  });
+
+  // ---- quick star rating ----
+  var alreadyRated = localStorage.getItem('np_rated_'+ARTICLE);
+  var rateStars = document.getElementById('rateStars');
+  if(alreadyRated){
+    document.getElementById('rateDone').textContent = 'شكراً على تقييمك ⭐ '+alreadyRated+'/5';
+    highlightStars(rateStars, parseInt(alreadyRated));
+  }
+  rateStars.addEventListener('click', async function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star||alreadyRated) return;
+    var v = parseInt(star.dataset.v);
+    alreadyRated = v;
+    localStorage.setItem('np_rated_'+ARTICLE, v);
+    highlightStars(rateStars, v);
+    document.getElementById('rateDone').textContent = 'شكراً على تقييمك ⭐ '+v+'/5';
+    try{
+      const snap = await getDoc(rRef);
+      if(snap.exists()){ await updateDoc(rRef,{['c'+v]:increment(1)}); }
+      else{ await setDoc(rRef,{c1:0,c2:0,c3:0,c4:0,c5:0,['c'+v]:1}); }
+    }catch(e){}
+  });
+  rateStars.addEventListener('mouseover', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star||alreadyRated) return;
+    highlightStars(rateStars, parseInt(star.dataset.v));
+  });
+  rateStars.addEventListener('mouseleave', function(){
+    if(!alreadyRated) highlightStars(rateStars, 0);
+    else highlightStars(rateStars, parseInt(alreadyRated));
+  });
+
+  // ---- cf stars ----
+  var cfStarsEl = document.getElementById('cfStars');
+  cfStarsEl.addEventListener('click', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star) return;
+    cfRating = parseInt(star.dataset.v);
+    highlightStars(cfStarsEl, cfRating);
+  });
+  cfStarsEl.addEventListener('mouseover', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star) return;
+    highlightStars(cfStarsEl, parseInt(star.dataset.v));
+  });
+  cfStarsEl.addEventListener('mouseleave', function(){
+    highlightStars(cfStarsEl, cfRating);
+  });
+
+  // ---- submit comment ----
+  window.submitComment = async function(){
+    var name = document.getElementById('cfName').value.trim();
+    var text = document.getElementById('cfText').value.trim();
+    var msg  = document.getElementById('cfMsg');
+    var btn  = document.getElementById('cfBtn');
+    if(!name){ msg.className='cf-msg err'; msg.textContent='⚠️ اكتب اسمك.'; return; }
+    if(!text||text.length<5){ msg.className='cf-msg err'; msg.textContent='⚠️ اكتب تعليقاً مفيداً.'; return; }
+    btn.disabled=true; msg.className='cf-msg'; msg.textContent='جاري الإرسال...';
+    try{
+      await addDoc(collection(db,"article_comments"),{
+        article:ARTICLE, name, text, rating:cfRating||null, ts:serverTimestamp()
+      });
+      // also update rating if given
+      if(cfRating>0){
+        const snap2 = await getDoc(rRef);
+        if(snap2.exists()){ await updateDoc(rRef,{['c'+cfRating]:increment(1)}); }
+        else{ await setDoc(rRef,{c1:0,c2:0,c3:0,c4:0,c5:0,['c'+cfRating]:1}); }
+      }
+      msg.className='cf-msg ok'; msg.textContent='✅ تم إرسال تعليقك! شكراً 🙏';
+      document.getElementById('cfName').value='';
+      document.getElementById('cfText').value='';
+      cfRating=0; highlightStars(cfStarsEl,0);
+      btn.disabled=false;
+    }catch(e){
+      msg.className='cf-msg err'; msg.textContent='❌ خطأ، حاول تاني.';
+      btn.disabled=false;
+    }
+  };
+
+  // ---- render comments ----
+  function renderComments(list){
+    var el = document.getElementById('commentsList');
+    if(!list.length){ el.innerHTML='<div class="comment-empty">لا يوجد تعليقات بعد — كن أول من يعلق! 🎉</div>'; return; }
+    el.innerHTML = list.map(c=>{
+      var stars = c.rating ? '⭐'.repeat(c.rating) : '';
+      var time = c.ts?.toDate ? timeAgo(c.ts.toDate()) : '';
+      return `<div class="comment-item">
+        <div class="comment-header">
+          <div class="comment-avatar">${c.name[0].toUpperCase()}</div>
+          <div class="comment-name">${esc(c.name)}</div>
+          ${stars?`<div class="comment-stars">${stars}</div>`:''}
+          <div class="comment-time">${time}</div>
+        </div>
+        <div class="comment-text">${esc(c.text)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function highlightStars(el, v){
+    el.querySelectorAll('span').forEach(s=>{
+      s.classList.toggle('active', parseInt(s.dataset.v)<=v);
+      s.classList.toggle('sel', parseInt(s.dataset.v)<=v);
+    });
+  }
+
+  function esc(s){ return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+
+  function timeAgo(date){
+    var diff = Math.floor((Date.now()-date)/1000);
+    if(diff<60) return 'الآن';
+    if(diff<3600) return Math.floor(diff/60)+' دقيقة';
+    if(diff<86400) return Math.floor(diff/3600)+' ساعة';
+    return Math.floor(diff/86400)+' يوم';
+  }
+</script>
+
+</body>
+</html>

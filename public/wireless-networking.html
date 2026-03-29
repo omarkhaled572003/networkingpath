@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wireless Networking Guide – Wi-Fi Standards, Security & Troubleshooting – NetworkingPath</title>
+  <meta name="description" content="Complete guide to wireless networking: Wi-Fi standards (802.11), frequency bands, WPA2/WPA3 security, SSID, channels, and wireless troubleshooting."/>
+  <meta name="keywords" content="wireless networking, Wi-Fi standards, 802.11, WPA2 WPA3, wireless security, 2.4GHz 5GHz, SSID"/>
+  <link rel="canonical" href="https://networking-path.web.app/wireless-networking.html"/>
+  <meta property="og:title" content="Wireless Networking Guide – Wi-Fi Standards & Security"/>
+  <meta property="og:description" content="Complete guide to wireless networking: Wi-Fi standards (802.11), frequency bands, WPA2/WPA3 security, SSID, channels, and wireless troubleshooting."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/wireless-networking.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Wireless Networking Guide – Wi-Fi Standards & Security"/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Wireless Networking Guide – Wi-Fi Standards & Security","description":"Complete guide to wireless networking: Wi-Fi standards (802.11), frequency bands, WPA2/WPA3 security, SSID, channels, and wireless troubleshooting.","url":"https://networking-path.web.app/wireless-networking.html","image":"https://networking-path.web.app/icon-512.png.png","author":{"@type":"Organization","name":"NetworkingPath"},"publisher":{"@type":"Organization","name":"NetworkingPath","logo":{"@type":"ImageObject","url":"https://networking-path.web.app/icon-512.png.png"}},"datePublished":"2025-03-09","dateModified":"2025-03-09"}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#8b5cf6;--accent2:#a78bfa;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Nunito', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(139,92,246,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Nunito', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(139,92,246,.1);border:1px solid rgba(139,92,246,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(139,92,246,.07),rgba(139,92,246,.02));border:1px solid rgba(139,92,246,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">📡 Wireless</div>
+  <h1>Wireless <em>Networking</em><br>Guide</h1>
+  <p class="hero-sub">Understand Wi-Fi from the ground up — standards, frequency bands, security protocols, and how to design and troubleshoot wireless networks.</p>
+  <div class="hero-meta">
+    <span>📖 8 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+
+  <h2>What is Wireless Networking?</h2>
+  <p><strong>Wireless networking</strong> allows devices to connect and communicate without physical cables, using radio waves to transmit data. The most common wireless technology is <strong>Wi-Fi</strong>, based on the IEEE 802.11 standard family.</p>
+  <p>Wireless is everywhere — homes, offices, hospitals, airports, and stadiums. As a network engineer, understanding wireless design, configuration, and security is increasingly essential. Whether you're setting up a home router or designing an enterprise WLAN for thousands of users, the fundamentals remain the same.</p>
+  <p>At its core, wireless networking converts digital data into radio waves, transmits them through the air, and converts them back at the receiving end. This happens billions of times per second globally, enabling everything from a quick web search to real-time 4K video conferencing.</p>
+
+  <div class="highlight">
+    <p>📡 <strong>Key components:</strong> A wireless network needs at least a <strong>Wireless Access Point (WAP)</strong> to broadcast the signal, and wireless <strong>Network Interface Cards (NICs)</strong> in client devices to receive it.</p>
+  </div>
+
+  <h2>How Wireless Actually Works</h2>
+  <p>Wireless networks use <strong>radio frequency (RF)</strong> signals — electromagnetic waves that travel at the speed of light. When your laptop sends data wirelessly, the NIC modulates (encodes) digital data onto an RF carrier wave. The AP receives this, demodulates it back to digital data, and forwards it to the wired network.</p>
+  <p>Early standards like 802.11b used <strong>DSSS (Direct Sequence Spread Spectrum)</strong>. Modern standards use <strong>OFDM (Orthogonal Frequency Division Multiplexing)</strong>, which splits a channel into many sub-carriers simultaneously, dramatically increasing efficiency and resistance to interference.</p>
+  <p>Wi-Fi 6 introduced <strong>OFDMA</strong>, allowing one AP to serve multiple clients in a single transmission by dividing the channel into Resource Units (RUs). A single 80 MHz channel can serve up to 37 clients at once — a revolution for crowded environments like stadiums and offices.</p>
+  <p>Unlike wired Ethernet which uses <strong>CSMA/CD</strong>, wireless uses <strong>CSMA/CA (Collision Avoidance)</strong> — because wireless devices cannot detect collisions while transmitting. Each device listens first, waits a random backoff time, then transmits. This adds latency but prevents collisions.</p>
+  <p>The <strong>hidden node problem</strong> occurs when two clients can reach the AP but not each other — both may transmit at the same time, causing collisions at the AP. The fix is <strong>RTS/CTS (Request to Send / Clear to Send)</strong>: the client sends RTS, the AP replies CTS, and all nearby clients know to wait.</p>
+
+  <h2>Wi-Fi Standards (IEEE 802.11)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Standard</th><th>Wi-Fi Name</th><th>Max Speed</th><th>Frequency</th><th>Year</th></tr></thead>
+      <tbody>
+        <tr><td>802.11b</td><td>Wi-Fi 1</td><td>11 Mbps</td><td>2.4 GHz</td><td>1999</td></tr>
+        <tr><td>802.11a</td><td>Wi-Fi 2</td><td>54 Mbps</td><td>5 GHz</td><td>1999</td></tr>
+        <tr><td>802.11g</td><td>Wi-Fi 3</td><td>54 Mbps</td><td>2.4 GHz</td><td>2003</td></tr>
+        <tr><td>802.11n</td><td>Wi-Fi 4</td><td>600 Mbps</td><td>2.4 / 5 GHz</td><td>2009</td></tr>
+        <tr><td>802.11ac</td><td>Wi-Fi 5</td><td>3.5 Gbps</td><td>5 GHz</td><td>2014</td></tr>
+        <tr><td>802.11ax</td><td>Wi-Fi 6/6E</td><td>9.6 Gbps</td><td>2.4 / 5 / 6 GHz</td><td>2019</td></tr>
+        <tr><td>802.11be</td><td>Wi-Fi 7</td><td>46 Gbps</td><td>2.4 / 5 / 6 GHz</td><td>2024</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Real-world throughput is typically 40–60% of the advertised maximum — overhead, interference, and distance all reduce actual speed. A theoretical "600 Mbps" 802.11n AP typically delivers 150–200 Mbps in practice.</p>
+
+  <h2>Frequency Bands — 2.4 GHz vs 5 GHz vs 6 GHz</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">📻</div><h3>2.4 GHz</h3><p><strong>Pros:</strong> Longer range, better wall penetration, backward compatible.<br><strong>Cons:</strong> Only 3 non-overlapping channels (1, 6, 11), heavy interference from microwaves and Bluetooth, slower speeds. Very crowded in apartment buildings.</p></div>
+    <div class="card"><div class="card-icon">⚡</div><h3>5 GHz</h3><p><strong>Pros:</strong> Much faster speeds, 23+ non-overlapping channels, far less interference.<br><strong>Cons:</strong> Shorter range, weaker wall penetration. Best for devices within 15–20 m of the AP.</p></div>
+    <div class="card"><div class="card-icon">🚀</div><h3>6 GHz (Wi-Fi 6E/7)</h3><p><strong>Pros:</strong> 1200 MHz of fresh spectrum, extremely low congestion, lowest latency.<br><strong>Cons:</strong> Very short range (~10 m), requires Wi-Fi 6E/7 hardware on both AP and client. Used mainly in high-density enterprise deployments.</p></div>
+    <div class="card"><div class="card-icon">🔀</div><h3>Dual/Tri-Band</h3><p>Modern routers broadcast 2 or 3 bands simultaneously. Band steering technology automatically guides devices to the optimal band based on signal strength and load.</p></div>
+  </div>
+
+  <h2>Channels and Interference</h2>
+  <p>The 2.4 GHz band has 14 channels, but they heavily overlap. Only <strong>channels 1, 6, and 11</strong> are non-overlapping in most countries — always use these in adjacent areas. Using overlapping channels (e.g., 1 and 3 in neighbouring APs) causes co-channel and adjacent-channel interference, degrading performance for everyone.</p>
+  <p>In 5 GHz you have 23+ non-overlapping 20 MHz channels — far easier to plan large enterprise deployments without interference. An enterprise building can deploy dozens of APs by careful channel planning.</p>
+  <p>For CCNA: <strong>co-channel interference</strong> (same channel, overlapping coverage) is less harmful — devices can coordinate. <strong>Adjacent-channel interference</strong> (overlapping but different channels) is worse — devices cannot hear each other but still interfere at the radio level.</p>
+
+  <h2>Wireless Network Architectures</h2>
+  <ul>
+    <li><strong>Autonomous AP (Fat AP):</strong> Each AP is independently configured. Fine for 1–5 APs, unmanageable at scale. Every config change must be made on every AP individually.</li>
+    <li><strong>Lightweight AP (Thin AP) + WLC:</strong> The dominant enterprise model. APs handle only RF. A centralized <strong>Wireless LAN Controller (WLC)</strong> manages config, security policy, firmware, and roaming. APs and WLC communicate via <strong>CAPWAP</strong> (UDP 5246/5247).</li>
+    <li><strong>Cloud-Managed (Cisco Meraki):</strong> Config pushed from cloud dashboard to all APs instantly. Great for multi-site deployments with no on-site IT staff.</li>
+    <li><strong>Mesh:</strong> APs connect wirelessly to each other via a dedicated backhaul radio. No need to run Ethernet to every AP. Popular in homes (Eero, Google Nest) and outdoor enterprise deployments. Backhaul overhead reduces available client bandwidth.</li>
+  </ul>
+
+  <h2>SSID, BSS, and ESS Explained</h2>
+  <p>The <strong>SSID</strong> is the network name broadcast in beacon frames every ~100 ms. You can hide it (disable beacon broadcast) but this provides only cosmetic security — passive scanning tools still detect the SSID from client probe requests.</p>
+  <p>A <strong>BSS (Basic Service Set)</strong> = one AP + its associated clients, identified by the AP's MAC address (BSSID). An <strong>ESS (Extended Service Set)</strong> = multiple BSSs sharing the same SSID — this is enterprise Wi-Fi. You roam through a building on "CorpWifi" without reconnecting because all APs share the same SSID; the WLC coordinates seamless hand-offs between BSSIDs.</p>
+
+  <h2>Wireless Security Protocols</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Protocol</th><th>Encryption</th><th>Authentication</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>WEP</td><td>RC4 (40-bit)</td><td>Shared Key</td><td>❌ Cracked in seconds — never use</td></tr>
+        <tr><td>WPA</td><td>TKIP</td><td>PSK or 802.1X</td><td>⚠️ Deprecated — still vulnerable</td></tr>
+        <tr><td>WPA2-Personal</td><td>AES-CCMP</td><td>PSK (pre-shared key)</td><td>✅ Current home standard</td></tr>
+        <tr><td>WPA2-Enterprise</td><td>AES-CCMP</td><td>802.1X + RADIUS</td><td>✅ Per-user credentials — no shared password</td></tr>
+        <tr><td>WPA3-Personal</td><td>AES-GCMP-256</td><td>SAE (Dragonfly)</td><td>✅✅ Recommended — brute-force resistant</td></tr>
+        <tr><td>WPA3-Enterprise</td><td>AES-256</td><td>802.1X + EAP</td><td>✅✅ Best — 192-bit security mode</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>WPA3's key improvement: <strong>SAE (Simultaneous Authentication of Equals)</strong> replaces the WPA2 4-way handshake. Even if an attacker captures the SAE exchange, they cannot brute-force the password offline. Each authentication attempt requires active interaction with the AP — making offline dictionary attacks impossible.</p>
+
+  <h2>Wi-Fi 6 — What Actually Changed</h2>
+  <p>Wi-Fi 6 (802.11ax) was designed for <strong>high-density environments</strong>, not just raw speed increases:</p>
+  <ul>
+    <li><strong>OFDMA:</strong> Serves multiple clients per transmission — huge efficiency gain in crowded networks.</li>
+    <li><strong>8×8 MU-MIMO:</strong> Simultaneous transmission to 8 clients on both uplink and downlink (Wi-Fi 5 was downlink only, 4×4).</li>
+    <li><strong>BSS Coloring:</strong> Each BSS gets a color tag. Devices ignore frames with a different color even on the same channel — reducing unnecessary backoff and improving spatial reuse.</li>
+    <li><strong>Target Wake Time (TWT):</strong> AP schedules exactly when each device wakes to communicate — dramatically reducing IoT device power consumption.</li>
+  </ul>
+
+  <h2>Wireless Troubleshooting</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Problem</th><th>Likely Cause</th><th>Solution</th></tr></thead>
+      <tbody>
+        <tr><td>Slow speeds</td><td>Channel congestion, interference, distance</td><td>Change to non-overlapping channel; switch to 5 GHz; move closer to AP</td></tr>
+        <tr><td>Cannot connect</td><td>Wrong password, SSID hidden, wrong security type</td><td>Verify credentials; check SSID visibility; confirm WPA2/WPA3 setting</td></tr>
+        <tr><td>Intermittent drops</td><td>Weak signal (RSSI below −75 dBm), RF interference</td><td>Check RSSI/SNR; relocate AP; change channel; identify interference source</td></tr>
+        <tr><td>Limited range</td><td>Physical obstacles, wrong band, AP placement</td><td>Add APs; use 2.4 GHz for range; consider mesh; optimise AP height and orientation</td></tr>
+        <tr><td>IP not assigned</td><td>DHCP pool exhausted or server unreachable</td><td>Check DHCP pool size; verify DHCP server reachability; check CAPWAP tunnel to WLC</td></tr>
+        <tr><td>Roaming drops</td><td>APs not part of same ESS; WLC config issue</td><td>Verify same SSID; check WLC roaming config; confirm CAPWAP tunnel is up</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="cta">
+    <h3>Master Wireless Networking in Our Free CCNA Course</h3>
+    <p>Arabic CCNA course covering Wi-Fi standards, WLC configuration, security, and troubleshooting — completely free.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/network-security.html" class="related-card">
+      <div class="related-card-icon">🔒</div>
+      <div class="related-card-title">Network Security</div>
+      <div class="related-card-desc">Firewalls, ACLs, VPNs and security fundamentals.</div>
+    </a>
+    <a href="/network-protocols.html" class="related-card">
+      <div class="related-card-icon">📋</div>
+      <div class="related-card-title">Network Protocols</div>
+      <div class="related-card-desc">TCP, UDP, HTTP, DNS and all key protocols.</div>
+    </a>
+    <a href="/networking-tools.html" class="related-card">
+      <div class="related-card-icon">🛠️</div>
+      <div class="related-card-title">Networking Tools</div>
+      <div class="related-card-desc">Essential tools every network engineer needs.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+</script>
+</body>
+</html>

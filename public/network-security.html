@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Network Security Fundamentals – Firewalls, ACLs & VPNs – NetworkingPath</title>
+  <meta name="description" content="Learn the fundamentals of network security: firewalls, ACLs, VPNs, AAA, and common attack types. Essential for CCNA Security and every network engineer."/>
+  <meta name="keywords" content="network security, firewall, ACL, VPN, AAA, network attacks, CCNA security"/>
+  <link rel="canonical" href="https://networking-path.web.app/network-security.html"/>
+  <meta property="og:title" content="Network Security Fundamentals – Firewalls, ACLs & VPNs"/>
+  <meta property="og:description" content="Learn the fundamentals of network security: firewalls, ACLs, VPNs, AAA, and common attack types. Essential for CCNA Security and every network engineer."/>
+  <meta property="og:type" content="article"/>
+  <meta property="og:url" content="https://networking-path.web.app/network-security.html"/>
+  <meta property="og:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <meta property="og:site_name" content="NetworkingPath"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Network Security Fundamentals – Firewalls, ACLs & VPNs"/>
+  <meta name="twitter:image" content="https://networking-path.web.app/icon-512.png.png"/>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Network Security Fundamentals – Firewalls, ACLs & VPNs","description":"Learn the fundamentals of network security: firewalls, ACLs, VPNs, AAA, and common attack types. Essential for CCNA Security and every network engineer.","url":"https://networking-path.web.app/network-security.html","image":"https://networking-path.web.app/icon-512.png.png","author":{"@type":"Organization","name":"NetworkingPath"},"publisher":{"@type":"Organization","name":"NetworkingPath","logo":{"@type":"ImageObject","url":"https://networking-path.web.app/icon-512.png.png"}},"datePublished":"2025-03-09","dateModified":"2025-03-09"}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#080a0f;--s1:#0d1018;--s2:#111520;--accent:#ef4444;--accent2:#f87171;--text:#eef0f8;--muted:#5a6176;--border:#161b2a;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:'Lexend', sans-serif;font-weight:300;line-height:1.8;overflow-x:hidden;}
+    .read-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(to right,var(--accent),var(--accent2));z-index:9999;transition:width .1s;}
+    .scroll-top{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;z-index:999;box-shadow:0 4px 16px rgba(239,68,68,.3);}
+    .scroll-top.show{opacity:1;transform:translateY(0);}
+    .scroll-top:hover{filter:brightness(1.1);transform:translateY(-3px)!important;}
+    nav{position:sticky;top:0;z-index:100;background:rgba(8,10,15,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 5%;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-weight:800;font-size:1.15rem;color:var(--text);text-decoration:none;}
+    .nav-logo span{color:var(--accent);}
+    .nav-right{display:flex;align-items:center;gap:12px;}
+    .nav-back{color:var(--muted);font-size:.83rem;text-decoration:none;transition:color .2s;}
+    .nav-back:hover{color:var(--accent);}
+    .theme-toggle{background:none;border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font-size:.8rem;transition:all .2s;font-family:'Lexend', sans-serif;}
+    .theme-toggle:hover{border-color:var(--accent);color:var(--accent);}
+    body.light{--bg:#f5f6fa;--s1:#ffffff;--s2:#eef0f5;--text:#111;--muted:#555;--border:#dde0ea;}
+    body.light nav{background:rgba(245,246,250,.93);}
+    .hero{padding:70px 5% 50px;max-width:900px;margin:0 auto;}
+    .tag{display:inline-block;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);color:var(--accent);font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:5px 16px;border-radius:4px;margin-bottom:22px;}
+    h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-.03em;}
+    h1 em{font-style:normal;color:var(--accent);}
+    .hero-sub{color:#7880a0;font-size:1rem;max-width:640px;margin-bottom:28px;line-height:1.9;}
+    .hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);}
+    article{max-width:860px;margin:0 auto;padding:20px 5% 60px;}
+    h2{font-size:1.3rem;font-weight:700;margin:48px 0 14px;display:flex;align-items:center;gap:10px;}
+    h2::before{content:'';display:block;width:4px;height:20px;background:var(--accent);border-radius:2px;flex-shrink:0;}
+    h3{font-size:1rem;font-weight:600;margin:20px 0 8px;}
+    p{color:#8890a8;margin-bottom:14px;font-size:.95rem;}
+    strong{color:var(--text);}
+    .highlight{background:linear-gradient(135deg,rgba(239,68,68,.07),rgba(239,68,68,.02));border:1px solid rgba(239,68,68,.18);border-radius:12px;padding:20px 24px;margin:20px 0;}
+    .highlight p{margin:0;color:#8090a8;}
+    .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:20px 0;}
+    .card{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:border-color .2s,transform .2s;}
+    .card:hover{border-color:var(--accent);transform:translateY(-2px);}
+    .card-icon{font-size:1.6rem;margin-bottom:8px;}
+    .card h3{font-size:.88rem;font-weight:600;margin:0 0 6px;color:var(--text);}
+    .card p{font-size:.8rem;margin:0;color:var(--muted);line-height:1.6;}
+    .table-wrap{overflow-x:auto;margin:20px 0;}
+    table{width:100%;border-collapse:collapse;font-size:.86rem;}
+    thead tr{background:var(--s2);}
+    th{padding:11px 14px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+    td{padding:11px 14px;border-bottom:1px solid var(--border);color:#8890a8;}
+    tr:last-child td{border-bottom:none;}
+    tr:hover td{background:var(--s1);}
+    td:first-child{color:var(--accent);font-weight:500;}
+    .code-box{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:8px;padding:16px 20px;margin:16px 0;}
+    .code-label{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;font-weight:600;}
+    code{font-family:'JetBrains Mono','Courier New',monospace;font-size:.8rem;color:#a0b0c8;line-height:1.8;white-space:pre-wrap;display:block;}
+    .related-section{max-width:860px;margin:0 auto;padding:0 5% 60px;}
+    .related-title{font-size:1.1rem;font-weight:700;margin-bottom:16px;color:var(--text);display:flex;align-items:center;gap:8px;}
+    .related-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+    .related-card{display:block;text-decoration:none;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px;transition:border-color .2s,transform .2s;}
+    .related-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+    .related-card-icon{font-size:1.4rem;margin-bottom:8px;}
+    .related-card-title{font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+    .related-card-desc{font-size:.78rem;color:var(--muted);line-height:1.55;}
+    .cta{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:36px;text-align:center;margin-top:48px;}
+    .cta h3{font-size:1.2rem;font-weight:700;margin-bottom:10px;}
+    .cta p{color:var(--muted);font-size:.9rem;margin-bottom:22px;}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;transition:opacity .2s,transform .2s;}
+    .btn:hover{opacity:.85;transform:translateY(-2px);}
+    footer{text-align:center;padding:22px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--border);}
+    footer a{color:var(--muted);text-decoration:none;margin:0 8px;}
+    footer a:hover{color:var(--accent);}
+  
+    /* share bar */
+    .share-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:32px 0 0;}
+    .share-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+    .share-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:.78rem;font-weight:600;text-decoration:none;border:none;cursor:pointer;font-family:inherit;transition:opacity .2s,transform .2s;}
+    .share-btn:hover{opacity:.85;transform:translateY(-2px);}
+    .share-btn.twitter{background:#1a8cd8;color:#fff;}
+    .share-btn.linkedin{background:#0a66c2;color:#fff;}
+    .share-btn.copy{background:var(--s2);color:var(--text);border:1px solid var(--border);}
+    .share-btn.copy.copied{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  
+    /* ===== RATING & COMMENTS ===== */
+    .rc-section{max-width:860px;margin:0 auto;padding:0 5% 50px;}
+    .rc-title{font-size:1.05rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text);}
+    .rc-title::before{content:'';display:block;width:4px;height:18px;background:var(--accent);border-radius:2px;}
+
+    /* stars */
+    .stars-wrap{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:24px 28px;margin-bottom:20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;}
+    .stars-left{text-align:center;min-width:80px;}
+    .stars-avg{font-size:2.8rem;font-weight:800;font-family:'JetBrains Mono',monospace;line-height:1;color:var(--text);}
+    .stars-count{font-size:.72rem;color:var(--muted);margin-top:4px;}
+    .stars-divider{width:1px;height:60px;background:var(--border);}
+    .stars-right{flex:1;}
+    .stars-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+    .star-label{font-size:.72rem;color:var(--muted);width:28px;text-align:right;flex-shrink:0;}
+    .star-bar-wrap{flex:1;height:6px;background:var(--s2);border-radius:3px;overflow:hidden;}
+    .star-bar-fill{height:100%;border-radius:3px;background:var(--accent);transition:width .6s ease;}
+    .star-bar-cnt{font-size:.68rem;color:var(--muted);width:20px;font-family:'JetBrains Mono',monospace;}
+
+    /* user rating */
+    .rate-wrap{text-align:center;padding:10px 0;}
+    .rate-label{font-size:.78rem;color:var(--muted);margin-bottom:10px;}
+    .rate-stars{display:flex;gap:6px;justify-content:center;font-size:1.8rem;cursor:pointer;}
+    .rate-stars span{transition:transform .15s;user-select:none;opacity:.35;}
+    .rate-stars span:hover,.rate-stars span.active{opacity:1;transform:scale(1.2);}
+    .rate-done{font-size:.8rem;color:var(--accent);font-weight:600;margin-top:8px;min-height:20px;}
+
+    /* comments */
+    .comments-list{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+    .comment-item{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:16px 18px;}
+    .comment-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+    .comment-avatar{width:32px;height:32px;border-radius:8px;background:rgba(232,69,60,.1);border:1px solid rgba(232,69,60,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--accent);flex-shrink:0;}
+    .comment-name{font-size:.85rem;font-weight:600;color:var(--text);}
+    .comment-time{font-size:.68rem;color:var(--muted);margin-right:auto;}
+    .comment-stars{font-size:.7rem;letter-spacing:1px;color:var(--accent);}
+    .comment-text{font-size:.83rem;color:#8890a8;line-height:1.75;}
+    .comment-empty{text-align:center;padding:28px;color:var(--muted);font-size:.82rem;}
+
+    /* add comment form */
+    .comment-form{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:20px 24px;}
+    .comment-form h4{font-size:.85rem;font-weight:700;margin-bottom:14px;color:var(--text);}
+    .cf-row{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap;}
+    .cf-field{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px;}
+    .cf-field label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);}
+    .cf-field input,.cf-field textarea{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:.83rem;font-family:inherit;outline:none;resize:none;transition:border-color .2s;}
+    .cf-field input:focus,.cf-field textarea:focus{border-color:var(--accent);}
+    .cf-field input::placeholder,.cf-field textarea::placeholder{color:var(--muted);}
+    .cf-rate{margin-bottom:12px;}
+    .cf-rate label{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px;}
+    .cf-stars{display:flex;gap:5px;font-size:1.5rem;cursor:pointer;}
+    .cf-stars span{opacity:.3;transition:opacity .15s,transform .15s;user-select:none;}
+    .cf-stars span:hover,.cf-stars span.sel{opacity:1;transform:scale(1.15);}
+    .btn-comment{background:var(--accent);color:#fff;border:none;padding:10px 24px;border-radius:8px;font-size:.85rem;font-weight:700;font-family:inherit;cursor:pointer;transition:opacity .2s;margin-top:4px;}
+    .btn-comment:hover{opacity:.85;}
+    .btn-comment:disabled{opacity:.4;cursor:not-allowed;}
+    .cf-msg{font-size:.76rem;font-weight:600;margin-top:8px;min-height:18px;}
+    .cf-msg.ok{color:var(--green, #22c55e);}
+    .cf-msg.err{color:var(--accent);}
+
+  
+    /* ===== BOOKMARK BUTTON ===== */
+    .bm-btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;font-size:.78rem;font-weight:600;border:1px solid var(--border);background:var(--s2);color:var(--muted);cursor:pointer;font-family:inherit;transition:all .2s;}
+    .bm-btn:hover{border-color:var(--accent);color:var(--accent);}
+    .bm-btn.saved{background:rgba(232,69,60,.08);border-color:var(--accent);color:var(--accent);}
+
+  </style>
+</head>
+<body>
+
+<div class="read-progress" id="readProgress"></div>
+
+<nav>
+  <a href="/" class="nav-logo">Networking<span>Path</span></a>
+  <div class="nav-right">
+    <a href="/" class="nav-back">← Back to Home</a>
+    <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">☀️ Light</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">🔒 Security</div>
+  <h1>Network <em>Security</em><br>Fundamentals</h1>
+  <p class="hero-sub">Protect your network from threats. Learn firewalls, ACLs, VPNs, and the most common attack types every network engineer must understand.</p>
+  <div class="hero-meta">
+    <span>📖 9 min read</span>
+    <span>🗓️ Updated March 2025</span>
+    <span>🏷️ CCNA Essential</span>
+  </div>
+</div>
+
+<article>
+  <div class="share-bar">
+    <span class="share-label">Share</span>
+    <a class="share-btn twitter" id="shareTwitter" href="#" target="_blank" rel="noopener">𝕏 Twitter</a>
+    <a class="share-btn linkedin" id="shareLinkedin" href="#" target="_blank" rel="noopener">in LinkedIn</a>
+    <button class="share-btn copy" id="shareCopy">🔗 Copy Link</button>
+  </div>
+
+  <h2>Why Network Security Matters</h2>
+  <p>Every device connected to a network is a potential attack surface. A single misconfigured ACL, an unpatched device, or one employee clicking a phishing link can compromise an entire organisation. Network security isn't a product you buy — it's a continuous practice of reducing risk across people, processes, and technology.</p>
+  <p>All security decisions are rooted in the <strong>CIA Triad</strong>: <strong>Confidentiality</strong> (only authorised users access data — broken by eavesdropping or data theft), <strong>Integrity</strong> (data hasn't been modified — broken by MITM attacks altering transactions), and <strong>Availability</strong> (systems are accessible when needed — broken by DDoS attacks). Every security control you implement protects one or more of these three properties.</p>
+
+  <h2>Common Network Threats</h2>
+  <p><strong>DoS / DDoS:</strong> A <strong>Denial of Service</strong> attack overwhelms a target's resources until it can't serve legitimate users. A <strong>Distributed DoS</strong> coordinates thousands of compromised devices (a botnet) for massive-scale attacks — modern DDoS attacks can exceed 3 Tbps. Mitigations: upstream scrubbing centres, rate limiting, traffic shaping, anycast routing.</p>
+  <p><strong>Man-in-the-Middle (MITM):</strong> The attacker secretly intercepts communications between two parties — both believe they're talking directly to each other. At Layer 2: ARP spoofing. At Layer 3: BGP hijacking. Mitigation: TLS encryption, certificate pinning, HTTPS everywhere, DNSSEC.</p>
+  <p><strong>ARP Spoofing:</strong> A device sends unsolicited fake ARP Replies: "I am the gateway — update your ARP cache." All devices on the segment route traffic through the attacker. Mitigation: <strong>Dynamic ARP Inspection (DAI)</strong> on switches validates ARP packets against the DHCP snooping binding table.</p>
+  <p><strong>MAC Flooding:</strong> The attacker sends frames with thousands of fake source MACs, filling the switch CAM table. When full, the switch fails open — flooding all traffic out all ports like a hub, exposing it to any connected device. Mitigation: <strong>Port security</strong> limits MACs per port.</p>
+  <p><strong>VLAN Hopping:</strong> Two methods — <em>switch spoofing</em> (attacker negotiates a trunk with the switch, gaining access to all VLANs) and <em>double tagging</em> (attacker sends 802.1Q double-tagged frames to hop to a target VLAN). Mitigation: disable DTP on all access ports (<code>switchport nonegotiate</code>), use a dedicated unused native VLAN (not VLAN 1), never assign users to the native VLAN.</p>
+  <p><strong>Phishing and Social Engineering:</strong> 90%+ of breaches start with a phishing email. Technical defences don't help if users click malicious links or hand over credentials. Mitigations: security awareness training, email filtering, MFA, SPF/DKIM/DMARC email authentication.</p>
+
+  <h2>Firewalls</h2>
+  <p>Firewalls control traffic between network zones based on rules. Understanding types is key for CCNA:</p>
+  <ul>
+    <li><strong>Packet Filter (Stateless):</strong> Examines each packet independently against rules (src/dst IP, port, protocol). Fast, simple, but can't detect out-of-state attacks. No awareness of connection context.</li>
+    <li><strong>Stateful Inspection:</strong> Tracks connection state. Knows if a packet is part of an established connection or unexpected. Blocks SYN-less ACK packets (impossible in legitimate TCP). Standard in modern networks.</li>
+    <li><strong>Application Layer (L7) Firewall:</strong> Inspects actual application content. Can block SQL injection in HTTP, detect malware in files, enforce application policies. Slower but far more capable.</li>
+    <li><strong>NGFW (Next-Generation Firewall):</strong> Combines stateful + DPI + IPS + application awareness + user identity + TLS inspection. Examples: Cisco Firepower, Palo Alto PA-series, Fortinet FortiGate.</li>
+  </ul>
+
+  <h2>Access Control Lists (ACLs)</h2>
+  <p>ACLs on Cisco routers filter traffic based on rules, processed <strong>top-to-bottom — first match wins</strong>, with an implicit <strong>deny all</strong> at the end (this invisible last line blocks everything that didn't match an explicit permit).</p>
+  <p><strong>Standard ACLs (1–99, 1300–1999):</strong> Match on source IP only. Placement: close to the destination (since they can't distinguish traffic by destination, placing near source would block that host from reaching everywhere).</p>
+  <p><strong>Extended ACLs (100–199, 2000–2699):</strong> Match on source IP, destination IP, protocol, source port, and destination port. Far more granular. Placement: close to the source (stop unwanted traffic as early as possible to save bandwidth).</p>
+  <p><strong>Named ACLs:</strong> Use descriptive names instead of numbers. Easier to manage, allow inserting rules at specific sequence numbers without rewriting the entire ACL.</p>
+  <p><strong>Wildcard masks</strong> in ACLs are the bitwise inverse of subnet masks: 0 = must match, 1 = don't care. /24 mask (255.255.255.0) → wildcard 0.0.0.255. To match host 10.0.0.5 exactly: <code>10.0.0.5 0.0.0.0</code> (or keyword <code>host 10.0.0.5</code>). To match any IP: <code>0.0.0.0 255.255.255.255</code> (or keyword <code>any</code>).</p>
+
+  <h2>VPNs — Virtual Private Networks</h2>
+  <p>A VPN creates an encrypted tunnel over a public network, making remote sites or users appear to be directly on the private network.</p>
+  <p><strong>IPsec Site-to-Site VPN:</strong> Permanently connects two sites (e.g., branch to HQ). Both gateway routers maintain the tunnel. All inter-site traffic is encrypted transparently. Two phases:</p>
+  <ul>
+    <li><strong>Phase 1 (IKE):</strong> Authenticates peers (pre-shared key or certificates), agrees on encryption/hash algorithms, creates ISAKMP SA (the secure management channel).</li>
+    <li><strong>Phase 2:</strong> Negotiates IPsec SA (the data tunnel). Agrees on AES encryption and SHA hashing for actual user traffic. Creates bidirectional security associations.</li>
+  </ul>
+  <p><strong>IPsec modes:</strong> <em>Tunnel mode</em> (encrypts entire original packet including IP header — adds new outer IP header; used for site-to-site VPNs). <em>Transport mode</em> (encrypts only payload — keeps original IP header; used for host-to-host encryption).</p>
+  <p><strong>SSL/TLS VPN (Remote Access):</strong> Individual users connect from anywhere via a VPN client (e.g., Cisco AnyConnect) or browser. Uses TLS over port 443 — almost never blocked by firewalls. The client receives a virtual IP on the corporate subnet and routes all traffic through the tunnel.</p>
+
+  <h2>AAA — Authentication, Authorization & Accounting</h2>
+  <p><strong>Authentication:</strong> Verify identity — who are you? Username/password, certificate, biometric, MFA.<br>
+  <strong>Authorization:</strong> What are you allowed to do? Which commands, resources, time-of-day access?<br>
+  <strong>Accounting:</strong> What did you do? Log all commands and sessions for audit compliance and forensics.</p>
+  <p><strong>RADIUS vs TACACS+</strong> — key differences for CCNA:</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Feature</th><th>RADIUS</th><th>TACACS+</th></tr></thead>
+      <tbody>
+        <tr><td>Standard</td><td>Open (RFC 2865)</td><td>Cisco proprietary</td></tr>
+        <tr><td>Transport</td><td>UDP 1812/1813</td><td>TCP 49</td></tr>
+        <tr><td>Encryption</td><td>Password only</td><td>Entire packet</td></tr>
+        <tr><td>AAA separation</td><td>Combined auth + authz</td><td>Separate auth, authz, acct</td></tr>
+        <tr><td>Best for</td><td>Network access (VPN, wireless 802.1X)</td><td>Device administration (router/switch CLI management)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Switch Security Features</h2>
+  <p><strong>Port Security:</strong> Limits which MACs can access a port. Configure max MAC count, violation action (protect: drop silently, restrict: drop + log, shutdown: err-disable the port). <em>Sticky MAC</em>: dynamically learns and saves the first MAC to config — perfect for locking down end-user ports without manually entering every MAC.</p>
+  <p><strong>DHCP Snooping:</strong> Marks ports as trusted (uplinks to real DHCP servers) or untrusted (client ports). DHCP Offers/Acks from untrusted ports are dropped — rogue DHCP servers cannot assign IPs. Builds a binding table (MAC + IP + port + VLAN) used by DAI.</p>
+  <p><strong>Dynamic ARP Inspection (DAI):</strong> Validates every ARP packet against the DHCP snooping binding table. ARP replies with incorrect IP-to-MAC mappings are dropped. Prevents ARP spoofing and MITM attacks at Layer 2.</p>
+  <p><strong>802.1X Port Authentication:</strong> Devices must authenticate before getting LAN access. The switch (authenticator) passes credentials to a RADIUS server (authentication server) using EAP. Unauthenticated devices land in a restricted VLAN. Used in enterprise environments to ensure only authorised devices join the network.</p>
+
+  <h2>Device Hardening Best Practices</h2>
+  <ul>
+    <li>Disable unused services: <code>no ip http server</code>, <code>no cdp run</code> on untrusted interfaces, disable unused ports (<code>shutdown</code>)</li>
+    <li>Use SSH not Telnet: <code>crypto key generate rsa modulus 2048</code>, <code>transport input ssh</code> on VTY lines</li>
+    <li>Set strong passwords with MD5 hashing: <code>enable secret</code> (not <code>enable password</code>), <code>service password-encryption</code></li>
+    <li>Configure login banners: MOTD banner for legal notice before authentication</li>
+    <li>Set login failure lockout: <code>login block-for 120 attempts 3 within 60</code></li>
+    <li>Apply ACLs to VTY lines: only allow management IPs to SSH into devices</li>
+    <li>Regularly update IOS/firmware and audit configurations</li>
+  </ul>
+
+  <div class="cta">
+    <h3>Master Network Security in Our Free CCNA Course</h3>
+    <p>ACL labs, VPN configuration, switch security — free Arabic CCNA course with hands-on practice.</p>
+    <a href="/" class="btn">🚀 Start Learning Free</a>
+  </div>
+</article>
+
+<div class="related-section">
+  <div class="related-title">Related Articles</div>
+  <div class="related-grid">
+    <a href="/network-protocols.html" class="related-card">
+      <div class="related-card-icon">📋</div>
+      <div class="related-card-title">Network Protocols</div>
+      <div class="related-card-desc">TCP, UDP, HTTP, DNS and all key protocols explained.</div>
+    </a>
+    <a href="/networking-tools.html" class="related-card">
+      <div class="related-card-icon">🛠️</div>
+      <div class="related-card-title">Networking Tools</div>
+      <div class="related-card-desc">Essential tools every network engineer needs.</div>
+    </a>
+    <a href="/ccna-roadmap.html" class="related-card">
+      <div class="related-card-icon">🗺️</div>
+      <div class="related-card-title">CCNA Roadmap 2025</div>
+      <div class="related-card-desc">Step-by-step guide to pass the CCNA 200-301 exam.</div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  © 2025 NetworkingPath &nbsp;·&nbsp;
+  <a href="/privacy.html">Privacy Policy</a>
+  <a href="/terms.html">Terms of Service</a>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  window.addEventListener('scroll', function(){
+    var pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('readProgress').style.width = pct + '%';
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 300);
+  });
+  (function(){ if(localStorage.getItem('np_article_theme')==='light') document.body.classList.add('light'); })();
+  function toggleTheme(){
+    document.body.classList.toggle('light');
+    localStorage.setItem('np_article_theme', document.body.classList.contains('light')?'light':'dark');
+    document.getElementById('themeBtn').textContent = document.body.classList.contains('light')?'🌙 Dark':'☀️ Light';
+  }
+
+  // share
+  (function(){
+    var url = encodeURIComponent(window.location.href);
+    var title = encodeURIComponent(document.title);
+    var tw = document.getElementById('shareTwitter');
+    var li = document.getElementById('shareLinkedin');
+    if(tw) tw.href = 'https://twitter.com/intent/tweet?url='+url+'&text='+title;
+    if(li) li.href = 'https://www.linkedin.com/sharing/share-offsite/?url='+url;
+  })();
+  function copyLink(){
+    navigator.clipboard.writeText(window.location.href).then(function(){
+      var btn = document.getElementById('copyBtn');
+      btn.textContent = '✓ Copied!';
+      btn.classList.add('copied');
+      setTimeout(function(){ btn.textContent = '🔗 Copy Link'; btn.classList.remove('copied'); }, 2000);
+    });
+  }
+
+</script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, doc, updateDoc, increment, getDoc, setDoc, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+  const app = initializeApp({
+    apiKey:"AIzaSyBczCtpAEw55p3JuRTBRm-ilc-Itu0HRKY",
+    authDomain:"networking-path.firebaseapp.com",
+    projectId:"networking-path",
+    storageBucket:"networking-path.firebasestorage.app",
+    messagingSenderId:"434930535189",
+    appId:"1:434930535189:web:f5cec4e2e1ef27006cf71c"
+  });
+  const db = getFirestore(app);
+  const ARTICLE = "network-security";
+  let cfRating = 0;
+
+  // ---- live comments ----
+  const cq = query(collection(db,"article_comments"), orderBy("ts","desc"), limit(30));
+  onSnapshot(cq, snap => {
+    const all = snap.docs.map(d=>d.data()).filter(d=>d.article===ARTICLE);
+    renderComments(all);
+  });
+
+  // ---- live ratings ----
+  const rRef = doc(db,"article_ratings",ARTICLE);
+  onSnapshot(rRef, snap => {
+    if(snap.exists()){
+      const d = snap.data();
+      const total = (d.c1||0)+(d.c2||0)+(d.c3||0)+(d.c4||0)+(d.c5||0);
+      const sum = (d.c1||0)*1+(d.c2||0)*2+(d.c3||0)*3+(d.c4||0)*4+(d.c5||0)*5;
+      const avg = total>0?(sum/total).toFixed(1):'–';
+      document.getElementById('avgRating').textContent = avg;
+      document.getElementById('ratingCount').textContent = total+' تقييم';
+      [1,2,3,4,5].forEach(n=>{
+        const cnt = d['c'+n]||0;
+        document.getElementById('cnt'+n).textContent = cnt;
+        document.getElementById('bar'+n).style.width = total>0?Math.round((cnt/total)*100)+'%':'0%';
+      });
+    }
+  });
+
+  // ---- quick star rating ----
+  var alreadyRated = localStorage.getItem('np_rated_'+ARTICLE);
+  var rateStars = document.getElementById('rateStars');
+  if(alreadyRated){
+    document.getElementById('rateDone').textContent = 'شكراً على تقييمك ⭐ '+alreadyRated+'/5';
+    highlightStars(rateStars, parseInt(alreadyRated));
+  }
+  rateStars.addEventListener('click', async function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star||alreadyRated) return;
+    var v = parseInt(star.dataset.v);
+    alreadyRated = v;
+    localStorage.setItem('np_rated_'+ARTICLE, v);
+    highlightStars(rateStars, v);
+    document.getElementById('rateDone').textContent = 'شكراً على تقييمك ⭐ '+v+'/5';
+    try{
+      const snap = await getDoc(rRef);
+      if(snap.exists()){ await updateDoc(rRef,{['c'+v]:increment(1)}); }
+      else{ await setDoc(rRef,{c1:0,c2:0,c3:0,c4:0,c5:0,['c'+v]:1}); }
+    }catch(e){}
+  });
+  rateStars.addEventListener('mouseover', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star||alreadyRated) return;
+    highlightStars(rateStars, parseInt(star.dataset.v));
+  });
+  rateStars.addEventListener('mouseleave', function(){
+    if(!alreadyRated) highlightStars(rateStars, 0);
+    else highlightStars(rateStars, parseInt(alreadyRated));
+  });
+
+  // ---- cf stars ----
+  var cfStarsEl = document.getElementById('cfStars');
+  cfStarsEl.addEventListener('click', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star) return;
+    cfRating = parseInt(star.dataset.v);
+    highlightStars(cfStarsEl, cfRating);
+  });
+  cfStarsEl.addEventListener('mouseover', function(e){
+    var star = e.target.closest('[data-v]');
+    if(!star) return;
+    highlightStars(cfStarsEl, parseInt(star.dataset.v));
+  });
+  cfStarsEl.addEventListener('mouseleave', function(){
+    highlightStars(cfStarsEl, cfRating);
+  });
+
+  // ---- submit comment ----
+  window.submitComment = async function(){
+    var name = document.getElementById('cfName').value.trim();
+    var text = document.getElementById('cfText').value.trim();
+    var msg  = document.getElementById('cfMsg');
+    var btn  = document.getElementById('cfBtn');
+    if(!name){ msg.className='cf-msg err'; msg.textContent='⚠️ اكتب اسمك.'; return; }
+    if(!text||text.length<5){ msg.className='cf-msg err'; msg.textContent='⚠️ اكتب تعليقاً مفيداً.'; return; }
+    btn.disabled=true; msg.className='cf-msg'; msg.textContent='جاري الإرسال...';
+    try{
+      await addDoc(collection(db,"article_comments"),{
+        article:ARTICLE, name, text, rating:cfRating||null, ts:serverTimestamp()
+      });
+      // also update rating if given
+      if(cfRating>0){
+        const snap2 = await getDoc(rRef);
+        if(snap2.exists()){ await updateDoc(rRef,{['c'+cfRating]:increment(1)}); }
+        else{ await setDoc(rRef,{c1:0,c2:0,c3:0,c4:0,c5:0,['c'+cfRating]:1}); }
+      }
+      msg.className='cf-msg ok'; msg.textContent='✅ تم إرسال تعليقك! شكراً 🙏';
+      document.getElementById('cfName').value='';
+      document.getElementById('cfText').value='';
+      cfRating=0; highlightStars(cfStarsEl,0);
+      btn.disabled=false;
+    }catch(e){
+      msg.className='cf-msg err'; msg.textContent='❌ خطأ، حاول تاني.';
+      btn.disabled=false;
+    }
+  };
+
+  // ---- render comments ----
+  function renderComments(list){
+    var el = document.getElementById('commentsList');
+    if(!list.length){ el.innerHTML='<div class="comment-empty">لا يوجد تعليقات بعد — كن أول من يعلق! 🎉</div>'; return; }
+    el.innerHTML = list.map(c=>{
+      var stars = c.rating ? '⭐'.repeat(c.rating) : '';
+      var time = c.ts?.toDate ? timeAgo(c.ts.toDate()) : '';
+      return `<div class="comment-item">
+        <div class="comment-header">
+          <div class="comment-avatar">${c.name[0].toUpperCase()}</div>
+          <div class="comment-name">${esc(c.name)}</div>
+          ${stars?`<div class="comment-stars">${stars}</div>`:''}
+          <div class="comment-time">${time}</div>
+        </div>
+        <div class="comment-text">${esc(c.text)}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function highlightStars(el, v){
+    el.querySelectorAll('span').forEach(s=>{
+      s.classList.toggle('active', parseInt(s.dataset.v)<=v);
+      s.classList.toggle('sel', parseInt(s.dataset.v)<=v);
+    });
+  }
+
+  function esc(s){ return String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+
+  function timeAgo(date){
+    var diff = Math.floor((Date.now()-date)/1000);
+    if(diff<60) return 'الآن';
+    if(diff<3600) return Math.floor(diff/60)+' دقيقة';
+    if(diff<86400) return Math.floor(diff/3600)+' ساعة';
+    return Math.floor(diff/86400)+' يوم';
+  }
+
+  // ===== BOOKMARK =====
+  (function(){
+    var slug  = 'network-security';
+    var title = 'Network Security';
+    var icon  = '🔒';
+    var tag   = 'Security';
+    function getBM(){ try{ return JSON.parse(localStorage.getItem('np_bookmarks')||'[]'); }catch(e){ return []; } }
+    function saveBM(list){ localStorage.setItem('np_bookmarks', JSON.stringify(list)); }
+    var btn = document.getElementById('bmBtn');
+    function updateBtn(){
+      var saved = getBM().some(function(b){ return b.slug===slug; });
+      btn.innerHTML = saved ? '✅ Saved' : '🔖 Save';
+      btn.classList.toggle('saved', saved);
+    }
+    updateBtn();
+    window.toggleBookmark = function(){
+      var list = getBM();
+      var idx  = list.findIndex(function(b){ return b.slug===slug; });
+      if(idx===-1){
+        list.unshift({ slug:slug, title:title, icon:icon, tag:tag, url:window.location.pathname });
+      } else {
+        list.splice(idx,1);
+      }
+      saveBM(list);
+      updateBtn();
+    };
+  })();
+</script>
+
+</body>
+</html>

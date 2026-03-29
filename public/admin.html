@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم — NetworkingPath</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --red:#E8453C; --green:#27AE60; --blue:#2980B9; --yellow:#F4C430;
+  --bg:#0f0f0f; --bg2:#1a1a1a; --card:#1e1e1e; --card2:#252525;
+  --border:#2a2a2a; --text:#fff; --gray:#888;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* ── TOP BAR ── */
+.topbar{
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:0 24px;height:60px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;
+}
+.topbar-brand{font-size:1.2rem;font-weight:800;}
+.topbar-brand span{color:var(--red);}
+.topbar-right{display:flex;align-items:center;gap:12px;}
+#adminEmail{font-size:.82rem;color:var(--gray);}
+.btn-logout{
+  background:transparent;border:1px solid var(--border);color:var(--gray);
+  padding:6px 14px;border-radius:8px;cursor:pointer;font-family:'Cairo',sans-serif;
+  font-size:.82rem;transition:.2s;
+}
+.btn-logout:hover{border-color:var(--red);color:var(--red);}
+
+/* ── LOGIN SCREEN ── */
+#loginScreen{
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;
+}
+.login-box{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:40px;width:360px;text-align:center;
+}
+.login-box h2{font-size:1.4rem;font-weight:800;margin-bottom:6px;}
+.login-box p{color:var(--gray);font-size:.88rem;margin-bottom:28px;}
+.login-box .lock-icon{font-size:2.5rem;margin-bottom:16px;color:var(--red);}
+.btn-google{
+  width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);
+  background:var(--card2);color:var(--text);font-family:'Cairo',sans-serif;
+  font-size:.95rem;font-weight:700;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;gap:10px;transition:.2s;
+}
+.btn-google:hover{border-color:var(--red);background:#2a1a1a;}
+.btn-google img{width:20px;}
+#loginError{color:#ff6b6b;font-size:.82rem;margin-top:12px;display:none;}
+
+/* ── ACCESS DENIED ── */
+#deniedScreen{
+  display:none;align-items:center;justify-content:center;min-height:100vh;
+}
+.denied-box{text-align:center;padding:40px;}
+.denied-box i{font-size:3rem;color:var(--red);margin-bottom:16px;}
+.denied-box h2{font-size:1.3rem;margin-bottom:8px;}
+.denied-box p{color:var(--gray);font-size:.88rem;}
+
+/* ── MAIN PANEL ── */
+#mainPanel{display:none;padding:24px;}
+.panel-title{
+  font-size:1.4rem;font-weight:800;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.panel-title i{color:var(--red);}
+
+/* ── SELECTORS ── */
+.selectors{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;
+}
+.sel-group label{
+  display:block;font-size:.82rem;color:var(--gray);margin-bottom:6px;font-weight:600;
+}
+.sel-group select{
+  width:100%;padding:10px 14px;background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;color:var(--text);font-family:'Cairo',sans-serif;font-size:.9rem;
+  cursor:pointer;outline:none;transition:.2s;
+}
+.sel-group select:focus{border-color:var(--red);}
+
+/* ── QUESTIONS LIST ── */
+.qs-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;
+}
+.qs-header h3{font-size:1rem;font-weight:700;}
+.qs-count{
+  background:var(--card2);border:1px solid var(--border);
+  padding:4px 12px;border-radius:20px;font-size:.8rem;color:var(--gray);
+}
+.btn-add{
+  background:var(--green);color:#fff;border:none;padding:8px 18px;
+  border-radius:10px;font-family:'Cairo',sans-serif;font-size:.88rem;
+  font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;
+  transition:.2s;
+}
+.btn-add:hover{background:#219a52;}
+
+/* ── QUESTION CARD ── */
+.q-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:18px;margin-bottom:12px;transition:.2s;
+}
+.q-card:hover{border-color:#333;}
+.q-card-header{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  margin-bottom:12px;
+}
+.q-num-badge{
+  background:var(--red);color:#fff;width:28px;height:28px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;
+  font-weight:700;flex-shrink:0;
+}
+.q-text{flex:1;font-size:.95rem;font-weight:600;line-height:1.5;}
+.q-actions{display:flex;gap:6px;flex-shrink:0;}
+.btn-edit, .btn-del{
+  border:none;width:32px;height:32px;border-radius:8px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:.8rem;
+  transition:.2s;
+}
+.btn-edit{background:rgba(41,128,185,.15);color:var(--blue);}
+.btn-edit:hover{background:rgba(41,128,185,.3);}
+.btn-del{background:rgba(232,69,60,.1);color:var(--red);}
+.btn-del:hover{background:rgba(232,69,60,.25);}
+
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.q-opt{
+  padding:7px 12px;border-radius:8px;font-size:.82rem;
+  background:var(--card2);border:1px solid var(--border);
+  display:flex;align-items:center;gap:6px;
+}
+.q-opt.correct{
+  background:rgba(39,174,96,.1);border-color:rgba(39,174,96,.4);color:#4ade80;
+}
+.q-opt .opt-lbl{
+  width:18px;height:18px;border-radius:50%;background:var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;
+  flex-shrink:0;font-weight:700;
+}
+.q-opt.correct .opt-lbl{background:var(--green);color:#fff;}
+
+.empty-state{
+  text-align:center;padding:40px;color:var(--gray);
+}
+.empty-state i{font-size:2.5rem;margin-bottom:12px;display:block;opacity:.4;}
+.loading-state{text-align:center;padding:30px;color:var(--gray);font-size:.9rem;}
+
+/* ── MODAL ── */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.modal-overlay.show{display:flex;}
+.modal-box{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:28px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;
+}
+.modal-box h3{font-size:1.1rem;font-weight:700;margin-bottom:20px;
+  display:flex;align-items:center;gap:8px;}
+.modal-box h3 i{color:var(--red);}
+.form-group{margin-bottom:16px;}
+.form-group label{
+  display:block;font-size:.82rem;color:var(--gray);
+  margin-bottom:6px;font-weight:600;
+}
+.form-group input, .form-group textarea{
+  width:100%;padding:10px 14px;background:var(--card2);
+  border:1px solid var(--border);border-radius:10px;color:var(--text);
+  font-family:'Cairo',sans-serif;font-size:.9rem;outline:none;
+  transition:.2s;resize:vertical;
+}
+.form-group input:focus, .form-group textarea:focus{border-color:var(--red);}
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.opt-input-wrap{position:relative;}
+.opt-input-wrap input{padding-left:38px;}
+.opt-lbl-abs{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  width:20px;height:20px;border-radius:50%;background:var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:.7rem;
+  font-weight:700;pointer-events:none;
+}
+.correct-radio{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;
+  background:var(--card2);border:1px solid var(--border);border-radius:10px;
+  cursor:pointer;font-size:.88rem;margin-bottom:4px;transition:.2s;
+}
+.correct-radio:hover{border-color:var(--green);}
+.correct-radio.selected{
+  background:rgba(39,174,96,.1);border-color:rgba(39,174,96,.4);color:#4ade80;
+}
+.correct-radio input{display:none;}
+.correct-label{font-size:.82rem;color:var(--gray);margin-bottom:8px;font-weight:600;}
+.modal-footer{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+.btn-cancel{
+  background:transparent;border:1px solid var(--border);color:var(--gray);
+  padding:10px 20px;border-radius:10px;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-size:.9rem;transition:.2s;
+}
+.btn-cancel:hover{border-color:var(--text);color:var(--text);}
+.btn-save{
+  background:var(--red);color:#fff;border:none;padding:10px 24px;
+  border-radius:10px;cursor:pointer;font-family:'Cairo',sans-serif;
+  font-size:.9rem;font-weight:700;transition:.2s;
+  display:flex;align-items:center;gap:6px;
+}
+.btn-save:hover{background:#c0392b;}
+.btn-save:disabled{opacity:.5;cursor:not-allowed;}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);
+  background:#1e1e1e;border:1px solid var(--border);color:var(--text);
+  padding:12px 24px;border-radius:12px;font-size:.88rem;z-index:9999;
+  transition:transform .3s;display:flex;align-items:center;gap:8px;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.success{border-color:rgba(39,174,96,.5);color:#4ade80;}
+.toast.error{border-color:rgba(232,69,60,.5);color:#ff6b6b;}
+
+/* ── STATS BAR ── */
+.stats-bar{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px;
+}
+.stat-card{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:16px;text-align:center;
+}
+.stat-card .val{font-size:1.6rem;font-weight:800;color:var(--red);}
+.stat-card .lbl{font-size:.78rem;color:var(--gray);margin-top:2px;}
+
+@media(max-width:600px){
+  .selectors{grid-template-columns:1fr;}
+  .q-opts{grid-template-columns:1fr;}
+  .opts-grid{grid-template-columns:1fr;}
+  .stats-bar{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar" id="topbar" style="display:none;">
+  <div class="topbar-brand">Networking<span>Path</span> — لوحة التحكم</div>
+  <div class="topbar-right">
+    <span id="adminEmail"></span>
+    <button class="btn-logout" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+  </div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="lock-icon"><i class="fas fa-shield-alt"></i></div>
+    <h2>لوحة تحكم المشرف</h2>
+    <p>فقط المشرفون المصرح لهم يمكنهم الدخول</p>
+    <button class="btn-google" onclick="doGoogleLogin()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+      تسجيل الدخول بـ Google
+    </button>
+    <div id="loginError">⛔ ليس لديك صلاحية الوصول</div>
+  </div>
+</div>
+
+<!-- ACCESS DENIED -->
+<div id="deniedScreen">
+  <div class="denied-box">
+    <i class="fas fa-ban"></i>
+    <h2>غير مصرح</h2>
+    <p>هذا الحساب ليس له صلاحية الدخول للوحة التحكم</p>
+    <button class="btn-logout" style="margin-top:16px;" onclick="doLogout()">تسجيل خروج</button>
+  </div>
+</div>
+
+<!-- MAIN PANEL -->
+<div id="mainPanel">
+  <div class="panel-title"><i class="fas fa-cogs"></i> إدارة أسئلة الكويز</div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card"><div class="val" id="st-total">—</div><div class="lbl">إجمالي الأسئلة</div></div>
+    <div class="stat-card"><div class="val" id="st-courses">5</div><div class="lbl">كورسات</div></div>
+    <div class="stat-card"><div class="val" id="st-lessons">—</div><div class="lbl">دروس بأسئلة</div></div>
+    <div class="stat-card"><div class="val" id="st-avg">—</div><div class="lbl">متوسط/درس</div></div>
+  </div>
+
+  <!-- Selectors -->
+  <div class="selectors">
+    <div class="sel-group">
+      <label><i class="fas fa-book"></i> الكورس</label>
+      <select id="selCourse" onchange="onCourseChange()">
+        <option value="">— اختر كورس —</option>
+        <option value="ccna">CCNA — أساسيات الشبكات</option>
+        <option value="ccnp-rt">CCNP Routing</option>
+        <option value="ccnp-sw">CCNP Switching</option>
+        <option value="mcsa">MCSA — ويندوز سيرفر</option>
+        <option value="trial">كورس تجريبي (مدفوع)</option>
+      </select>
+    </div>
+    <div class="sel-group">
+      <label><i class="fas fa-list"></i> الدرس</label>
+      <select id="selLesson" onchange="loadQuestions()" disabled>
+        <option value="">— اختر درس —</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Questions area -->
+  <div id="questionsArea">
+    <div class="empty-state">
+      <i class="fas fa-mouse-pointer"></i>
+      اختر كورس ودرس أولاً
+    </div>
+  </div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="qModal">
+  <div class="modal-box">
+    <h3><i class="fas fa-plus-circle"></i> <span id="modalTitle">إضافة سؤال</span></h3>
+    <input type="hidden" id="editIdx" value="-1">
+
+    <div class="form-group">
+      <label>نص السؤال</label>
+      <textarea id="qText" rows="3" placeholder="اكتب السؤال هنا..."></textarea>
+    </div>
+
+    <div class="form-label correct-label">الخيارات (اكتب الأربعة)</div>
+    <div class="opts-grid">
+      <div class="opt-input-wrap">
+        <span class="opt-lbl-abs">أ</span>
+        <input type="text" id="opt0" placeholder="الخيار الأول">
+      </div>
+      <div class="opt-input-wrap">
+        <span class="opt-lbl-abs">ب</span>
+        <input type="text" id="opt1" placeholder="الخيار الثاني">
+      </div>
+      <div class="opt-input-wrap">
+        <span class="opt-lbl-abs">ج</span>
+        <input type="text" id="opt2" placeholder="الخيار الثالث">
+      </div>
+      <div class="opt-input-wrap">
+        <span class="opt-lbl-abs">د</span>
+        <input type="text" id="opt3" placeholder="الخيار الرابع">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <div class="correct-label">الإجابة الصحيحة</div>
+      <label class="correct-radio" id="cr0" onclick="selectCorrect(0)">
+        <input type="radio" name="correct" value="0">
+        <span class="opt-lbl-abs" style="position:relative;transform:none;width:20px;height:20px;border-radius:50%;background:var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;">أ</span>
+        الخيار الأول
+      </label>
+      <label class="correct-radio" id="cr1" onclick="selectCorrect(1)">
+        <input type="radio" name="correct" value="1">
+        <span class="opt-lbl-abs" style="position:relative;transform:none;width:20px;height:20px;border-radius:50%;background:var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;">ب</span>
+        الخيار الثاني
+      </label>
+      <label class="correct-radio" id="cr2" onclick="selectCorrect(2)">
+        <input type="radio" name="correct" value="2">
+        <span class="opt-lbl-abs" style="position:relative;transform:none;width:20px;height:20px;border-radius:50%;background:var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;">ج</span>
+        الخيار الثالث
+      </label>
+      <label class="correct-radio" id="cr3" onclick="selectCorrect(3)">
+        <input type="radio" name="correct" value="3">
+        <span class="opt-lbl-abs" style="position:relative;transform:none;width:20px;height:20px;border-radius:50%;background:var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;">د</span>
+        الخيار الرابع
+      </label>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">إلغاء</button>
+      <button class="btn-save" id="btnSave" onclick="saveQuestion()">
+        <i class="fas fa-save"></i> حفظ
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- Firebase -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+    from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, setDoc, collection, getDocs, deleteDoc }
+    from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBczCtpAEw55p3JuRTBRm-ilc-Itu0HRKY",
+    authDomain: "networking-path.firebaseapp.com",
+    projectId: "networking-path",
+    storageBucket: "networking-path.firebasestorage.app",
+    messagingSenderId: "434930535189",
+    appId: "1:434930535189:web:f5cec4e2e1ef27006cf71c"
+  };
+
+  const ADMIN_EMAILS = ['omar.khaled200340@gmail.com'];
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  // Expose to global
+  window._auth = auth;
+  window._db = db;
+  window._provider = provider;
+  window._doc = doc;
+  window._getDoc = getDoc;
+  window._setDoc = setDoc;
+  window._getDocs = getDocs;
+  window._collection = collection;
+  window._deleteDoc = deleteDoc;
+  window._ADMIN_EMAILS = ADMIN_EMAILS;
+
+  onAuthStateChanged(auth, user => {
+    if (!user) {
+      document.getElementById('loginScreen').style.display = 'flex';
+      document.getElementById('deniedScreen').style.display = 'none';
+      document.getElementById('mainPanel').style.display = 'none';
+      document.getElementById('topbar').style.display = 'none';
+      return;
+    }
+
+    const email = user.email || '';
+    document.getElementById('adminEmail').textContent = email;
+
+    if (ADMIN_EMAILS.includes(email)) {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('deniedScreen').style.display = 'none';
+      document.getElementById('mainPanel').style.display = 'block';
+      document.getElementById('topbar').style.display = 'flex';
+      loadStats();
+    } else {
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('deniedScreen').style.display = 'flex';
+      document.getElementById('mainPanel').style.display = 'none';
+      document.getElementById('topbar').style.display = 'flex';
+    }
+  });
+</script>
+
+<script>
+// ── COURSE LESSONS DATA ──
+const COURSE_LESSONS = {
+  'ccna': [
+    'What is a Network? + Network Types (LAN, WAN, MAN)',
+    'OSI Model (7 Layers)',
+    'TCP/IP Model',
+    'Cables & Network Devices (Hub, Switch, Router)',
+    'IP Addressing (IPv4) + Classes',
+    'Subnetting (VLSM)',
+    'IPv6 Basics',
+    'Routing Concepts + Static Routing',
+    'Default Route & Floating Static',
+    'RIP',
+    'OSPF (Single Area)',
+    'EIGRP',
+    'Ethernet & MAC Address',
+    'Switch Operation + CAM Table',
+    'VLANs',
+    'Trunk & 802.1Q',
+    'Inter-VLAN Routing',
+    'VTP',
+    'STP (Spanning Tree Protocol)',
+    'EtherChannel',
+    'DHCP',
+    'DNS',
+    'NAT & PAT',
+    'NTP',
+    'SNMP & Syslog',
+    'QoS Basics',
+    'ACL (Standard & Extended)',
+    'Port Security',
+    'DHCP Snooping + DAI',
+    'VPN & IPSec Basics',
+    'Wireless Concepts (SSID, Bands, Standards)',
+    'WLC & Lightweight AP',
+    'Network Automation & Programmability',
+    'REST API + JSON',
+    'Python for Networking (Intro)'
+  ],
+  'ccnp-rt': [
+    'Revision – مراجعة CCNA Routing',
+    'Advanced Static Routing',
+    'EIGRP Advanced (Named Mode)',
+    'OSPF Advanced (Multi-Area)',
+    'OSPFv3 (IPv6)',
+    'BGP Fundamentals',
+    'BGP Attributes & Path Selection',
+    'Route Redistribution',
+    'Route Maps & Policy-Based Routing',
+    'Prefix Lists & Filtering',
+    'VRF (Virtual Routing & Forwarding)',
+    'MPLS Basics',
+    'IPv6 Routing Protocols',
+    'DMVPN',
+    'IPSec VPN Advanced',
+    'IP SLA',
+    'BFD (Bidirectional Forwarding Detection)',
+    'NetFlow & Troubleshooting Routing Issues'
+  ],
+  'ccnp-sw': [
+    'Advanced STP (RSTP, MSTP)',
+    'STP Optimization (PortFast, BPDU Guard)',
+    'Advanced VLANs & Trunking',
+    'VTP v3',
+    'EtherChannel Advanced (LACP, PAgP)',
+    'Layer 3 Switching',
+    'Inter-VLAN Routing Advanced',
+    'HSRP / VRRP / GLBP',
+    'Switch Security (Port Security, DHCP Snooping, DAI)',
+    'Private VLANs',
+    'MACsec',
+    'QoS on Switches',
+    'Stackwise & VSS',
+    'Troubleshooting Switching Issues'
+  ],
+  'mcsa': [
+    'Introduction to Windows Server',
+    'Installing & Configuring Windows Server',
+    'Active Directory Basics',
+    'Managing Users & Groups (AD)',
+    'Group Policy (GPO)',
+    'DNS Server Configuration',
+    'DHCP Server Configuration',
+    'File & Print Services',
+    'NTFS Permissions & Sharing',
+    'Windows Firewall & Security',
+    'Remote Desktop Services (RDS)',
+    'Hyper-V Virtualization',
+    'Backup & Recovery (Windows Server Backup)',
+    'Windows Update & WSUS',
+    'Troubleshooting Windows Server'
+  ],
+  'trial': [
+    'ما هي الشبكات؟ — مقدمة سريعة',
+    'OSI Model — نظرة عامة',
+    'TCP/IP — كيف يعمل الإنترنت؟',
+    'Static Routing — مبادئ التوجيه',
+    'OSPF — مقدمة سريعة',
+    'VLANs & Trunking — أساسيات',
+    'STP — منع الـ Loops',
+    'Windows Server — مقدمة',
+    'Active Directory — أساسيات',
+    'Network Security — مقدمة'
+  ]
+};
+
+let currentCourse = '';
+let currentLesson = -1;
+let currentQuestions = [];
+let selectedCorrect = -1;
+
+// ── LOGIN ──
+async function doGoogleLogin() {
+  try {
+    await window._auth.signInWithPopup
+      ? window._auth.signInWithPopup(window._provider)
+      : null;
+    // Use global firebase from module
+    const { GoogleAuthProvider, signInWithPopup } = await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js");
+    await signInWithPopup(window._auth, window._provider);
+  } catch(e) {
+    document.getElementById('loginError').style.display = 'block';
+  }
+}
+
+async function doLogout() {
+  const { signOut } = await import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js");
+  await signOut(window._auth);
+}
+
+// ── STATS ──
+async function loadStats() {
+  try {
+    const db = window._db;
+    const doc = window._doc;
+    const getDocs = window._getDocs;
+    const collection = window._collection;
+
+    let total = 0, lessonsWithQ = 0;
+    const courses = Object.keys(COURSE_LESSONS);
+
+    for (const courseId of courses) {
+      const lessons = COURSE_LESSONS[courseId];
+      for (let i = 0; i < lessons.length; i++) {
+        const ref = doc(db, 'quizzes', courseId, 'lessons', String(i));
+        const snap = await window._getDoc(ref);
+        if (snap.exists() && snap.data().questions) {
+          const qs = snap.data().questions;
+          total += qs.length;
+          if (qs.length > 0) lessonsWithQ++;
+        }
+      }
+    }
+
+    document.getElementById('st-total').textContent = total;
+    document.getElementById('st-lessons').textContent = lessonsWithQ;
+    document.getElementById('st-avg').textContent = lessonsWithQ > 0 ? Math.round(total/lessonsWithQ) : 0;
+  } catch(e) {
+    console.warn('Stats error:', e);
+  }
+}
+
+// ── COURSE CHANGE ──
+function onCourseChange() {
+  currentCourse = document.getElementById('selCourse').value;
+  const lessonSel = document.getElementById('selLesson');
+  lessonSel.innerHTML = '<option value="">— اختر درس —</option>';
+
+  if (!currentCourse) {
+    lessonSel.disabled = true;
+    document.getElementById('questionsArea').innerHTML = `
+      <div class="empty-state"><i class="fas fa-mouse-pointer"></i>اختر كورس ودرس أولاً</div>`;
+    return;
+  }
+
+  const lessons = COURSE_LESSONS[currentCourse] || [];
+  lessons.forEach((title, i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = `${i+1}. ${title}`;
+    lessonSel.appendChild(opt);
+  });
+  lessonSel.disabled = false;
+  currentLesson = -1;
+  document.getElementById('questionsArea').innerHTML = `
+    <div class="empty-state"><i class="fas fa-hand-point-up"></i>اختر الدرس من القائمة</div>`;
+}
+
+// ── LOAD QUESTIONS ──
+async function loadQuestions() {
+  const lessonIdx = parseInt(document.getElementById('selLesson').value);
+  if (isNaN(lessonIdx) || !currentCourse) return;
+
+  currentLesson = lessonIdx;
+  document.getElementById('questionsArea').innerHTML = `
+    <div class="loading-state"><i class="fas fa-spinner fa-spin"></i> جاري التحميل...</div>`;
+
+  try {
+    const ref = window._doc(window._db, 'quizzes', currentCourse, 'lessons', String(lessonIdx));
+    const snap = await window._getDoc(ref);
+
+    if (snap.exists() && snap.data().questions) {
+      currentQuestions = snap.data().questions;
+    } else {
+      currentQuestions = [];
+    }
+    renderQuestions();
+  } catch(e) {
+    document.getElementById('questionsArea').innerHTML =
+      `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i>خطأ في التحميل: ${e.message}</div>`;
+  }
+}
+
+// ── RENDER QUESTIONS ──
+function renderQuestions() {
+  const lessonName = COURSE_LESSONS[currentCourse]?.[currentLesson] || `الدرس ${currentLesson+1}`;
+  const area = document.getElementById('questionsArea');
+  const letters = ['أ','ب','ج','د'];
+
+  let html = `
+    <div class="qs-header">
+      <h3><i class="fas fa-question-circle" style="color:var(--red);"></i> ${lessonName}</h3>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="qs-count">${currentQuestions.length} سؤال</span>
+        <button class="btn-add" onclick="openAddModal()">
+          <i class="fas fa-plus"></i> إضافة سؤال
+        </button>
+      </div>
+    </div>`;
+
+  if (currentQuestions.length === 0) {
+    html += `<div class="empty-state">
+      <i class="fas fa-inbox"></i>
+      لا توجد أسئلة لهذا الدرس بعد<br>
+      <small style="font-size:.8rem;margin-top:8px;display:block;">اضغط "إضافة سؤال" لإضافة أول سؤال</small>
+    </div>`;
+  } else {
+    currentQuestions.forEach((q, qi) => {
+      html += `
+        <div class="q-card">
+          <div class="q-card-header">
+            <div class="q-num-badge">${qi+1}</div>
+            <div class="q-text">${q.q}</div>
+            <div class="q-actions">
+              <button class="btn-edit" title="تعديل" onclick="openEditModal(${qi})">
+                <i class="fas fa-pen"></i>
+              </button>
+              <button class="btn-del" title="حذف" onclick="deleteQuestion(${qi})">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          <div class="q-opts">
+            ${q.opts.map((opt, oi) => `
+              <div class="q-opt ${oi === q.ans ? 'correct' : ''}">
+                <span class="opt-lbl">${letters[oi]}</span>
+                ${opt}
+              </div>`).join('')}
+          </div>
+        </div>`;
+    });
+  }
+
+  area.innerHTML = html;
+}
+
+// ── MODALS ──
+function openAddModal() {
+  document.getElementById('modalTitle').textContent = 'إضافة سؤال جديد';
+  document.getElementById('editIdx').value = -1;
+  document.getElementById('qText').value = '';
+  ['opt0','opt1','opt2','opt3'].forEach(id => document.getElementById(id).value = '');
+  selectedCorrect = -1;
+  [0,1,2,3].forEach(i => document.getElementById('cr'+i).classList.remove('selected'));
+  document.getElementById('qModal').classList.add('show');
+  document.getElementById('qText').focus();
+}
+
+function openEditModal(qi) {
+  const q = currentQuestions[qi];
+  document.getElementById('modalTitle').textContent = 'تعديل السؤال';
+  document.getElementById('editIdx').value = qi;
+  document.getElementById('qText').value = q.q;
+  q.opts.forEach((opt, i) => document.getElementById('opt'+i).value = opt);
+  selectedCorrect = q.ans;
+  [0,1,2,3].forEach(i => {
+    document.getElementById('cr'+i).classList.toggle('selected', i === q.ans);
+  });
+  document.getElementById('qModal').classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('qModal').classList.remove('show');
+}
+
+function selectCorrect(idx) {
+  selectedCorrect = idx;
+  [0,1,2,3].forEach(i =>
+    document.getElementById('cr'+i).classList.toggle('selected', i === idx));
+}
+
+// ── SAVE QUESTION ──
+async function saveQuestion() {
+  const qText = document.getElementById('qText').value.trim();
+  const opts = [0,1,2,3].map(i => document.getElementById('opt'+i).value.trim());
+  const editIdx = parseInt(document.getElementById('editIdx').value);
+
+  if (!qText) return showToast('اكتب نص السؤال', 'error');
+  if (opts.some(o => !o)) return showToast('اكتب الأربعة خيارات', 'error');
+  if (selectedCorrect === -1) return showToast('اختر الإجابة الصحيحة', 'error');
+
+  const newQ = { q: qText, opts, ans: selectedCorrect };
+
+  const btn = document.getElementById('btnSave');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري الحفظ...';
+
+  try {
+    if (editIdx >= 0) {
+      currentQuestions[editIdx] = newQ;
+    } else {
+      currentQuestions.push(newQ);
+    }
+
+    const ref = window._doc(window._db, 'quizzes', currentCourse, 'lessons', String(currentLesson));
+    await window._setDoc(ref, { questions: currentQuestions }, { merge: true });
+
+    closeModal();
+    renderQuestions();
+    loadStats();
+    showToast(editIdx >= 0 ? '✅ تم تعديل السؤال' : '✅ تم إضافة السؤال', 'success');
+  } catch(e) {
+    showToast('❌ خطأ: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-save"></i> حفظ';
+  }
+}
+
+// ── DELETE QUESTION ──
+async function deleteQuestion(qi) {
+  if (!confirm(`هل تريد حذف السؤال رقم ${qi+1}؟`)) return;
+
+  try {
+    currentQuestions.splice(qi, 1);
+    const ref = window._doc(window._db, 'quizzes', currentCourse, 'lessons', String(currentLesson));
+    await window._setDoc(ref, { questions: currentQuestions }, { merge: true });
+    renderQuestions();
+    loadStats();
+    showToast('🗑️ تم حذف السؤال', 'success');
+  } catch(e) {
+    showToast('❌ خطأ في الحذف', 'error');
+  }
+}
+
+// ── TOAST ──
+function showToast(msg, type = '') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(() => t.className = 'toast', 3000);
+}
+
+// Close modal on overlay click
+document.getElementById('qModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+</script>
+</body>
+</html>
