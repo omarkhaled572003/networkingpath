@@ -1,7 +1,8 @@
 {
   "projects": {
-    "default": "networkingpath-572003",
-    "networkingpath": "networking-path"
+    "default": "networking-path",
+    "networkingpath": "networking-path",
+    "networking-path": "networking-path"
   },
   "targets": {},
   "etags": {}

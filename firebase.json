@@ -8,5 +8,8 @@
     ],
     "cleanUrls": true,
     "404": "/404.html"
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }

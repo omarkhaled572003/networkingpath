@@ -1,0 +1,339 @@
+rules_version = '2';
+
+// NetworkingPath — Firestore rules (مسودة للمراجعة)
+//
+// الفكرة:
+//   • الطالب يقرأ ويكتب ملفه هو بس، وممنوع يكتب purchases بنفسه.
+//   • الطالب يسجل في الكورسات بنفسه، مرة واحدة لكل كورس، وممنوع يعدل أو يمسح.
+//   • صفحات الأدمن (الأسئلة + عدّاد المسجلين) محتاجة UID بتاعك تحت.
+//   • عدّاد المسجلين اللي الزوار بيشوفوه أرقام بس في course_stats، مش سجلات التسجيل.
+//
+// isAdmin() تحت متظبطة على الاتنين: الـ UID بتاعك أو إيميلك، فأي حساب منهم يشتغل أدمن.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── الأدمن ───────────────────────────────────────
+    function isAdmin() {
+      return request.auth != null
+          && (request.auth.uid == 'CjLptpyxvfPydWGYxWM4T93ezMa2'
+              || request.auth.token.email == 'omar.khaled200340@gmail.com');
+    }
+
+    // ── بيانات الطالب ────────────────────────────────
+    // يقرأ ويكتب ملفه هو فقط، وأي كتابة فيها purchases مرفوضة.
+    match /users/{uid} {
+      // الطالب يقرأ ملفه هو بس. الأدمن بس هو اللي يقدر يسرد كل الطلبة (لوحة الطلاب).
+      // مفيش أي طالب عادي يقدر يعمل list على users.
+      allow get: if request.auth != null && (request.auth.uid == uid || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && !request.resource.data.keys().hasAny(['purchases']);
+
+      allow update: if request.auth != null
+                    && (
+                      // الطالب على ملفه هو
+                      (request.auth.uid == uid
+                        // purchases ما تتغيرش ولا تتضاف من المتصفح
+                        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['purchases'])
+                        // حد أقصى لحجم التقدم عشان مفيش تخزين زيادة
+                        && (!request.resource.data.keys().hasAny(['progress'])
+                            || request.resource.data.progress.size() <= 40))
+                      // أو الأدمن (بيكتب خريطة الشهادات certs في ملف الطالب وقت الإصدار)
+                      || isAdmin()
+                    );
+
+      // حذف الحساب: صاحب الملف يقدر يمسح ملفه هو بس
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // ── التسجيل في الكورسات ─────────────────────────
+    // كل سجل اسمه: enrollments/{uid}_{courseId}
+    // الطالب يعمل سجل لنفسه بس، وممنوع يعدل أو يمسح أي سجل.
+    // القراءة: صاحب السجل أو الأدمن (عدّاد لوحة التحكم).
+    match /enrollments/{enrollmentId} {
+      // القراءة: صاحب السجل أو الأدمن. ولو السجل مش موجود أصلاً، الطالب
+      // لازم يقدر يتأكد إنه مش مسجل — من غير كده كل تسجيل جديد بيترفض.
+      allow read: if request.auth != null
+                  && (resource == null
+                      || request.auth.uid == resource.data.uid
+                      || isAdmin());
+
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.keys().hasOnly(['uid', 'courseId', 'at'])
+                    && request.resource.data.courseId is string
+                    && request.resource.data.courseId.size() <= 20
+                    // الاسم لازم يكون uid_ بتاع الطالب نفسه + الكورس
+                    && enrollmentId == request.auth.uid + '_' + request.resource.data.courseId;
+
+      allow update: if false;
+      // الحذف: صاحب التسجيل بس. الـ id نفسه بيقول صاحبه (uid_course)،
+      // فبنعتمد عليه بدل حقول السجل — سجلات قديمة ناقصة حقل courseId
+      // كانت بتترفض وتمنع مسح الحساب بالكامل.
+      allow delete: if request.auth != null
+                    && enrollmentId.split('_')[0] == request.auth.uid;
+    }
+
+    // ── دروس الكورسات ───────────────────────────────
+    // كل كورس document فيه lessons: [{id, title, free, video, file}]
+    // القراءة للكل (صفحات الكورسات بتقرا منها)، والكتابة للأدمن بس.
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── أسئلة الكويز ─────────────────────────────────
+    // الكل يقرأ. الكتابة من صفحة الأدمن بس.
+    match /quizzes/{doc=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── أسئلة الامتحان النهائي ───────────────────────
+    // document واحد لكل كورس: exams/{courseId} فيه questions: [{q, opts, ans}]
+    // الكل يقرأ (صفحة الامتحان)، والكتابة من صفحة الأدمن بس.
+    match /exams/{courseId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── شهادات الإتمام ───────────────────────────────
+    // كل شهادة document اسمه كود التحقق نفسه (NP-XXXXX-XXXXX).
+    // القراءة: أي حد يعرف الكود بس (get) — مفيش سرد للكل (list) عشان محدش يجمع الأسماء.
+    // الإنشاء: الطالب لنفسه بس، والكود لازم يطابق اسم الdocument، ومفيش تعديل ولا مسح
+    //          يعني الشهادة اللي اتصدرت باسم مش بتتغير ولا تتصدر باسم تاني.
+    match /certificates/{code} {
+      // التحقق العام على /verify محتاج قراءة بالكود بس. مفيش سرد للعامة.
+      allow get: if true;
+      // السرد: الأدمن (لوحة الشهادات)، وصاحب الشهادة بس (صفحة شهاداتي).
+      allow list: if isAdmin()
+                  || (request.auth != null && resource.data.uid == request.auth.uid);
+
+      // الإصدار من حساب الأدمن بس. المتصفح بتاع الطالب ميقدرش ينشئ شهادة
+      // ولا يعدّلها ولا يمسحها — ده اللي بيمنع أي طالب مسجل إنه يصدر شهادة لنفسه.
+      allow create: if isAdmin()
+                    && request.resource.data.code == code
+                    && request.resource.data.uid is string
+                    && request.resource.data.uid.size() > 0
+                    && request.resource.data.uid.size() <= 128
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() <= 80
+                    && request.resource.data.courseId is string
+                    && request.resource.data.courseId.size() <= 20
+                    && request.resource.data.courseName is string
+                    && request.resource.data.courseName.size() <= 60
+                    && request.resource.data.score is number
+                    && request.resource.data.score >= 0
+                    && request.resource.data.score <= 100
+                    && request.resource.data.issuedAt is string
+                    && request.resource.data.keys().hasOnly(['code', 'uid', 'name', 'courseId', 'courseName', 'score', 'issuedAt', 'createdAt']);
+
+      allow update, delete: if isAdmin();
+    }
+
+    // ── عدادات المسجلين (أرقام للعامة) ───────────────
+    // كل document هنا فيه رقم واحد بس: { count: n } — مفيش أي اسم أو إيميل أو uid.
+    // القراءة: للكل، حتى الزائر اللي مش مسجل دخول.
+    // الكتابة: الأدمن (إعادة الحساب)، أو طالب مسجل بيزوّد واحد بس عند التسجيل.
+    // مش ممكن حد يقفز بالرقم لفوق أو يحطه صفر أو يمسح الdocument.
+    match /course_stats/{courseId} {
+      allow read: if true;
+
+      allow create: if isAdmin()
+                    || (request.auth != null
+                        && request.resource.data.keys().hasOnly(['count'])
+                        && request.resource.data.count == 1);
+
+      allow update: if isAdmin()
+                    || (request.auth != null
+                        && request.resource.data.keys().hasOnly(['count'])
+                        && request.resource.data.count == resource.data.count + 1);
+
+      allow delete: if isAdmin();
+    }
+
+    // ── العدادات ─────────────────────────────────────
+    // قراءة للكل، كتابة ممنوعة من المتصفح (تتحدث من Cloud Function لو احتجناها).
+    match /site_stats/{doc=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ── أخطاء الطلاب (راجع أخطائي) ───────────────────
+    // كل سجل اسمه: mistakes/{uid}_{qid} — qid بصمة ثابتة من نص السؤال.
+    // الطالب يقرأ ويكتب سجلاته هو بس. الأدمن يقدر يقرأ (لوحة الطلاب) ومش بيكتب.
+    match /mistakes/{mistakeId} {
+      allow get, list: if request.auth != null
+                       && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.qid is string
+                    && request.resource.data.qid.size() > 0
+                    && request.resource.data.qid.size() <= 60
+                    && mistakeId == request.auth.uid + '_' + request.resource.data.qid
+                    && request.resource.data.keys().hasOnly(['uid', 'qid', 'course', 'courseName', 'topic', 'q', 'opts', 'ans', 'chosen', 'exp', 'status', 'lastAt', 'wrongCount', 'clearedAt'])
+                    && request.resource.data.q is string
+                    && request.resource.data.q.size() > 0
+                    && request.resource.data.q.size() <= 600
+                    && request.resource.data.exp is string
+                    && request.resource.data.exp.size() <= 900
+                    && request.resource.data.course is string
+                    && request.resource.data.course.size() <= 20
+                    && request.resource.data.opts is list
+                    && request.resource.data.opts.size() <= 6
+                    && request.resource.data.ans is int
+                    && request.resource.data.status == 'open';
+
+      allow update: if request.auth != null
+                    && resource.data.uid == request.auth.uid
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.qid == resource.data.qid
+                    && request.resource.data.keys().hasOnly(['uid', 'qid', 'course', 'courseName', 'topic', 'q', 'opts', 'ans', 'chosen', 'exp', 'status', 'lastAt', 'wrongCount', 'clearedAt'])
+                    && request.resource.data.status in ['open', 'cleared']
+                    && request.resource.data.q is string
+                    && request.resource.data.q.size() > 0
+                    && request.resource.data.q.size() <= 600
+                    && request.resource.data.exp is string
+                    && request.resource.data.exp.size() <= 900;
+
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
+
+
+    // ── أسئلة الطلبة (السجل الخاص) ───────────────────
+    // questions/{q…}: معرّف عشوائي مافيهوش أي حاجة عن حساب الطالب.
+    // فيه اسم الطالب وإيميله و uid (خاص: صاحبه والأدمن بس)،
+    // وفيه pubId = معرّف النسخة المنشورة العشوائي — الربط هنا بس.
+    // صاحب السؤال والأدمن بس اللي يقراوه — مفيش أي طالب تاني.
+    match /questions/{questionId} {
+      allow get, list: if request.auth != null
+                       && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && questionId.matches('q[a-z0-9]{18}')
+                    && request.resource.data.keys().hasOnly(['uid', 'pubId', 'name', 'email', 'course', 'courseName', 'lesson', 'lessonTitle', 'q', 'at', 'answered', 'reply', 'repliedAt'])
+                    && request.resource.data.pubId is string
+                    && request.resource.data.pubId.matches('p[a-z0-9]{18}')
+                    && request.resource.data.answered == false
+                    && request.resource.data.reply == ''
+                    && request.resource.data.q is string
+                    && request.resource.data.q.size() >= 5
+                    && request.resource.data.q.size() <= 1000
+                    && request.resource.data.course is string
+                    && request.resource.data.course.size() <= 20
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 80
+                    && request.resource.data.email is string
+                    && request.resource.data.email.size() <= 120
+                    && request.resource.data.lesson is int;
+
+      // الرد: الأدمن بس، وبالحقول دي بس
+      allow update: if isAdmin()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply', 'repliedAt', 'answered', 'repliedBy', 'pubId'])
+                    && request.resource.data.reply is string
+                    && request.resource.data.reply.size() <= 2000;
+
+      allow delete: if isAdmin()
+                    || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+
+    // ── أسئلة الطلبة (النسخة المنشورة) ───────────────
+    // questions_public/{p…}: معرّف عشوائي مستقل عن أي حساب.
+    // الاسم الأول + السؤال + الرد والتواريخ بس.
+    // مفيش إيميل ولا uid ولا أي حاجة تعرّف الطالب غير اسمه الأول.
+    // بيتكتب من الأدمن وقت الرد، ومقروء لأي حد عشان يظهر تحت الدرس.
+    match /questions_public/{pubId} {
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['name', 'course', 'courseName', 'lesson', 'lessonTitle', 'q', 'at', 'reply', 'repliedAt', 'answered'])
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() <= 60
+                    && request.resource.data.q is string
+                    && request.resource.data.q.size() >= 5
+                    && request.resource.data.q.size() <= 1000
+                    && request.resource.data.reply is string
+                    && request.resource.data.reply.size() >= 1
+                    && request.resource.data.reply.size() <= 2000
+                    && request.resource.data.answered == true;
+
+      allow delete: if isAdmin();
+    }
+
+    // ── نتائج محاكي الشهادة ──────────────────────────
+    // sim_results/{uid}_{ts}: نتيجة محاكاة واحدة. منفصلة تماماً عن تقدم الكورس
+    // وعن نتيجة الامتحان النهائي وعن XP — مفيش أي كتابة على users من هنا.
+    // الطالب بيقرا نتايجه هو بس، والأدمن بيقرا الكل.
+    match /sim_results/{resultId} {
+      allow get, list: if request.auth != null
+                       && (resource.data.uid == request.auth.uid || isAdmin());
+
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && resultId.matches(request.auth.uid + '_[a-z0-9]+')
+                    && request.resource.data.keys().hasOnly(['uid', 'course', 'courseTitle', 'score', 'pass', 'correct', 'total', 'topics', 'leaves', 'at'])
+                    && request.resource.data.score is int
+                    && request.resource.data.score >= 0
+                    && request.resource.data.score <= 100
+                    && request.resource.data.pass is bool
+                    && request.resource.data.correct is int
+                    && request.resource.data.total is int
+                    && request.resource.data.course is string
+                    && request.resource.data.course.size() <= 20;
+
+      allow update: if false;
+      // الحذف: صاحب النتيجة بس، والـ id لازم يكون بتاعه هو
+      allow delete: if request.auth != null
+                    && resource.data.uid == request.auth.uid
+                    && resultId.matches(request.auth.uid + '_[a-z0-9]+');
+    }
+
+    // ── بنوك أسئلة محاكي الشهادة ─────────────────────
+    // القراءة للجميع (المحاكي بيفتح للزائر والطالب)، والكتابة للأدمن بس.
+    // الأسئلة والـ case studies بتتخزن هنا لما الأدمن يعدّل من لوحة التحكم.
+    match /sim_banks/{bankId} {
+      allow read: if true;
+
+      allow create, update: if isAdmin()
+                            && request.resource.data.keys().hasOnly(['questions', 'cases', 'minutes', 'passPct', 'updatedAt', 'updatedBy'])
+                            && request.resource.data.questions is list
+                            && request.resource.data.questions.size() <= 300
+                            && request.resource.data.minutes is number
+                            && request.resource.data.minutes >= 5
+                            && request.resource.data.minutes <= 300
+                            && request.resource.data.passPct is number
+                            && request.resource.data.passPct >= 1
+                            && request.resource.data.passPct <= 100;
+
+      allow delete: if isAdmin();
+    }
+
+    // ── ليدربورد الكويز: قراءة عامة، كتابة للمسجلين بس ──
+    match /quiz_leaderboard/{docId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 30
+        && request.resource.data.score is int
+        && request.resource.data.total is int
+        && request.resource.data.percent is int
+        && request.resource.data.percent >= 0
+        && request.resource.data.percent <= 100;
+      allow update: if isAdmin();
+      // الحذف: صاحب السطر بس (السطور القديمة اللي مفيهاش uid تفضل للأدمن)
+      allow delete: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+
+    // ── أي حاجة تانية ────────────────────────────────
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
